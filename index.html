@@ -150,6 +150,9 @@ select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
 
 .expert{background:var(--expert-bg);border:2px dashed var(--expert);border-radius:12px;padding:.3rem 1rem .8rem;margin-top:1.4rem}
 .expert > h4{color:var(--expert);margin-top:.7rem}
+.variant{border-top:2px solid var(--line);margin-top:.8rem;padding-top:.2rem}
+.vtitle{font-size:1.1rem}
+.vhint{font-size:.95rem;color:var(--muted)}
 
 /* Diagramme */
 .chart{margin:.8rem 0}
@@ -204,8 +207,8 @@ th{background:var(--surface2)}
       <ul id="nav"></ul>
     </nav>
     <div class="progress">
-      <p class="ptext" id="ptext">0 von 12 Aufgaben erledigt</p>
-      <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
+      <p class="ptext" id="ptext">Fortschritt wird geladen …</p>
+      <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
     </div>
   </div>
 </header>
@@ -215,6 +218,7 @@ th{background:var(--surface2)}
   <section id="sec-s1" data-sec="s1" aria-labelledby="h-s1" hidden></section>
   <section id="sec-s2" data-sec="s2" aria-labelledby="h-s2" hidden></section>
   <section id="sec-s3" data-sec="s3" aria-labelledby="h-s3" hidden></section>
+  <section id="sec-s4" data-sec="s4" aria-labelledby="h-s4" hidden></section>
   <section id="sec-end" data-sec="end" aria-labelledby="h-end" hidden></section>
 </main>
 
@@ -239,8 +243,10 @@ const SECTIONS = [
    intro:'Hier sicherst du die wichtigsten Daten und Ereignisse. Bei jeder Antwort bekommst du sofort eine Rückmeldung – du kannst so oft neu wählen, wie du willst.'},
   {id:'s2', nav:'Stufe 2: Zusammenhänge', title:'Stufe 2: Zusammenhänge', level:'mittel',
    intro:'Jetzt geht es um das Warum: Welche Stärken und Schwächen hatte die Verfassung? Wie hingen die Krisen zusammen? Was half der Republik?'},
-  {id:'s3', nav:'Stufe 3: Quellen & Urteil', title:'Stufe 3: Quellen & Urteil', level:'schwer',
-   intro:'Du arbeitest mit Statistiken, einem Wahlplakat und einer Karikatur (Buch S. 49, M3 und M4) und bildest dir am Ende ein eigenes Urteil.'},
+  {id:'s3', nav:'Stufe 3: Quellen', title:'Stufe 3: Quellen auswerten', level:'schwer',
+   intro:'Du wertest eine Statistik aus und wählst dann <strong>eine</strong> Bildquelle aus dem Buch (S. 49): das Wahlplakat M3 oder die Karikatur M4.'},
+  {id:'s4', nav:'Stufe 4: Urteil', title:'Stufe 4: Urteilen', level:'schwer',
+   intro:'Zum Schluss bringst du alles zusammen: Warum scheiterte die Weimarer Republik – und war das unvermeidlich?'},
   {id:'end', nav:'Abschluss'}
 ];
 
@@ -540,95 +546,101 @@ const TASKS = [
   }
 },
 {
-  id:'t9', sec:'s3', title:'Ein Wahlplakat untersuchen (M3)',
-  intro:`<p>Schlage im Buch <strong>S. 49, M3</strong> auf. Hier ist das Plakat noch einmal beschrieben:</p>
-<div class="source">
-<p>Wahlplakat der Deutschen Demokratischen Partei (DDP), 1919. Oben steht groß <strong>„Am Neubau“</strong>. Ein kräftiger Arbeiter mit nackten Armen hebt große Steinblöcke und baut damit ein Gebäude. Auf den Steinen stehen Ziele, u. a.: „Menschenwürdige Wohnverhältnisse“, „Gleiches Recht für Alle“, „Gesetzlicher Schutz der Freiheit der Person“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“, „Förderung einer gesunden Bauernsiedlung“, „Eine freie Kirche im freien Staate“, „Dem Befähigten höchste geistige Ausbildung“, „Völkerbund“, „Gerecht verteilte Steuern“, „Nationalversammlung“. Unten steht: <strong>„Die Bausteine der Deutschen Demokratischen Partei“</strong>.</p>
-<p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
-</div>`,
-  tips:[
-    `Arbeitsschritte: 1. Beschreiben (Wer? Wann? Was ist zu sehen?) – 2. Untersuchen (Symbole, Text und Bild) – 3. Deuten (Botschaft, Zielgruppe) – 4. Beurteilen. Die genauen Schritte findest du im Buch auf S. 19.`,
-    `Ein „Neubau“ ist ein Haus, das gerade erst gebaut wird. Was wurde 1919 in Deutschland neu „gebaut“?`
-  ],
-  parts:[{
-    type:'choice', id:'t9a',
-    questions:[
-      // PRÜFEN: Anlass – sehr wahrscheinlich Wahl zur Nationalversammlung (19.1.1919); im Buch nur „1919“.
-      {id:'q1', q:'Schritt 1 – Beschreiben: Zu welchem Anlass entstand das Plakat vermutlich?', options:[
-        {t:'Zur Wahl der Nationalversammlung im Januar 1919', ok:true, fb:'Sehr wahrscheinlich: Das Plakat stammt von 1919, und auf einem Stein steht „Nationalversammlung“. Die DDP warb hier für ihre Ziele für die neue Republik.'},
-        {t:'Zur Reichstagswahl 1932', ok:false, fb:'Das Plakat ist auf 1919 datiert – also aus der Gründungszeit der Republik.'},
-        {t:'Für den Bau eines neuen Rathauses', ok:false, fb:'Der „Neubau“ ist ein Bild (eine Metapher), kein echtes Bauprojekt.'}
-      ]},
-      {id:'q2', q:'Schritt 2 – Untersuchen: Wofür steht das Bild vom „Neubau“?', options:[
-        {t:'Für die Zerstörung durch den Krieg', ok:false, fb:'Das Plakat zeigt kein zerstörtes Haus, sondern eines, das gerade entsteht.'},
-        {t:'Für den Aufbau eines neuen, demokratischen Staates – Stein für Stein', ok:true, fb:'Genau. Nach Krieg und Revolution muss Deutschland neu aufgebaut werden. Jeder Stein ist ein Ziel der DDP.'},
-        {t:'Für die Rückkehr zur Monarchie', ok:false, fb:'Die Ziele wie „Gleiches Recht für Alle“ passen nicht zur Monarchie. Die DDP war eine demokratische Partei.'}
-      ]},
-      {id:'q3', q:'Schritt 3 – Deuten: Wen wollte das Plakat vor allem ansprechen?', options:[
-        {t:'Nur Großgrundbesitzer und Adlige', ok:false, fb:'Schau auf die Steine: Da geht es um Wohnungen, Arbeitsrecht, Kriegsbeschädigte, Bauern …'},
-        {t:'Möglichst viele verschiedene Gruppen: Arbeiter, Bauern, Kriegsversehrte, Gebildete', ok:true, fb:'Richtig. Mit vielen unterschiedlichen „Bausteinen“ wollte die linksliberale DDP Wählerinnen und Wähler aus vielen Schichten gewinnen.'},
-        {t:'Nur Soldaten', ok:false, fb:'Die Kriegsbeschädigten sind nur eine von vielen Gruppen auf dem Plakat.'}
-      ]}
-    ]
-  },{
-    type:'write', id:'t9w', min:150,
-    prompt:`<h4>Schritt 4 – Schreibe: Erkläre die Botschaft von M3.</h4><p>Nutze deine Antworten oben. Schreibe mindestens vier Sätze.</p>`,
-    scaffold:['Das Wahlplakat der … stammt aus dem Jahr …','Es zeigt …','Auf den Steinen stehen Ziele wie …','Die Botschaft lautet: …','Damit möchte die Partei … ansprechen.'],
-    solution:`<p>Das Wahlplakat der linksliberalen <strong>Deutschen Demokratischen Partei (DDP)</strong> stammt aus dem Jahr 1919, vermutlich aus dem Wahlkampf zur Nationalversammlung. Es zeigt einen kräftigen Arbeiter, der aus großen Steinen ein Gebäude errichtet – einen „Neubau“. Auf den Steinen stehen die Ziele der Partei, z. B. „Gleiches Recht für Alle“, „Menschenwürdige Wohnverhältnisse“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“ und „Völkerbund“.</p>
-<p><strong>Botschaft:</strong> Nach Krieg und Revolution muss Deutschland als demokratischer und sozialer Staat neu aufgebaut werden. Die DDP will diesen Bau Stein für Stein errichten – wer sie wählt, hilft beim Aufbau der Demokratie mit. Mit den vielen verschiedenen Zielen spricht das Plakat möglichst viele Gruppen an: Arbeiter, Bauern, Kriegsversehrte und Gebildete.</p>`,
-    check:['Hast du Partei, Jahr und Art der Quelle genannt?','Hast du das Bild (Neubau, Steine) beschrieben?','Hast du die Botschaft in eigenen Worten erklärt?','Hast du die Zielgruppe genannt?']
-  }]
-},
-{
-  id:'t10', sec:'s3', title:'Eine Karikatur erschließen (M4)',
-  intro:`<p>Schlage im Buch <strong>S. 49, M4</strong> auf. Hier ist die Karikatur beschrieben:</p>
-<div class="source">
-<p>Karikatur von Jacobus Belsen in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“ vom 27. Februar 1932. Titel: <strong>„Wie Herr Hitler das Wort ‚legal‘ in den Mund nimmt“</strong>. Zu sehen ist Hitlers Gesicht in Großaufnahme mit starrem Blick und weit aufgerissenem Mund. Im Mund steht in großen Buchstaben das Wort <strong>„LEGAL“</strong>. Zwischen den Buchstaben sind kleine Figuren zu erkennen, die wie uniformierte SA-Männer aussehen – schau dir die Abbildung im Buch genau an.</p>
-<p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
-</div>
-<div class="source"><p><strong>Hintergrund:</strong> 1930 erklärte Hitler als Zeuge vor dem Reichsgericht unter Eid, die NSDAP wolle nur auf legalem (gesetzmäßigem) Weg an die Macht kommen. Gleichzeitig verübte die SA, die Schlägertruppe der NSDAP, auf den Straßen Gewalt gegen politische Gegner.</p></div>`,
-  // PRÜFEN: Die Figuren im Mund sind auf der Buchabbildung klein – Beschreibung als „wie SA-Männer“ bitte mit dem Original abgleichen.
-  tips:[
-    `Die Redewendung „etwas in den Mund nehmen“ bedeutet: ein Wort aussprechen, benutzen. Was steckt hier aber wörtlich in Hitlers Mund?`,
-    `Bedenke, wer die Karikatur veröffentlicht hat. Welche Haltung hatte die Zeitschrift zur NSDAP?`,
-    `Die Arbeitsschritte zur Karikatur findest du im Buch auf S. 41.`
-  ],
-  parts:[{
-    type:'choice', id:'t10a',
-    questions:[
-      {id:'q1', q:'Wer hat die Karikatur veröffentlicht – und was folgt daraus?', options:[
-        {t:'Eine NSDAP-Zeitung – die Karikatur lobt Hitler.', ok:false, fb:'Schau auf die Quellenangabe: „Der wahre Jakob“ war eine sozialdemokratische Zeitschrift.'},
-        {t:'Eine sozialdemokratische Zeitschrift – sie steht der NSDAP kritisch gegenüber.', ok:true, fb:'Richtig. Der Zeichner ist also parteiisch. Das musst du beim Beurteilen berücksichtigen.'},
-        {t:'Eine neutrale Zeitung ohne Meinung.', ok:false, fb:'Karikaturen sind nie neutral – sie wollen eine Meinung zuspitzen.'}
-      ]},
-      {id:'q2', q:'Was will der Zeichner mit dem Wort „LEGAL“ im Mund zeigen?', options:[
-        {t:'Hitler redet zwar von Legalität – dahinter stehen aber Gewalt und die SA.', ok:true, fb:'Genau. „Legal“ ist nur ein Wort, das Hitler im Mund führt. Was wirklich in ihm steckt, sind gewaltbereite Kämpfer.'},
-        {t:'Hitler hält sich wirklich an alle Gesetze.', ok:false, fb:'Das Bild wirkt bedrohlich und spöttisch – der Zeichner glaubt Hitlers Versprechen gerade nicht.'},
-        {t:'Hitler hat Zahnschmerzen.', ok:false, fb:'Karikaturen übertreiben bewusst. Der aufgerissene Mund ist ein Stilmittel, um auf das Wort „LEGAL“ zu zeigen.'}
-      ]}
-    ]
-  },{
-    type:'write', id:'t10w', min:150,
-    prompt:`<h4>Schreibe: Erschließe die Aussage von M4.</h4><p>Beschreibe, untersuche, deute. Schreibe mindestens vier Sätze.</p>`,
-    scaffold:['Die Karikatur von … erschien am … in …','Sie zeigt …','Der Titel spielt mit der Redewendung …','Der Zeichner kritisiert, dass …','Seine Botschaft an die Leser: …'],
-    solution:`<p>Die Karikatur von Jacobus Belsen erschien am 27. Februar 1932 in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“. Sie zeigt Hitlers Gesicht in Großaufnahme mit weit aufgerissenem Mund. Darin steht groß das Wort „LEGAL“, zwischen den Buchstaben sind kleine uniformierte Figuren zu sehen, die an SA-Männer erinnern.</p>
-<p>Der Titel spielt mit der Redewendung „etwas in den Mund nehmen“: Hitler <em>sagt</em> zwar „legal“ – er hatte 1930 sogar geschworen, nur legal an die Macht zu wollen. Doch in seinem Mund stecken in Wahrheit die gewalttätigen SA-Truppen.</p>
-<p><strong>Botschaft:</strong> Glaubt Hitlers Versprechen nicht! Hinter der legalen Fassade steht Gewalt, die NSDAP ist eine Gefahr für die Demokratie. Weil die Zeitschrift der SPD nahestand, ist die Karikatur parteiisch – sie trifft aber einen wahren Kern.</p>`,
-    check:['Hast du Zeichner, Datum und Zeitschrift genannt?','Hast du das Wortspiel „in den Mund nehmen“ erklärt?','Hast du den Hintergrund (Legalitätseid, SA) einbezogen?','Hast du die Botschaft formuliert?']
-  }],
-  expert:{
-    title:'Expertenauftrag (freiwillig): Hatte der Zeichner recht?',
+  id:'t9', sec:'s3', title:'Eine Bildquelle erschließen: M3 oder M4',
+  intro:`<p>Wähle <strong>eine</strong> der beiden Quellen aus dem Buch (S. 49) und bearbeite sie. Für diese Aufgabe reicht eine Quelle.</p>`,
+  variants:[
+  {
+    id:'m3', label:'M3: Wahlplakat der DDP (1919)', title:'Ein Wahlplakat untersuchen (M3)',
+    intro:`<p>Schlage im Buch <strong>S. 49, M3</strong> auf. Hier ist das Plakat noch einmal beschrieben:</p>
+  <div class="source">
+  <p>Wahlplakat der Deutschen Demokratischen Partei (DDP), 1919. Oben steht groß <strong>„Am Neubau“</strong>. Ein kräftiger Arbeiter mit nackten Armen hebt große Steinblöcke und baut damit ein Gebäude. Auf den Steinen stehen Ziele, u. a.: „Menschenwürdige Wohnverhältnisse“, „Gleiches Recht für Alle“, „Gesetzlicher Schutz der Freiheit der Person“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“, „Förderung einer gesunden Bauernsiedlung“, „Eine freie Kirche im freien Staate“, „Dem Befähigten höchste geistige Ausbildung“, „Völkerbund“, „Gerecht verteilte Steuern“, „Nationalversammlung“. Unten steht: <strong>„Die Bausteine der Deutschen Demokratischen Partei“</strong>.</p>
+  <p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
+  </div>`,
+    tips:[
+      `Arbeitsschritte: 1. Beschreiben (Wer? Wann? Was ist zu sehen?) – 2. Untersuchen (Symbole, Text und Bild) – 3. Deuten (Botschaft, Zielgruppe) – 4. Beurteilen. Die genauen Schritte findest du im Buch auf S. 19.`,
+      `Ein „Neubau“ ist ein Haus, das gerade erst gebaut wird. Was wurde 1919 in Deutschland neu „gebaut“?`
+    ],
     parts:[{
-      type:'write', id:'x10', min:120,
-      prompt:`<p>Beurteile mit deinem Wissen, ob die Aussage der Karikatur zutrifft (vgl. Buch Aufgabe 6, S. 42/43). Denke an das, was nach dem 30. Januar 1933 geschah.</p>`,
-      scaffold:['Einerseits kam Hitler … ins Amt.','Andererseits …','Ich finde, der Zeichner hatte …, weil …'],
-      solution:`<p>Die Karikatur trifft weitgehend zu. <strong>Einerseits</strong> kam Hitler am 30. Januar 1933 formal legal ins Amt: Der Reichspräsident ernannte ihn nach der Verfassung. <strong>Andererseits</strong> setzte die NSDAP sofort Gewalt ein: Die SA verfolgte, verhaftete und misshandelte politische Gegner, Grundrechte wurden im Februar 1933 außer Kraft gesetzt, und das Ermächtigungsgesetz wurde im März 1933 unter Drohungen der SA beschlossen. Die „Legalität“ war also tatsächlich nur eine Fassade – genau davor hatte der Zeichner 1932 gewarnt.</p>`,
-      check:['Hast du beide Seiten (legal/Gewalt) abgewogen?','Hast du dein Urteil begründet?']
+      type:'choice', id:'t9a',
+      questions:[
+        // PRÜFEN: Anlass – sehr wahrscheinlich Wahl zur Nationalversammlung (19.1.1919); im Buch nur „1919“.
+        {id:'q1', q:'Schritt 1 – Beschreiben: Zu welchem Anlass entstand das Plakat vermutlich?', options:[
+          {t:'Zur Wahl der Nationalversammlung im Januar 1919', ok:true, fb:'Sehr wahrscheinlich: Das Plakat stammt von 1919, und auf einem Stein steht „Nationalversammlung“. Die DDP warb hier für ihre Ziele für die neue Republik.'},
+          {t:'Zur Reichstagswahl 1932', ok:false, fb:'Das Plakat ist auf 1919 datiert – also aus der Gründungszeit der Republik.'},
+          {t:'Für den Bau eines neuen Rathauses', ok:false, fb:'Der „Neubau“ ist ein Bild (eine Metapher), kein echtes Bauprojekt.'}
+        ]},
+        {id:'q2', q:'Schritt 2 – Untersuchen: Wofür steht das Bild vom „Neubau“?', options:[
+          {t:'Für die Zerstörung durch den Krieg', ok:false, fb:'Das Plakat zeigt kein zerstörtes Haus, sondern eines, das gerade entsteht.'},
+          {t:'Für den Aufbau eines neuen, demokratischen Staates – Stein für Stein', ok:true, fb:'Genau. Nach Krieg und Revolution muss Deutschland neu aufgebaut werden. Jeder Stein ist ein Ziel der DDP.'},
+          {t:'Für die Rückkehr zur Monarchie', ok:false, fb:'Die Ziele wie „Gleiches Recht für Alle“ passen nicht zur Monarchie. Die DDP war eine demokratische Partei.'}
+        ]},
+        {id:'q3', q:'Schritt 3 – Deuten: Wen wollte das Plakat vor allem ansprechen?', options:[
+          {t:'Nur Großgrundbesitzer und Adlige', ok:false, fb:'Schau auf die Steine: Da geht es um Wohnungen, Arbeitsrecht, Kriegsbeschädigte, Bauern …'},
+          {t:'Möglichst viele verschiedene Gruppen: Arbeiter, Bauern, Kriegsversehrte, Gebildete', ok:true, fb:'Richtig. Mit vielen unterschiedlichen „Bausteinen“ wollte die linksliberale DDP Wählerinnen und Wähler aus vielen Schichten gewinnen.'},
+          {t:'Nur Soldaten', ok:false, fb:'Die Kriegsbeschädigten sind nur eine von vielen Gruppen auf dem Plakat.'}
+        ]}
+      ]
+    },{
+      type:'write', id:'t9w', min:150,
+      prompt:`<h4>Schritt 4 – Schreibe: Erkläre die Botschaft von M3.</h4><p>Nutze deine Antworten oben. Schreibe mindestens vier Sätze.</p>`,
+      scaffold:['Das Wahlplakat der … stammt aus dem Jahr …','Es zeigt …','Auf den Steinen stehen Ziele wie …','Die Botschaft lautet: …','Damit möchte die Partei … ansprechen.'],
+      solution:`<p>Das Wahlplakat der linksliberalen <strong>Deutschen Demokratischen Partei (DDP)</strong> stammt aus dem Jahr 1919, vermutlich aus dem Wahlkampf zur Nationalversammlung. Es zeigt einen kräftigen Arbeiter, der aus großen Steinen ein Gebäude errichtet – einen „Neubau“. Auf den Steinen stehen die Ziele der Partei, z. B. „Gleiches Recht für Alle“, „Menschenwürdige Wohnverhältnisse“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“ und „Völkerbund“.</p>
+  <p><strong>Botschaft:</strong> Nach Krieg und Revolution muss Deutschland als demokratischer und sozialer Staat neu aufgebaut werden. Die DDP will diesen Bau Stein für Stein errichten – wer sie wählt, hilft beim Aufbau der Demokratie mit. Mit den vielen verschiedenen Zielen spricht das Plakat möglichst viele Gruppen an: Arbeiter, Bauern, Kriegsversehrte und Gebildete.</p>`,
+      check:['Hast du Partei, Jahr und Art der Quelle genannt?','Hast du das Bild (Neubau, Steine) beschrieben?','Hast du die Botschaft in eigenen Worten erklärt?','Hast du die Zielgruppe genannt?']
     }]
-  }
+  },
+  {
+    id:'m4', label:'M4: Karikatur „legal“ (1932)', title:'Eine Karikatur erschließen (M4)',
+    intro:`<p>Schlage im Buch <strong>S. 49, M4</strong> auf. Hier ist die Karikatur beschrieben:</p>
+  <div class="source">
+  <p>Karikatur von Jacobus Belsen in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“ vom 27. Februar 1932. Titel: <strong>„Wie Herr Hitler das Wort ‚legal‘ in den Mund nimmt“</strong>. Zu sehen ist Hitlers Gesicht in Großaufnahme mit starrem Blick und weit aufgerissenem Mund. Im Mund steht in großen Buchstaben das Wort <strong>„LEGAL“</strong>. Zwischen den Buchstaben sind kleine Figuren zu erkennen, die wie uniformierte SA-Männer aussehen – schau dir die Abbildung im Buch genau an.</p>
+  <p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
+  </div>
+  <div class="source"><p><strong>Hintergrund:</strong> 1930 erklärte Hitler als Zeuge vor dem Reichsgericht unter Eid, die NSDAP wolle nur auf legalem (gesetzmäßigem) Weg an die Macht kommen. Gleichzeitig verübte die SA, die Schlägertruppe der NSDAP, auf den Straßen Gewalt gegen politische Gegner.</p></div>`,
+    // PRÜFEN: Die Figuren im Mund sind auf der Buchabbildung klein – Beschreibung als „wie SA-Männer“ bitte mit dem Original abgleichen.
+    tips:[
+      `Die Redewendung „etwas in den Mund nehmen“ bedeutet: ein Wort aussprechen, benutzen. Was steckt hier aber wörtlich in Hitlers Mund?`,
+      `Bedenke, wer die Karikatur veröffentlicht hat. Welche Haltung hatte die Zeitschrift zur NSDAP?`,
+      `Die Arbeitsschritte zur Karikatur findest du im Buch auf S. 41.`
+    ],
+    parts:[{
+      type:'choice', id:'t10a',
+      questions:[
+        {id:'q1', q:'Wer hat die Karikatur veröffentlicht – und was folgt daraus?', options:[
+          {t:'Eine NSDAP-Zeitung – die Karikatur lobt Hitler.', ok:false, fb:'Schau auf die Quellenangabe: „Der wahre Jakob“ war eine sozialdemokratische Zeitschrift.'},
+          {t:'Eine sozialdemokratische Zeitschrift – sie steht der NSDAP kritisch gegenüber.', ok:true, fb:'Richtig. Der Zeichner ist also parteiisch. Das musst du beim Beurteilen berücksichtigen.'},
+          {t:'Eine neutrale Zeitung ohne Meinung.', ok:false, fb:'Karikaturen sind nie neutral – sie wollen eine Meinung zuspitzen.'}
+        ]},
+        {id:'q2', q:'Was will der Zeichner mit dem Wort „LEGAL“ im Mund zeigen?', options:[
+          {t:'Hitler redet zwar von Legalität – dahinter stehen aber Gewalt und die SA.', ok:true, fb:'Genau. „Legal“ ist nur ein Wort, das Hitler im Mund führt. Was wirklich in ihm steckt, sind gewaltbereite Kämpfer.'},
+          {t:'Hitler hält sich wirklich an alle Gesetze.', ok:false, fb:'Das Bild wirkt bedrohlich und spöttisch – der Zeichner glaubt Hitlers Versprechen gerade nicht.'},
+          {t:'Hitler hat Zahnschmerzen.', ok:false, fb:'Karikaturen übertreiben bewusst. Der aufgerissene Mund ist ein Stilmittel, um auf das Wort „LEGAL“ zu zeigen.'}
+        ]}
+      ]
+    },{
+      type:'write', id:'t10w', min:150,
+      prompt:`<h4>Schreibe: Erschließe die Aussage von M4.</h4><p>Beschreibe, untersuche, deute. Schreibe mindestens vier Sätze.</p>`,
+      scaffold:['Die Karikatur von … erschien am … in …','Sie zeigt …','Der Titel spielt mit der Redewendung …','Der Zeichner kritisiert, dass …','Seine Botschaft an die Leser: …'],
+      solution:`<p>Die Karikatur von Jacobus Belsen erschien am 27. Februar 1932 in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“. Sie zeigt Hitlers Gesicht in Großaufnahme mit weit aufgerissenem Mund. Darin steht groß das Wort „LEGAL“, zwischen den Buchstaben sind kleine uniformierte Figuren zu sehen, die an SA-Männer erinnern.</p>
+  <p>Der Titel spielt mit der Redewendung „etwas in den Mund nehmen“: Hitler <em>sagt</em> zwar „legal“ – er hatte 1930 sogar geschworen, nur legal an die Macht zu wollen. Doch in seinem Mund stecken in Wahrheit die gewalttätigen SA-Truppen.</p>
+  <p><strong>Botschaft:</strong> Glaubt Hitlers Versprechen nicht! Hinter der legalen Fassade steht Gewalt, die NSDAP ist eine Gefahr für die Demokratie. Weil die Zeitschrift der SPD nahestand, ist die Karikatur parteiisch – sie trifft aber einen wahren Kern.</p>`,
+      check:['Hast du Zeichner, Datum und Zeitschrift genannt?','Hast du das Wortspiel „in den Mund nehmen“ erklärt?','Hast du den Hintergrund (Legalitätseid, SA) einbezogen?','Hast du die Botschaft formuliert?']
+    }],
+    expert:{
+      title:'Expertenauftrag (freiwillig): Hatte der Zeichner recht?',
+      parts:[{
+        type:'write', id:'x10', min:120,
+        prompt:`<p>Beurteile mit deinem Wissen, ob die Aussage der Karikatur zutrifft (vgl. Buch Aufgabe 6, S. 42/43). Denke an das, was nach dem 30. Januar 1933 geschah.</p>`,
+        scaffold:['Einerseits kam Hitler … ins Amt.','Andererseits …','Ich finde, der Zeichner hatte …, weil …'],
+        solution:`<p>Die Karikatur trifft weitgehend zu. <strong>Einerseits</strong> kam Hitler am 30. Januar 1933 formal legal ins Amt: Der Reichspräsident ernannte ihn nach der Verfassung. <strong>Andererseits</strong> setzte die NSDAP sofort Gewalt ein: Die SA verfolgte, verhaftete und misshandelte politische Gegner, Grundrechte wurden im Februar 1933 außer Kraft gesetzt, und das Ermächtigungsgesetz wurde im März 1933 unter Drohungen der SA beschlossen. Die „Legalität“ war also tatsächlich nur eine Fassade – genau davor hatte der Zeichner 1932 gewarnt.</p>`,
+        check:['Hast du beide Seiten (legal/Gewalt) abgewogen?','Hast du dein Urteil begründet?']
+      }]
+    }
+  },
+  ]
 },
 {
-  id:'t11', sec:'s3', title:'Warum scheiterte die Weimarer Republik?',
+  id:'t11', sec:'s4', title:'Warum scheiterte die Weimarer Republik?',
   intro:`<p>Historiker erklären das Scheitern <strong>multikausal</strong> – also mit vielen Ursachen, die zusammenwirkten. Ordne jeden Faktor einem Bereich zu. Bei manchen passen zwei Bereiche – die Rückmeldung erklärt dir das.</p>`,
   tips:[
     `„Belastungen aus Krieg und Versailles“ sind Dinge, die die Republik schon bei ihrer Gründung „geerbt“ hat.`,
@@ -653,10 +665,10 @@ const TASKS = [
   }]
 },
 {
-  id:'t12', sec:'s3', title:'Dein Urteil: War Weimar „zum Scheitern verurteilt“?',
+  id:'t12', sec:'s4', title:'Dein Urteil: War Weimar „zum Scheitern verurteilt“?',
   intro:`<p>„Zum Scheitern verurteilt“ heißt: Es hätte gar nicht anders kommen können. Siehst du das auch so? Wäge Gründe dafür und dagegen ab und komme zu einem eigenen, begründeten Urteil.</p>`,
   tips:[
-    `Nutze deine Ergebnisse aus Aufgabe 11: Welche Belastungen gab es von Anfang an?`,
+    `Nutze deine Ergebnisse aus Aufgabe 10: Welche Belastungen gab es von Anfang an?`,
     `Für ein „Nein“ helfen dir die Jahre 1924–1929 und der 30. Januar 1933: Wer hat entschieden?`,
     `Ein gutes Urteil nennt beide Seiten und endet mit einem klaren „Ich bin der Meinung …, weil …“.`
   ],
@@ -698,7 +710,7 @@ const SELF = [
   {id:'k3', t:'Ich kann Stärken und Schwächen der Weimarer Reichsverfassung erklären.', tasks:['t4']},
   {id:'k4', t:'Ich kann erklären, warum extreme Kräfte und die Inflation die Republik bis 1923 bedrohten – auch in Bayern mit dem Hitler-Putsch.', tasks:['t5']},
   {id:'k5', t:'Ich kann erklären, was die Republik Mitte der 1920er-Jahre stabilisierte.', tasks:['t6']},
-  {id:'k6', t:'Ich kann Wahlplakate, Karikaturen und Statistiken mit den Arbeitsschritten erschließen und eigene Fragen stellen.', tasks:['t8','t9','t10']},
+  {id:'k6', t:'Ich kann Wahlplakate, Karikaturen und Statistiken mit den Arbeitsschritten erschließen und eigene Fragen stellen.', tasks:['t8','t9']},
   {id:'k7', t:'Ich kann den Aufstieg der NSDAP beschreiben und die Rolle neuer Wahlkampfmethoden erklären.', tasks:['t7','t8']},
   {id:'k8', t:'Ich kann das Scheitern der Republik mit mehreren Ursachen (multikausal) erklären.', tasks:['t11']},
   {id:'k9', t:'Ich kann begründet Stellung nehmen, ob Weimar „zum Scheitern verurteilt“ war – und erklären, warum Demokratie Schutz braucht.', tasks:['t12']}
@@ -723,7 +735,7 @@ const UNEMP = [['1928',1.4],['1929',1.9],['1930',3.1],['1931',4.5],['1932',5.6]]
    SPEICHER (nur lokal im Browser)
    ===================================================================== */
 const KEY = 'weimar-kapitelabschluss-v1';
-function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, theme:'auto'}; }
+function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, v:{}, theme:'auto'}; }
 function load(){
   try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r && typeof r === 'object') return Object.assign(blank(), r); }catch(e){}
   return blank();
@@ -739,7 +751,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const fmt = n => String(n).replace('.', ',');
 const k = (p, i) => p + ':' + i;
 const PARTS = {};
-TASKS.forEach(t => { t.parts.forEach(p => PARTS[p.id] = {p, t}); if(t.expert) t.expert.parts.forEach(p => PARTS[p.id] = {p, t}); });
+function regParts(o, t, x){
+  (o.parts || []).forEach(p => PARTS[p.id] = {p, t, x});
+  if(o.expert) o.expert.parts.forEach(p => PARTS[p.id] = {p, t, x:true});
+  (o.variants || []).forEach(v => regParts(v, t, x));
+}
+TASKS.forEach(t => regParts(t, t, false));
 
 function itemOf(p, id){ return (p.items || p.questions).find(x => x.id === id); }
 
@@ -770,7 +787,8 @@ function partDone(p){
     default: return true;
   }
 }
-function taskDone(t){ return t.parts.every(partDone); }
+function variantDone(v){ return v.parts.every(partDone); }
+function taskDone(t){ return t.variants ? t.variants.some(variantDone) : t.parts.every(partDone); }
 
 /* =====================================================================
    RENDERN
@@ -880,17 +898,35 @@ function renderPart(p){
   return '';
 }
 function taskNr(t){ return TASKS.indexOf(t) + 1; }
+function renderBody(o){
+  return `${o.intro || ''}
+    <div class="tips">${o.tips.map((tp, i) => `<details><summary>💡 Tipp ${i + 1}</summary><div>${tp}</div></details>`).join('')}</div>
+    ${o.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}
+    ${o.expert ? `<div class="expert"><h4>★ ${o.expert.title}</h4>${o.expert.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}</div>` : ''}`;
+}
 function renderTask(t){
-  return `<article class="task" id="task-${t.id}" aria-labelledby="h-${t.id}">
-    <div class="task-head">
+  const head = `<div class="task-head">
       <h3 id="h-${t.id}" tabindex="-1"><span class="nr">Aufgabe ${taskNr(t)}</span>${t.title}</h3>
       <span class="status" id="st-${t.id}"></span>
-    </div>
-    ${t.intro || ''}
-    <div class="tips">${t.tips.map((tp, i) => `<details><summary>💡 Tipp ${i + 1}</summary><div>${tp}</div></details>`).join('')}</div>
-    ${t.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}
-    ${t.expert ? `<div class="expert"><h4>★ ${t.expert.title}</h4>${t.expert.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}</div>` : ''}
+    </div>`;
+  if(!t.variants) return `<article class="task" id="task-${t.id}" aria-labelledby="h-${t.id}">${head}${renderBody(t)}</article>`;
+  return `<article class="task" id="task-${t.id}" aria-labelledby="h-${t.id}">${head}
+    ${t.intro}
+    <fieldset class="q">
+      <legend>Welche Quelle bearbeitest du?</legend>
+      <div class="chips">${t.variants.map(v => `
+        <label class="chip"><input type="radio" name="var-${t.id}" value="${v.id}" data-variant="${t.id}">${v.label}</label>`).join('')}</div>
+    </fieldset>
+    <p class="vhint" id="vh-${t.id}" aria-live="polite"></p>
+    ${t.variants.map(v => `<div class="variant" id="var-${t.id}-${v.id}" hidden><h4 class="vtitle">${v.title}</h4>${renderBody(v)}</div>`).join('')}
   </article>`;
+}
+function applyVariant(tid){
+  const t = TASKS.find(x => x.id === tid), cur = S.v[tid];
+  t.variants.forEach(v => { document.getElementById(`var-${tid}-${v.id}`).hidden = v.id !== cur; });
+  $('#vh-' + tid).innerHTML = cur
+    ? '★ Freiwillig: Wenn du noch Zeit hast, wähle oben die andere Quelle und bearbeite sie zusätzlich. Deine Antworten bleiben gespeichert.'
+    : 'Wähle oben eine Quelle aus – dann erscheinen die Aufgaben dazu.';
 }
 
 function stageCount(sec){ const ts = TASKS.filter(t => t.sec === sec); return [ts.filter(taskDone).length, ts.length]; }
@@ -1013,6 +1049,10 @@ function restoreAll(){
   });
   document.querySelectorAll('textarea[data-write]').forEach(ta => { ta.value = S.txt[ta.dataset.write] || ''; updWrite(ta.dataset.write); });
   Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
+  TASKS.filter(t => t.variants).forEach(t => {
+    const r = document.querySelector(`input[name="var-${t.id}"][value="${S.v[t.id]}"]`); if(r) r.checked = true;
+    applyVariant(t.id);
+  });
 }
 function updWrite(pid){
   const {p} = PARTS[pid];
@@ -1032,13 +1072,14 @@ function updWrite(pid){
 function updProgress(){
   const done = TASKS.filter(taskDone).length, n = TASKS.length;
   $('#ptext').textContent = `Fortschritt: ${done} von ${n} Aufgaben erledigt`;
-  const pb = $('#pbar'); pb.setAttribute('aria-valuenow', done); pb.setAttribute('aria-valuetext', `${done} von ${n}`);
+  const pb = $('#pbar'); pb.setAttribute('aria-valuemax', n); pb.setAttribute('aria-valuenow', done); pb.setAttribute('aria-valuetext', `${done} von ${n}`);
   pb.firstElementChild.style.width = (done / n * 100) + '%';
   TASKS.forEach(t => {
     const el = document.getElementById('st-' + t.id); if(!el) return;
     const d = taskDone(t);
     el.className = 'status' + (d ? ' done' : '');
-    el.textContent = d ? '✓ erledigt' : '○ offen';
+    const vd = d && t.variants ? t.variants.filter(variantDone).map(v => v.id.toUpperCase()).join(' + ') : '';
+    el.textContent = d ? '✓ erledigt' + (vd ? ` (${vd})` : '') : '○ offen';
   });
   document.querySelectorAll('#nav .navbtn').forEach(b => {
     const s = SECTIONS.find(x => x.id === b.dataset.go);
@@ -1084,13 +1125,12 @@ function buildPrint(){
     <p>Name: ______________________ &nbsp; Datum: ______________</p>
     <p>Erledigte Aufgaben: ${done} von ${TASKS.length}</p><h2>Meine Texte</h2>`;
   let any = false;
-  Object.entries(PARTS).forEach(([pid, {p, t}]) => {
+  Object.entries(PARTS).forEach(([pid, {p, t, x}]) => {
     if(p.type !== 'write') return;
     const txt = (S.txt[pid] || '').trim(); if(!txt) return;
     any = true;
     const tmp = document.createElement('div'); tmp.innerHTML = p.prompt;
-    const isX = t.expert && t.expert.parts.includes(p);
-    h += `<h3>Aufgabe ${taskNr(t)}${isX ? ' (Expertenauftrag)' : ''}: ${esc(t.title)}</h3>
+    h += `<h3>Aufgabe ${taskNr(t)}${x ? ' (Expertenauftrag)' : ''}: ${esc(t.title)}</h3>
       <p><em>${esc(tmp.textContent.trim().slice(0, 300))}</em></p><div class="ptxt">${esc(txt)}</div>`;
   });
   if(!any) h += '<p>Noch keine Texte geschrieben.</p>';
@@ -1108,6 +1148,8 @@ document.addEventListener('change', e => {
   if(el.dataset.part){
     S.a[k(el.dataset.part, el.dataset.item)] = el.value; save();
     showFb(el.dataset.part, el.dataset.item); updProgress();
+  } else if(el.dataset.variant){
+    S.v[el.dataset.variant] = el.value; save(); applyVariant(el.dataset.variant);
   } else if(el.dataset.self){
     S.self[el.dataset.self] = el.value; save();
   }
@@ -1147,7 +1189,7 @@ window.addEventListener('hashchange', () => { const h = location.hash.slice(1); 
 /* =====================================================================
    START
    ===================================================================== */
-['s1', 's2', 's3'].forEach(renderStage);
+['s1', 's2', 's3', 's4'].forEach(renderStage);
 renderEnd();
 renderNav();
 restoreAll();
