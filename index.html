@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weimarer Republik – Kapitelabschluss</title>
+<meta name="description" content="Lernseite zum Kapitelabschluss: Weimarer Republik – die erste deutsche Demokratie (Geschichte, Jahrgangsstufe 9)">
+<style>
+:root{
+  --bg:#f5f4ef; --surface:#ffffff; --surface2:#eeece5; --text:#1b1e23; --muted:#464c55;
+  --line:#c9c4b6; --accent:#1d4b75; --accent-text:#ffffff; --accent-soft:#e3ecf5;
+  --ok:#17602f; --ok-bg:#e5f2e8; --bad:#9c2216; --bad-bg:#fbe8e5;
+  --hint:#7a5300; --hint-bg:#fff4d6; --expert:#4b3a7a; --expert-bg:#f0ecf9;
+  --focus:#c05600; --bar:#1d4b75; --bar2:#7a6a55;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171b; --surface:#1d2127; --surface2:#262b32; --text:#ecebe6; --muted:#bcc0c6;
+    --line:#434a54; --accent:#93bde8; --accent-text:#0e1a26; --accent-soft:#1f2c3a;
+    --ok:#86d9a0; --ok-bg:#15301e; --bad:#ffa093; --bad-bg:#3a1d19;
+    --hint:#f0c66e; --hint-bg:#2e2714; --expert:#c9b8f5; --expert-bg:#2a2340;
+    --focus:#ffb25c; --bar:#93bde8; --bar2:#c9b48f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171b; --surface:#1d2127; --surface2:#262b32; --text:#ecebe6; --muted:#bcc0c6;
+  --line:#434a54; --accent:#93bde8; --accent-text:#0e1a26; --accent-soft:#1f2c3a;
+  --ok:#86d9a0; --ok-bg:#15301e; --bad:#ffa093; --bad-bg:#3a1d19;
+  --hint:#f0c66e; --hint-bg:#2e2714; --expert:#c9b8f5; --expert-bg:#2a2340;
+  --focus:#ffb25c; --bar:#93bde8; --bar2:#c9b48f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3,h4{line-height:1.25;margin:1.2em 0 .5em}
+h1{font-size:1.6rem;margin:0}
+h2{font-size:1.45rem}
+h3{font-size:1.2rem;margin:0}
+h4{font-size:1.05rem}
+p{margin:.6em 0}
+a{color:var(--accent)}
+img,svg{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-text);padding:.75rem 1rem;z-index:10}
+.skip:focus{left:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{max-width:52rem;margin:0 auto;padding:0 16px}
+
+/* Kopfbereich */
+.top{background:var(--surface);border-bottom:2px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;padding-top:.9rem;padding-bottom:.6rem}
+.kicker{font-size:.9rem;color:var(--muted);margin:0}
+nav ul{list-style:none;margin:0;padding:0 0 .7rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.navbtn{min-height:44px;padding:.45rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer;text-align:left}
+.navbtn[aria-current="page"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:600}
+.navbtn .cnt{font-size:.85em;opacity:.9;white-space:nowrap}
+.progress{padding-bottom:.8rem}
+.ptext{font-size:.95rem;margin:0 0 .3rem}
+.pbar{height:14px;border:2px solid var(--accent);border-radius:8px;background:var(--surface);overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.5rem 1rem;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-text);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.secondary{background:var(--surface);color:var(--accent)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btnrow{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+
+main{padding-bottom:3rem}
+section > h2:first-child{margin-top:1.4rem}
+.lead{font-size:1.1rem}
+
+/* Karten */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:1rem 0}
+.stages{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.stages .card{margin:0;display:flex;flex-direction:column;gap:.4rem}
+.stages .card p{margin:.2rem 0;color:var(--muted)}
+.stages .card .btn{margin-top:auto;align-self:flex-start}
+.level{font-size:.9rem;font-weight:600;color:var(--muted)}
+
+/* Aufgaben */
+.task{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:1rem 1.1rem 1.2rem;margin:1.4rem 0;scroll-margin-top:1rem}
+.task-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.4rem .8rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.6rem}
+.task-head h3:focus,section > h2:focus,main:focus{outline:none}
+.nr{display:block;font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.status{font-size:.9rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+.status.done{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.part{margin:1rem 0}
+.part > h4{margin-top:1.2rem}
+.source{background:var(--surface2);border-left:5px solid var(--bar2);padding:.7rem .9rem;border-radius:0 10px 10px 0;margin:.8rem 0}
+.source p:first-child{margin-top:0}
+.source .cap{font-size:.9rem;color:var(--muted)}
+blockquote{margin:.6rem 0;padding:.6rem .9rem;border-left:5px solid var(--bar2);background:var(--surface2);border-radius:0 10px 10px 0}
+
+details{margin:.5rem 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4rem;padding:.3rem .2rem;font-weight:600}
+.tips details{background:var(--hint-bg);border:2px solid var(--hint);border-radius:10px;padding:0 .8rem}
+.tips summary{color:var(--hint)}
+.tips details[open]{padding-bottom:.6rem}
+.tips details > div{color:var(--text)}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:600;margin-bottom:.4rem}
+.q{margin:1.1rem 0;padding-top:.2rem}
+.opts{display:grid;gap:.45rem}
+.opt{display:flex;align-items:flex-start;gap:.65rem;min-height:44px;padding:.55rem .75rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.opt input:focus-visible{outline:none}
+
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.35rem .75rem;border:2px solid var(--line);border-radius:999px;cursor:pointer;background:var(--surface)}
+.chip input{width:1.2rem;height:1.2rem;margin:0;accent-color:var(--accent)}
+.chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.chip:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.chip input:focus-visible{outline:none}
+.sortitem{border-top:1px solid var(--line);padding:.8rem 0}
+.sortitem:first-of-type{border-top:0}
+.sortitem legend{font-weight:500}
+
+.selrow{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;padding:.75rem 0;border-top:1px solid var(--line)}
+.selrow:first-of-type{border-top:0}
+.selrow label{font-weight:600}
+select,textarea,input[type=text]{font:inherit;font-size:max(16px,1rem);color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:10px}
+select{min-height:44px;padding:.4rem .6rem;width:100%;max-width:100%}
+.cloze{margin:0}
+.cloze select{width:auto;display:inline-block;margin:.15rem 0;max-width:100%}
+textarea{width:100%;padding:.7rem;line-height:1.5;resize:vertical;min-height:9rem}
+select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
+
+.fb{margin:.5rem 0 0;padding:.6rem .8rem;border-radius:0 10px 10px 0}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-bg);border-left:6px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:6px dashed var(--bad)}
+.fb-tag{font-weight:700}
+.fb.ok .fb-tag{color:var(--ok)}
+.fb.bad .fb-tag{color:var(--bad)}
+
+.tfbtns{display:flex;flex-wrap:wrap;gap:.45rem}
+
+.write .counter{font-size:.95rem;color:var(--muted)}
+.solution{background:var(--ok-bg);border:2px solid var(--ok);border-radius:10px;padding:.2rem 1rem .6rem;margin-top:.8rem}
+.solution h4{color:var(--ok);margin-top:.8rem}
+.scaffold{background:var(--surface2);border-radius:10px;padding:0 .8rem}
+
+.expert{background:var(--expert-bg);border:2px dashed var(--expert);border-radius:12px;padding:.3rem 1rem .8rem;margin-top:1.4rem}
+.expert > h4{color:var(--expert);margin-top:.7rem}
+
+/* Diagramme */
+.chart{margin:.8rem 0}
+.chart h4{margin:.9rem 0 .3rem;font-size:1rem}
+.brow{display:grid;grid-template-columns:5.2rem 1fr;align-items:center;gap:.5rem;margin:.25rem 0}
+.blabel{font-size:.95rem;font-weight:600}
+.btrack{display:flex;align-items:center;gap:.4rem;min-width:0;padding-right:5rem}
+.bfill{height:1.2rem;background:var(--bar);border-radius:3px;flex:none}
+.bfill.alt{background:var(--bar2)}
+.bval{font-size:.95rem;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left}
+th{background:var(--surface2)}
+
+/* Selbsteinschätzung */
+.self{border-top:1px solid var(--line);padding:.9rem 0}
+.self .chips{margin-top:.4rem}
+.goto{background:none;border:0;color:var(--accent);text-decoration:underline;font:inherit;font-size:.95rem;min-height:44px;padding:0 .3rem;cursor:pointer}
+.phase{border-left:5px solid var(--accent);padding:.1rem 0 .1rem .9rem;margin:1rem 0}
+.phase h3{font-size:1.08rem;margin:.2rem 0}
+.foot{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding:1rem 0 2rem}
+#printout{display:none}
+
+@media (max-width:30rem){
+  .brow{grid-template-columns:4.3rem 1fr}
+  .task{padding:.9rem .8rem 1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;color:#000}
+  body > *:not(#printout){display:none!important}
+  #printout{display:block;font-size:11pt}
+  #printout h1{font-size:16pt}
+  #printout .ptxt{white-space:pre-wrap;border:1px solid #999;padding:6pt;margin:4pt 0 12pt}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <div>
+        <p class="kicker">Geschichte 9 · Kapitelabschluss</p>
+        <h1>Weimarer Republik – die erste deutsche Demokratie</h1>
+      </div>
+      <button class="btn secondary" id="themeBtn" type="button" aria-live="polite">Darstellung: automatisch</button>
+    </div>
+    <nav aria-label="Abschnitte">
+      <ul id="nav"></ul>
+    </nav>
+    <div class="progress">
+      <p class="ptext" id="ptext">0 von 12 Aufgaben erledigt</p>
+      <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section id="sec-start" data-sec="start" aria-labelledby="h-start"></section>
+  <section id="sec-s1" data-sec="s1" aria-labelledby="h-s1" hidden></section>
+  <section id="sec-s2" data-sec="s2" aria-labelledby="h-s2" hidden></section>
+  <section id="sec-s3" data-sec="s3" aria-labelledby="h-s3" hidden></section>
+  <section id="sec-end" data-sec="end" aria-labelledby="h-end" hidden></section>
+</main>
+
+<footer class="wrap foot">
+  Deine Antworten werden nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt, und du brauchst kein Konto.
+</footer>
+
+<div id="printout" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   INHALTE
+   Hinweis für die Lehrkraft: Stellen mit "PRÜFEN:" sind fachlich
+   bewusst markiert – dort war ich mir nicht ganz sicher oder das
+   Schulbuch weicht ab.
+   ===================================================================== */
+
+const SECTIONS = [
+  {id:'start', nav:'Start'},
+  {id:'s1', nav:'Stufe 1: Grundwissen', title:'Stufe 1: Grundwissen', level:'leicht',
+   intro:'Hier sicherst du die wichtigsten Daten und Ereignisse. Bei jeder Antwort bekommst du sofort eine Rückmeldung – du kannst so oft neu wählen, wie du willst.'},
+  {id:'s2', nav:'Stufe 2: Zusammenhänge', title:'Stufe 2: Zusammenhänge', level:'mittel',
+   intro:'Jetzt geht es um das Warum: Welche Stärken und Schwächen hatte die Verfassung? Wie hingen die Krisen zusammen? Was half der Republik?'},
+  {id:'s3', nav:'Stufe 3: Quellen & Urteil', title:'Stufe 3: Quellen & Urteil', level:'schwer',
+   intro:'Du arbeitest mit Statistiken, einem Wahlplakat und einer Karikatur (Buch S. 49, M3 und M4) und bildest dir am Ende ein eigenes Urteil.'},
+  {id:'end', nav:'Abschluss'}
+];
+
+const TASKS = [
+/* ---------------- STUFE 1 ---------------- */
+{
+  id:'t1', sec:'s1', title:'Der Zeitstrahl der Weimarer Republik',
+  intro:`<p>Wie M1 im Buch (S. 48): Wähle zu jedem Datum das passende Ereignis.</p>`,
+  tips:[
+    `Fang mit dem an, was du sicher weißt: Wann wurde Hitler Reichskanzler? Wann begann die Revolution?`,
+    `Die „guten Jahre“ der Republik lagen in der Mitte der 1920er-Jahre. Dazu gehören zwei außenpolitische Erfolge von Stresemann.`
+  ],
+  parts:[{
+    type:'select', id:'t1a',
+    options:[
+      {v:'rev', t:'Revolution in Deutschland', info:'Die Revolution begann Anfang November 1918 mit dem Matrosenaufstand in Kiel.'},
+      {v:'wrv', t:'Inkrafttreten der Weimarer Reichsverfassung', info:'Die Verfassung wurde im Juli 1919 beschlossen und trat im August 1919 in Kraft.'},
+      {v:'krise', t:'Krisenjahr der Republik, u. a. Hitler-Putsch', info:'Das Krisenjahr mit Ruhrbesetzung, Inflation und Hitler-Putsch war 1923.'},
+      {v:'loc', t:'Konferenz von Locarno', info:'Die Konferenz von Locarno fand im Oktober 1925 statt.'},
+      {v:'vb', t:'Aufnahme Deutschlands in den Völkerbund', info:'Deutschland wurde im September 1926 in den Völkerbund aufgenommen.'},
+      {v:'wwk', t:'Beginn der Weltwirtschaftskrise', info:'Die Weltwirtschaftskrise begann im Oktober 1929 mit dem Börsenkrach in New York.'},
+      {v:'praes', t:'Präsidialkabinette', info:'Die Präsidialkabinette regierten von 1930 bis 1933 – also über mehrere Jahre.'},
+      {v:'hitler', t:'Ernennung Hitlers zum Reichskanzler', info:'Hitler wurde am 30. Januar 1933 zum Reichskanzler ernannt.'}
+    ],
+    items:[
+      {id:'a', label:'November 1918', answer:'rev', fb:'Matrosen in Kiel verweigerten Befehle, die Revolution breitete sich aus. Am 9. November 1918 wurde in Berlin die Republik ausgerufen.'},
+      // PRÜFEN: Im Buch (M1) steht „Juli 1919“. Beschlossen am 31.7.1919, in Kraft am 14.8.1919 (so auch S. 46).
+      {id:'b', label:'Juli/August 1919', answer:'wrv', fb:'Die Nationalversammlung beschloss die Verfassung am 31. Juli 1919, am 14. August 1919 trat sie in Kraft. (Im Buch steht bei M1 nur „Juli 1919“.)'},
+      {id:'c', label:'1923', answer:'krise', fb:'Ruhrbesetzung, Hyperinflation und der Hitler-Putsch in München machten 1923 zum Krisenjahr.'},
+      {id:'d', label:'Oktober 1925', answer:'loc', fb:'In Locarno erkannte Deutschland seine Westgrenze zu Frankreich und Belgien an – ein Erfolg Stresemanns.'},
+      {id:'e', label:'September 1926', answer:'vb', fb:'Mit der Aufnahme in den Völkerbund war Deutschland wieder ein gleichberechtigter Partner in Europa.'},
+      {id:'f', label:'Oktober 1929', answer:'wwk', fb:'Der Börsenkrach in New York löste eine weltweite Wirtschaftskrise aus. Deutschland traf sie besonders hart, weil es von US-Krediten abhing.'},
+      {id:'g', label:'1930–1933', answer:'praes', fb:'Ab 1930 regierten Kanzler, die keine Mehrheit im Reichstag hatten, mit Notverordnungen des Reichspräsidenten (Art. 48).'},
+      {id:'h', label:'30. Januar 1933', answer:'hitler', fb:'Reichspräsident Hindenburg ernannte Hitler zum Reichskanzler. Damit endete die Weimarer Demokratie.'}
+    ]
+  }]
+},
+{
+  id:'t2', sec:'s1', title:'Die vier Grundlegenden Daten',
+  intro:`<p>Diese vier Daten musst du sicher können: <strong>1918 Novemberrevolution · 1923 Krisenjahr · 1929 Weltwirtschaftskrise · 30. Januar 1933 Hitler Reichskanzler</strong>. Warum ist jedes davon ein Wendepunkt?</p>`,
+  tips:[
+    `Ein Wendepunkt ist ein Ereignis, nach dem sich die Lage grundlegend verändert.`,
+    `Achte bei 1933 genau darauf, <em>wie</em> Hitler ins Amt kam. Lies dazu auf S. 47 den Abschnitt „Hitler wird Reichskanzler“.`
+  ],
+  parts:[{
+    type:'choice', id:'t2a',
+    questions:[
+      {id:'q1', q:'1918: Was veränderte die Novemberrevolution grundlegend?', options:[
+        {t:'Die Monarchie endete, Deutschland wurde eine Republik.', ok:true, fb:'Der Kaiser dankte ab, am 9. November 1918 wurde die Republik ausgerufen. Damit begann die erste deutsche Demokratie.'},
+        {t:'Deutschland gewann doch noch den Ersten Weltkrieg.', ok:false, fb:'Gerade umgekehrt: Die Revolution fiel in die Zeit der Niederlage. Der Waffenstillstand wurde am 11. November 1918 geschlossen.'},
+        {t:'Hitler kam zum ersten Mal an die Macht.', ok:false, fb:'Hitler spielte 1918 politisch noch keine Rolle. An der Macht war er erst ab 1933.'}
+      ]},
+      {id:'q2', q:'1923: Welche Ereignisse gehören zum Krisenjahr?', options:[
+        {t:'Locarno, Völkerbund, Dawesplan', ok:false, fb:'Das sind Erfolge der Stabilisierung ab 1924 – also das Gegenteil einer Krise.'},
+        {t:'Ruhrbesetzung, Hyperinflation, Hitler-Putsch', ok:true, fb:'Genau: Frankreich und Belgien besetzten das Ruhrgebiet, das Geld verlor völlig seinen Wert, und in München scheiterte Hitlers Putsch.'},
+        {t:'Weltwirtschaftskrise, Präsidialkabinette', ok:false, fb:'Das gehört zur Endphase der Republik ab 1929/1930.'}
+      ]},
+      {id:'q3', q:'1929: Warum wurde die Weltwirtschaftskrise zum Wendepunkt?', options:[
+        {t:'Weil die Inflation von 1923 zurückkam und das Geld wertlos wurde.', ok:false, fb:'Nein, 1929 kam nicht die Inflation zurück. Das Problem war ein Einbruch der Wirtschaft: Firmen gingen pleite, Menschen verloren ihre Arbeit.'},
+        {t:'Weil Deutschland ab sofort keine Reparationen mehr zahlen musste.', ok:false, fb:'Das stimmt so nicht. Entscheidend für den Wendepunkt war die Not vieler Menschen.'},
+        {t:'Weil Massenarbeitslosigkeit und Not viele Menschen zu den radikalen Parteien KPD und NSDAP trieben.', ok:true, fb:'Richtig. 1930 zerbrach außerdem die letzte demokratische Mehrheitsregierung. Danach regierten Präsidialkabinette.'}
+      ]},
+      {id:'q4', q:'30. Januar 1933: Wie wurde Hitler Reichskanzler?', options:[
+        {t:'Die NSDAP gewann bei einer Reichstagswahl die absolute Mehrheit.', ok:false, fb:'Die NSDAP hatte in freien Wahlen nie die absolute Mehrheit. Ihr bestes Ergebnis waren rund 37 % im Juli 1932.'},
+        {t:'Reichspräsident Hindenburg ernannte ihn – gedrängt von konservativen Politikern wie Franz von Papen.', ok:true, fb:'Genau. Die Konservativen glaubten, sie könnten Hitler kontrollieren. Deshalb sagen Historiker: Die Macht wurde ihm „übertragen“, er hat sie nicht „ergriffen“.'},
+        {t:'Er putschte erfolgreich in Berlin.', ok:false, fb:'Hitlers Putsch 1923 in München scheiterte. 1933 kam er auf scheinbar legalem Weg ins Amt.'}
+      ]}
+    ]
+  }]
+},
+{
+  id:'t3', sec:'s1', title:'Die Novemberrevolution 1918',
+  intro:`<p>Wie wurde aus dem Kaiserreich eine Republik? Beantworte die Fragen mit Hilfe von S. 46.</p>`,
+  tips:[
+    `Lies auf S. 46 den Abschnitt „Vom Deutschen Kaiserreich zur Weimarer Republik“ (Zeilen 1–25).`,
+    `Für Bayern: Die Revolution kam dort zwei Tage früher als in Berlin.`
+  ],
+  parts:[{
+    type:'choice', id:'t3a',
+    questions:[
+      {id:'q1', q:'Warum verlangte die Oberste Heeresleitung (OHL) im Herbst 1918 eine Regierung, die vom Reichstag abhängig ist?', options:[
+        {t:'Weil die Generäle überzeugte Demokraten waren.', ok:false, fb:'Die OHL war nicht demokratisch gesinnt. Ihr ging es um etwas anderes.'},
+        {t:'Damit die Politiker – und nicht die Armee – für Niederlage und Waffenstillstand verantwortlich gemacht wurden.', ok:true, fb:'Richtig. So entstand später die falsche „Dolchstoßlegende“: Die Armee sei „im Felde unbesiegt“ und von Politikern „verraten“ worden.'},
+        {t:'Weil die Siegermächte Deutschland bereits besetzt hatten.', ok:false, fb:'Deutschland war im Herbst 1918 nicht besetzt. Die OHL wusste aber, dass der Krieg verloren war.'}
+      ]},
+      {id:'q2', q:'Womit begann die Revolution?', options:[
+        {t:'Matrosen der Kriegsmarine verweigerten den Befehl zu einer letzten, aussichtslosen Seeschlacht.', ok:true, fb:'Genau. Der Aufstand begann in Kiel und breitete sich auf viele Städte aus. Arbeiter und Soldaten schlossen sich an und bildeten Räte.'},
+        {t:'Der Kaiser rief die Republik aus.', ok:false, fb:'Der Kaiser wollte an der Macht bleiben. Er dankte erst unter Druck ab und floh in die Niederlande.'},
+        {t:'Hitler rief zum Aufstand auf.', ok:false, fb:'Hitler hatte 1918 noch keine politische Bedeutung.'}
+      ]},
+      {id:'q3', q:'Am 9. November 1918 wurde in Berlin zweimal die Republik ausgerufen. Welche Aussage stimmt?', options:[
+        {t:'Philipp Scheidemann (SPD) rief die „Deutsche Republik“ aus, Karl Liebknecht (Spartakusbund) die „Freie sozialistische Republik“.', ok:true, fb:'Richtig. Das zeigt: Es gab zwei Vorstellungen – eine parlamentarische Demokratie oder eine sozialistische Räterepublik.'},
+        {t:'Karl Liebknecht (SPD) rief die „Deutsche Republik“ aus, Philipp Scheidemann (Spartakusbund) die „Freie sozialistische Republik“.', ok:false, fb:'Die Namen sind vertauscht. Scheidemann gehörte zur SPD, Liebknecht zum radikalen Spartakusbund.'},
+        {t:'Beide wollten eine Räterepublik nach russischem Vorbild.', ok:false, fb:'Nein, die SPD wollte eine parlamentarische Demokratie mit Wahlen.'}
+      ]},
+      {id:'q4', q:'Was geschah in Bayern?', options:[
+        {t:'Bayern blieb bis 1933 ein Königreich.', ok:false, fb:'Nein, auch in Bayern endete die Monarchie im November 1918.'},
+        {t:'Schon am 7. November 1918 rief Kurt Eisner (USPD) den Freistaat Bayern aus, König Ludwig III. floh.', ok:true, fb:'Richtig. Bayern war damit sogar zwei Tage früher dran als Berlin. Eisner wurde Ministerpräsident, im Februar 1919 wurde er ermordet.'},
+        {t:'In Bayern gab es keine Revolution, sondern Wahlen.', ok:false, fb:'Doch, in München gab es eine Revolution – angeführt von Kurt Eisner.'}
+      ]},
+      {id:'q5', q:'Was stimmt über die Wahl zur Nationalversammlung im Januar 1919?', options:[
+        {t:'Nur Männer mit Besitz durften wählen.', ok:false, fb:'Im Gegenteil: Das Wahlrecht war jetzt allgemein und gleich – für Männer und Frauen.'},
+        {t:'Frauen durften erstmals wählen, die Wahlbeteiligung lag über 80 %, die Mehrheit stimmte für die „Weimarer Koalition“ aus SPD, DDP und Zentrum.', ok:true, fb:'Richtig. Weil es in Berlin unruhig war, tagte die Nationalversammlung in Weimar – daher der Name „Weimarer Republik“.'},
+        {t:'Die NSDAP wurde stärkste Partei.', ok:false, fb:'Die NSDAP gab es 1919 noch nicht (sie entstand 1920 aus der DAP).'}
+      ]}
+    ]
+  }],
+  expert:{
+    title:'Expertenauftrag (freiwillig): Die Rolle des Volkes',
+    parts:[{
+      type:'write', id:'x3', min:150,
+      prompt:`<p>Beurteile: Wie groß war die Rolle des Volkes bei der Neugestaltung Deutschlands 1918/19? Unterscheide dabei, was „von unten“ (durch das Volk) und was „von oben“ (durch Militär und Politiker) geschah.</p>`,
+      scaffold:['„Von unten“ geschah …','„Von oben“ wurde …','Bei der Wahl zur Nationalversammlung …','Insgesamt war die Rolle des Volkes …, weil …'],
+      solution:`<p>Das Volk spielte eine <strong>große Rolle</strong>: Matrosen in Kiel verweigerten Befehle, Arbeiter und Soldaten bildeten in vielen Städten Räte und streikten. Erst dieser Druck „von unten“ führte zur Abdankung des Kaisers und zur Ausrufung der Republik – in Bayern durch Kurt Eisner sogar schon am 7. November.</p>
+<p>Gleichzeitig wurde vieles <strong>„von oben“</strong> gesteuert: Die OHL hatte selbst eine parlamentarische Regierung verlangt, und SPD-Politiker wie Friedrich Ebert wollten keine Räterepublik, sondern eine gewählte Nationalversammlung.</p>
+<p>Bei der Wahl im Januar 1919 entschied dann das ganze Volk – erstmals auch die Frauen – bei über 80 % Wahlbeteiligung. <strong>Fazit:</strong> Ohne das Volk hätte es keine Revolution gegeben. Wie die neue Ordnung genau aussah, legten aber die gewählten Vertreter fest.</p>`,
+      check:['Hast du Beispiele für „von unten“ und „von oben“ genannt?','Hast du die Wahl 1919 erwähnt?','Hast du am Ende ein eigenes Urteil mit Begründung formuliert?']
+    }]
+  }
+},
+/* ---------------- STUFE 2 ---------------- */
+{
+  id:'t4', sec:'s2', title:'Die Weimarer Reichsverfassung: Stärken und Schwächen',
+  intro:`<p>Ordne jedes Merkmal der Verfassung ein: Ist es eher eine <strong>Stärke</strong>, eher eine <strong>Schwäche</strong> – oder <strong>beides</strong>, je nachdem, wie es genutzt wurde? Manchmal sind zwei Antworten vertretbar. Die Rückmeldung sagt dir dann, warum.</p>`,
+  tips:[
+    `Frage dich bei jedem Merkmal: Hilft es der Demokratie – oder kann es von Gegnern der Demokratie ausgenutzt werden?`,
+    `Denk an die Jahre 1930–1933: Welche Regeln der Verfassung haben es möglich gemacht, am Reichstag vorbei zu regieren?`
+  ],
+  parts:[{
+    type:'sort', id:'t4a',
+    cats:[{v:'s',t:'Stärke'},{v:'w',t:'Schwäche'},{v:'b',t:'beides'}],
+    items:[
+      {id:'a', t:'Allgemeines, gleiches und geheimes Wahlrecht für Männer und Frauen ab 20 Jahren', ok:['s'], fb:'Eine klare Stärke: Zum ersten Mal konnten alle Erwachsenen mitbestimmen – auch die Frauen.', hint:'Überlege: Wer durfte im Kaiserreich nicht wählen?'},
+      {id:'b', t:'Grundrechte wie Meinungs-, Presse- und Versammlungsfreiheit stehen in der Verfassung', ok:['s'], fb:'Grundrechte schützen die Bürger vor Willkür des Staates – eine Stärke. (Allerdings konnten einige davon mit Art. 48 vorübergehend außer Kraft gesetzt werden.)', hint:'Wem nützen Grundrechte – den Bürgern oder ihren Gegnern?'},
+      {id:'c', t:'„Die Staatsgewalt geht vom Volke aus“ (Artikel 1)', ok:['s'], fb:'Das ist der Kern der Demokratie: Das Volk ist der Souverän, nicht mehr ein Kaiser.', hint:'Vergleiche mit dem Kaiserreich: Wer hatte dort die Macht?'},
+      {id:'d', t:'Reines Verhältniswahlrecht ohne Sperrklausel (keine 5-%-Hürde)', ok:['w','b'], fb:'Gerecht, weil jede Stimme gleich zählt. Aber: Viele kleine Parteien kamen in den Reichstag, Koalitionen wurden schwierig und zerbrachen schnell. Deshalb meist als Schwäche gesehen.', hint:'Was passiert, wenn sehr viele kleine Parteien im Parlament sitzen?'},
+      {id:'e', t:'Der Reichspräsident wird direkt vom Volk gewählt, für 7 Jahre', ok:['b'], fb:'Die Direktwahl ist demokratisch. Aber sie machte den Präsidenten zu einem starken Gegenspieler des Reichstags – zu einem „Ersatzkaiser“.', hint:'Demokratisch ist die Direktwahl – aber was bedeutet sie für die Macht des Präsidenten?'},
+      {id:'f', t:'Der Reichspräsident kann den Reichskanzler ernennen und entlassen und den Reichstag auflösen', ok:['w'], fb:'Eine Schwäche: So hing die Regierung vom Präsidenten ab statt vom Parlament. Hindenburg nutzte das 1930–1933 aus.', hint:'Von wem ist die Regierung hier abhängig – vom Parlament oder vom Präsidenten?'},
+      {id:'g', t:'Artikel 48: In Notlagen darf der Reichspräsident Notverordnungen erlassen und Grundrechte einschränken', ok:['w','b'], fb:'Gedacht war Art. 48 zum Schutz der Republik – Ebert nutzte ihn 1923 so. Ab 1930 regierten Präsidialkabinette damit aber am Reichstag vorbei. Deshalb gilt er meist als große Schwäche.', hint:'Denk an die Präsidialkabinette 1930–1933.'},
+      {id:'h', t:'Der Reichstag kann den Kanzler stürzen, ohne selbst einen neuen wählen zu müssen', ok:['w'], fb:'Eine Schwäche: Radikale Parteien konnten gemeinsam eine Regierung stürzen, ohne eine eigene Lösung zu haben. (Das Grundgesetz verlangt heute ein „konstruktives Misstrauensvotum“.)', hint:'Was passiert, wenn KPD und NSDAP zwar gemeinsam „nein“ sagen, aber nichts zusammen aufbauen wollen?'},
+      {id:'i', t:'Volksbegehren und Volksentscheid sind möglich', ok:['b'], fb:'Mehr direkte Mitbestimmung ist eine Stärke. Aber Gegner der Republik nutzten das für Hetzkampagnen, z. B. 1929 gegen den Young-Plan.', hint:'Mehr Mitbestimmung ist gut – aber wer könnte das ebenfalls nutzen?'},
+      {id:'j', t:'Gewaltenteilung: Der Reichstag macht die Gesetze, Gerichte sind unabhängig', ok:['s'], fb:'Gewaltenteilung verhindert, dass einer allein alle Macht hat – eine Stärke.', hint:'Was soll Gewaltenteilung verhindern?'}
+    ]
+  }]
+},
+{
+  id:'t5', sec:'s2', title:'1923 – das Krisenjahr',
+  intro:`<p>Vervollständige die Ursache-Folge-Kette Satz für Satz. Wähle in jeder Lücke das passende Wort.</p>`,
+  tips:[
+    `Lies auf S. 46 den Abschnitt „Krisenjahre 1920–1923“ (ab Zeile 52).`,
+    `Inflation heißt: Das Geld verliert an Wert, weil zu viel davon im Umlauf ist.`
+  ],
+  parts:[{
+    type:'cloze', id:'t5a',
+    items:[
+      {id:'a', before:'Viele Deutsche empfanden den Versailler Vertrag als', after:'.', answer:'diktat',
+       options:[{v:'diktat',t:'„Diktatfrieden“'},{v:'gerecht',t:'gerechten Frieden',info:'Kaum jemand in Deutschland hielt den Vertrag für gerecht. Die nationalistische Propaganda nannte ihn anders.'},{v:'sieg',t:'Sieg',info:'Deutschland hatte den Krieg verloren – der Vertrag legte die Friedensbedingungen fest.'}],
+       fb:'Die nationalistische Propaganda sprach vom „Diktatfrieden“ und gab fälschlich den demokratischen Politikern die Schuld.'},
+      {id:'b', before:'Weil Deutschland mit den', after:'im Rückstand war, besetzten französische und belgische Truppen im Januar 1923 das Ruhrgebiet.', answer:'rep',
+       options:[{v:'rep',t:'Reparationen'},{v:'steuern',t:'Steuern',info:'Steuern zahlen Bürger an den eigenen Staat. Hier ging es um Zahlungen an die Siegermächte.'},{v:'kolonien',t:'Kolonien',info:'Kolonien hatte Deutschland nach dem Krieg verloren. Gemeint sind Zahlungen und Lieferungen an die Sieger.'}],
+       fb:'Reparationen sind Entschädigungszahlungen und Sachlieferungen (z. B. Kohle, Holz) an die Siegermächte.'},
+      {id:'c', before:'Die Reichsregierung rief zum', after:'auf.', answer:'streik',
+       options:[{v:'krieg',t:'Krieg gegen Frankreich',info:'Deutschland war militärisch dazu gar nicht in der Lage. Die Regierung wählte eine andere Form des Widerstands.'},{v:'streik',t:'Generalstreik (passiven Widerstand)'},{v:'abzug',t:'sofortigen Rückzug',info:'Die Regierung wollte sich die Besetzung nicht gefallen lassen.'}],
+       fb:'Die Arbeiter im Ruhrgebiet sollten nicht für die Besatzer arbeiten. Ihre Löhne zahlte aber weiter der Staat.'},
+      {id:'d', before:'Um die Streikenden zu bezahlen,', after:'.', answer:'druck',
+       options:[{v:'druck',t:'ließ der Staat immer mehr Geld drucken'},{v:'gold',t:'verkaufte der Staat sein Gold',info:'Das hätte nicht gereicht. Der Staat nutzte eine viel einfachere – und gefährlichere – Lösung.'},{v:'steuer',t:'senkte der Staat die Steuern',info:'Weniger Steuern hätten dem Staat noch weniger Geld gebracht.'}],
+       fb:'Der Staat finanzierte sich mit der Notenpresse. Je mehr Geld es gab, desto weniger war es wert.'},
+      // Zahl: Dollarkurs 20.11.1923 = 4,2 Billionen Mark (gängige Angabe).
+      {id:'e', before:'Es kam zur Hyperinflation: Im November 1923 musste man für einen US-Dollar 4,2', after:'Mark bezahlen.', answer:'bio',
+       options:[{v:'tsd',t:'Tausend',info:'Viel zu wenig – so viel kostete ein Dollar schon Ende 1922.'},{v:'mio',t:'Millionen',info:'Noch zu wenig! Die Zahl war unvorstellbar groß.'},{v:'bio',t:'Billionen'}],
+       fb:'4,2 Billionen – eine Zahl mit 12 Nullen. Ersparnisse wurden wertlos, besonders der Mittelstand verlor sein Vermögen und sein Vertrauen in die Republik.'},
+      {id:'f', before:'In Bayern konnten sich nach 1919 viele rechtsextreme Gruppen ungestört sammeln. Am 8./9. November 1923 versuchte Adolf Hitler in', after:', die Macht an sich zu reißen.', answer:'muc',
+       options:[{v:'ber',t:'Berlin',info:'Hitler wollte zwar nach Berlin marschieren – sein Putsch begann aber in der bayerischen Hauptstadt.'},{v:'muc',t:'München'},{v:'wei',t:'Weimar',info:'Weimar war 1919 der Tagungsort der Nationalversammlung, nicht der Ort des Putsches.'}],
+       fb:'Der Putsch begann im Bürgerbräukeller und endete am nächsten Tag an der Feldherrnhalle im Feuer der Polizei.'},
+      {id:'g', before:'Der Putsch', after:'.', answer:'scheit',
+       options:[{v:'gelang',t:'gelang',info:'Dann wäre Hitler schon 1923 an der Macht gewesen – das war nicht so.'},{v:'scheit',t:'scheiterte'}],
+       fb:'Die bayerische Polizei stoppte den Marsch. Hitler wurde verhaftet und 1924 vor Gericht gestellt.'},
+      {id:'h', before:'Unter Reichskanzler Gustav Stresemann wurde die Währung Ende 1923 durch die Einführung der', after:'stabilisiert.', answer:'renten',
+       options:[{v:'dmark',t:'D-Mark',info:'Die D-Mark wurde erst 1948 eingeführt.'},{v:'renten',t:'Rentenmark'},{v:'euro',t:'Goldmark',info:'Die Goldmark war die Währung des Kaiserreichs. 1923 kam eine neue Übergangswährung.'}],
+       fb:'Die Rentenmark war durch Immobilien gedeckt. Die Menschen vertrauten ihr – die Inflation war gestoppt.'}
+    ]
+  }],
+  expert:{
+    title:'Expertenauftrag (freiwillig): Die Rolle der Justiz',
+    parts:[{
+      type:'write', id:'x5', min:150,
+      prompt:`<div class="source"><p>Hitler wurde 1924 wegen Hochverrats angeklagt. Das Gericht in München verurteilte ihn zur Mindeststrafe von fünf Jahren Festungshaft. Schon nach gut neun Monaten wurde er wieder entlassen. Als Österreicher hätte er nach dem Gesetz ausgewiesen werden können – das Gericht verzichtete darauf.</p></div>
+<p>Erkläre, was dieses Urteil über die Justiz in der Weimarer Republik aussagt, und warum das für die Republik gefährlich war. Entwickle außerdem eine eigene Frage, die du zur Rolle der Justiz gern untersuchen würdest.</p>`,
+      scaffold:['Das Urteil war …, weil …','Viele Richter …','Für die Republik war das gefährlich, weil …','Meine Frage: …'],
+      solution:`<p>Das Urteil war <strong>auffällig milde</strong>: Für einen bewaffneten Umsturzversuch bekam Hitler nur die Mindeststrafe, durfte früh gehen und wurde nicht ausgewiesen. Viele Richter stammten noch aus dem Kaiserreich und lehnten die Republik ab. Man sagt deshalb, die Justiz sei „auf dem rechten Auge blind“ gewesen: Rechte Täter wurden oft milder bestraft als linke.</p>
+<p>Für die Republik war das gefährlich, weil ihre Feinde merkten, dass ein Angriff auf die Demokratie kaum Folgen hatte. Hitler nutzte den Prozess sogar als Bühne für Propaganda und schrieb in der Haft „Mein Kampf“.</p>
+<p><strong>Mögliche eigene Frage:</strong> „Wurden politische Morde von rechts und von links von den Gerichten unterschiedlich bestraft?“</p>`,
+      check:['Hast du erklärt, warum das Urteil mild war?','Hast du die Gefahr für die Republik benannt?','Hast du eine eigene, untersuchbare Frage formuliert?']
+    }]
+  }
+},
+{
+  id:'t6', sec:'s2', title:'Die „Goldenen Zwanziger“ 1924–1929',
+  intro:`<p>Was half der Republik, sich vorübergehend zu stabilisieren? Ordne jeden Faktor ein: <strong>Innenpolitik/Wirtschaft</strong> oder <strong>Außenpolitik</strong>?</p>`,
+  tips:[
+    `Außenpolitik betrifft die Beziehungen zu anderen Staaten (Verträge, Abkommen, Organisationen).`,
+    `Lies auf S. 47 den Abschnitt „Jahre der Stabilisierung 1924–1929“.`
+  ],
+  parts:[{
+    type:'sort', id:'t6a',
+    cats:[{v:'i',t:'Innenpolitik/Wirtschaft'},{v:'a',t:'Außenpolitik'}],
+    items:[
+      {id:'a', t:'Einführung der Rentenmark (November 1923)', ok:['i'], fb:'Eine neue, stabile Währung im Inneren – die Grundlage für alles Weitere.', hint:'Betrifft das ein anderes Land – oder das Geld im eigenen Land?'},
+      {id:'b', t:'Dawesplan (1924): Reparationen werden neu geregelt, amerikanische Kredite fließen', ok:['a','i'], fb:'Beides ist vertretbar: Der Dawesplan war ein internationales Abkommen (außen), seine Wirkung – Kredite und Aufschwung – spürte man in der Wirtschaft (innen).', hint:'Wer hat den Plan ausgehandelt – und wo wirkte er?'},
+      {id:'c', t:'Vertrag von Locarno (1925): Deutschland erkennt seine Westgrenze an', ok:['a'], fb:'Ein Abkommen mit Frankreich und Belgien – Außenpolitik. Stresemann und der französische Außenminister Briand erhielten dafür 1926 den Friedensnobelpreis.', hint:'Mit welchen Staaten wurde hier verhandelt?'},
+      {id:'d', t:'Aufnahme Deutschlands in den Völkerbund (1926)', ok:['a'], fb:'Deutschland war wieder gleichberechtigt in der internationalen Gemeinschaft.', hint:'Der Völkerbund war eine Organisation vieler Staaten.'},
+      {id:'e', t:'Sozialreformen, z. B. die Arbeitslosenversicherung (1927)', ok:['i'], fb:'Sozialreformen sicherten Menschen ab und stärkten das Vertrauen in den Staat – Innenpolitik.', hint:'Für wen ist eine Arbeitslosenversicherung da?'},
+      {id:'f', t:'Moderne Produktionsmethoden wie das Fließband, die Wirtschaft wächst', ok:['i'], fb:'Die deutsche Wirtschaft wurde moderner und produktiver.', hint:'Wo findet das statt – in den eigenen Fabriken?'},
+      {id:'g', t:'Blühende Kultur: Kinos, Rundfunk, Kabaretts, neue Architektur', ok:['i'], fb:'Gesellschaft und Kultur wandelten sich stark – auch die Rolle der Frau. Das gehört zur inneren Entwicklung.', hint:'Das betrifft das Leben der Menschen in Deutschland.'}
+    ]
+  },{
+    type:'choice', id:'t6b',
+    questions:[
+      {id:'q1', q:'Warum war die Stabilisierung trügerisch?', options:[
+        {t:'Weil der Aufschwung stark von kurzfristigen amerikanischen Krediten abhing und nicht alle davon profitierten.', ok:true, fb:'Genau. Als die US-Banken 1929 ihr Geld zurückforderten, brach die deutsche Wirtschaft ein. Außerdem wurde 1925 mit Hindenburg ein Mann der Kaiserzeit Reichspräsident.'},
+        {t:'Weil Stresemann schon 1925 starb.', ok:false, fb:'Stresemann starb erst im Oktober 1929. Sein Tod war ein Verlust – aber nicht der Grund für die Schwäche des Aufschwungs.'},
+        {t:'Weil Deutschland 1926 den Völkerbund wieder verließ.', ok:false, fb:'Das stimmt nicht. Deutschland trat erst 1933 unter Hitler aus.'}
+      ]}
+    ]
+  }]
+},
+{
+  id:'t7', sec:'s2', title:'Stimmt das?',
+  intro:`<p>Entscheide bei jeder Aussage: <strong>stimmt</strong> oder <strong>stimmt nicht</strong>. Lies die Begründung genau – sie ist der eigentliche Lerneffekt.</p>`,
+  tips:[
+    `Achte auf kleine Wörter wie „stärkste“, „absolute“ oder „Ostgrenze“ – sie entscheiden oft.`,
+    `Bei Wahlergebnissen hilft dir die Statistik in Aufgabe 8.`
+  ],
+  parts:[{
+    type:'tf', id:'t7a',
+    items:[
+      // PRÜFEN: Buch S. 47 (Zeitleiste) formuliert „1930 … Aufstieg der NSDAP zur stärksten Kraft im Parlament“ – ungenau.
+      {id:'a', t:'Bei der Reichstagswahl 1930 wurde die NSDAP stärkste Partei.', ok:false, fb:'Im September 1930 kam die NSDAP auf rund 18 % und wurde <strong>zweitstärkste</strong> Partei hinter der SPD. Stärkste Partei wurde sie erst im Juli 1932. (Die Zeitleiste im Buch auf S. 47 ist hier ungenau – der Text auf S. 47 stimmt.)'},
+      {id:'b', t:'Friedrich Ebert (SPD) war der erste Reichspräsident der Weimarer Republik.', ok:true, fb:'Ebert wurde 1919 von der Nationalversammlung gewählt und blieb bis zu seinem Tod 1925 im Amt.'},
+      {id:'c', t:'Paul von Hindenburg wurde 1925 Reichspräsident.', ok:true, fb:'Hindenburg, Generalfeldmarschall und einst Chef der OHL, wurde 1925 vom Volk gewählt – ein Zeichen, dass viele sich nach der Kaiserzeit zurücksehnten.'},
+      {id:'d', t:'Durch den Hitler-Putsch 1923 kam die NSDAP an die Macht.', ok:false, fb:'Der Putsch scheiterte. Hitler zog daraus den Schluss, die Macht künftig auf „legalem“ Weg über Wahlen zu erobern.'},
+      {id:'e', t:'Ab 1930 regierten die Reichskanzler vor allem mit Notverordnungen des Reichspräsidenten.', ok:true, fb:'Die Präsidialkabinette (Brüning, Papen, Schleicher) hatten keine Mehrheit im Reichstag und stützten sich auf Art. 48. Die parlamentarische Demokratie war damit weitgehend außer Kraft.'},
+      {id:'f', t:'Die NSDAP erreichte bei einer freien Reichstagswahl die absolute Mehrheit.', ok:false, fb:'Nie. Ihr bestes Ergebnis in freien Wahlen waren rund 37 % im Juli 1932. Im November 1932 verlor sie sogar Stimmen.'},
+      {id:'g', t:'In Locarno erkannte Deutschland auch seine Ostgrenze zu Polen an.', ok:false, fb:'Nur die <strong>Westgrenze</strong> wurde anerkannt. Weil die Ostgrenze offenblieb, fühlte sich Polen verunsichert.'},
+      {id:'h', t:'Frauen durften 1919 in Deutschland zum ersten Mal wählen.', ok:true, fb:'Bei der Wahl zur Nationalversammlung am 19. Januar 1919 durften Frauen erstmals wählen und gewählt werden.'}
+    ]
+  }]
+},
+/* ---------------- STUFE 3 ---------------- */
+{
+  id:'t8', sec:'s3', title:'Statistik: Krise und Wahlen 1928–1932',
+  intro:`<p>Werte die beiden Diagramme aus. Lies zuerst genau, was dargestellt ist: Zeitraum, Einheit, Quelle.</p>`,
+  tips:[
+    `Prozentpunkte berechnest du, indem du die beiden Prozentwerte voneinander abziehst.`,
+    `Vergleiche, wann die Arbeitslosigkeit stark stieg – und wann die NSDAP stark zulegte.`,
+    `Vorsicht: Wenn zwei Dinge gleichzeitig steigen, ist das eine noch nicht automatisch die einzige Ursache für das andere.`
+  ],
+  parts:[{type:'html', id:'t8chart', html:'CHARTS'},
+  {
+    type:'choice', id:'t8a',
+    questions:[
+      // PRÜFEN: Wahlergebnisse gerundet (NSDAP 2,6 / 18,3 / 37,3 / 33,1; KPD 10,6 / 13,1 / 14,3 / 16,9; SPD 29,8 / 24,5 / 21,6 / 20,4).
+      {id:'q1', q:'Um wie viele Prozentpunkte stieg der Stimmenanteil der NSDAP von 1928 bis Juli 1932?', options:[
+        {t:'um etwa 15 Prozentpunkte', ok:false, fb:'Rechne nach: 37,3 minus 2,6.'},
+        {t:'um etwa 35 Prozentpunkte', ok:true, fb:'37,3 % − 2,6 % ≈ 35 Prozentpunkte. Aus einer Splitterpartei wurde in vier Jahren die stärkste Partei.'},
+        {t:'um etwa 37 Prozentpunkte', ok:false, fb:'Fast – aber du musst den Ausgangswert von 1928 (2,6 %) noch abziehen.'}
+      ]},
+      {id:'q2', q:'Welche Aussage passt zu beiden Diagrammen?', options:[
+        {t:'Als die Arbeitslosigkeit stieg, gewannen vor allem die Parteien am Rand (NSDAP und KPD) – die SPD verlor.', ok:true, fb:'Richtig. Not und Verzweiflung machten radikale Parteien attraktiver. Arbeitslosigkeit war aber nicht der einzige Grund – auch Propaganda, Angst vor dem Kommunismus und Ablehnung der Demokratie spielten eine Rolle.'},
+        {t:'Die Arbeitslosigkeit sank, trotzdem gewann die NSDAP.', ok:false, fb:'Schau noch einmal auf das zweite Diagramm: Die Arbeitslosigkeit stieg bis 1932 stark an.'},
+        {t:'Alle Parteien gewannen gleichmäßig dazu.', ok:false, fb:'Nein – die SPD verlor zum Beispiel von 29,8 % auf 20,4 %.'}
+      ]},
+      {id:'q3', q:'Im November 1932 verlor die NSDAP rund 4 Prozentpunkte. Welche Schlussfolgerung ist richtig?', options:[
+        {t:'Hitler kam trotzdem zwei Monate später an die Macht – nicht durch einen Wahlsieg, sondern durch seine Ernennung.', ok:true, fb:'Genau. Die NSDAP hatte ihren Höhepunkt bei Wahlen wohl überschritten. Entscheidend war am Ende die Entscheidung Hindenburgs und seiner Berater.'},
+        {t:'Damit war die Gefahr durch die NSDAP endgültig vorbei.', ok:false, fb:'Leider nicht: Die NSDAP blieb stärkste Partei, und nur zwei Monate später wurde Hitler Reichskanzler.'},
+        {t:'Die KPD wurde dadurch stärkste Partei.', ok:false, fb:'Die KPD kam im November 1932 auf etwa 17 % – deutlich weniger als die NSDAP.'}
+      ]},
+      {id:'q4', q:'Die NSDAP nutzte neue Methoden im Wahlkampf. Was war 1932 besonders neu?', options:[
+        {t:'Werbespots im Fernsehen', ok:false, fb:'Fernsehen gab es für die Bevölkerung noch nicht.'},
+        {t:'Hitler flog mit dem Flugzeug zu Massenkundgebungen in vielen Städten – oft mehrere an einem Tag.', ok:true, fb:'Richtig („Hitler über Deutschland“). Dazu kamen Lautsprecherwagen, Schallplatten, Filme, Massenaufmärsche und eine einheitliche, einprägsame Plakatwerbung.'},
+        {t:'Die NSDAP verzichtete auf Plakate und Kundgebungen.', ok:false, fb:'Im Gegenteil: Die NSDAP setzte massiv auf Plakate, Aufmärsche und Kundgebungen.'}
+      ]}
+    ]
+  }],
+  expert:{
+    title:'Expertenauftrag (freiwillig): Eigene Fragen an die Statistik',
+    parts:[{
+      type:'write', id:'x8', min:100,
+      prompt:`<p>Eine Statistik beantwortet nicht alles. Formuliere zwei eigene Fragen zu den Belastungen der Republik, die du mit diesen Zahlen <em>nicht</em> beantworten kannst – und schreibe dazu, wo du eine Antwort finden könntest.</p>`,
+      scaffold:['Die Statistik verrät nicht, …','Meine erste Frage lautet: …','Eine Antwort könnte ich finden in …'],
+      solution:`<p><strong>Mögliche Fragen:</strong></p>
+<ul><li>„Wer genau hat die NSDAP gewählt – Arbeitslose, Bauern, Beamte, junge Leute?“ → Untersuchungen zur Wählerschaft, Darstellungen von Historikern.</li>
+<li>„Warum gingen Arbeitslose eher zur KPD oder zur NSDAP?“ → Zeitzeugenberichte, Wahlplakate.</li>
+<li>„Wie viele Menschen lebten zusätzlich in Not, ohne als arbeitslos gezählt zu werden?“ → Statistiken zu Kurzarbeit, Berichte über Armut.</li></ul>`,
+      check:['Sind deine Fragen wirklich nicht mit den Zahlen beantwortbar?','Hast du eine passende Quelle oder Darstellung genannt?']
+    }]
+  }
+},
+{
+  id:'t9', sec:'s3', title:'Ein Wahlplakat untersuchen (M3)',
+  intro:`<p>Schlage im Buch <strong>S. 49, M3</strong> auf. Hier ist das Plakat noch einmal beschrieben:</p>
+<div class="source">
+<p>Wahlplakat der Deutschen Demokratischen Partei (DDP), 1919. Oben steht groß <strong>„Am Neubau“</strong>. Ein kräftiger Arbeiter mit nackten Armen hebt große Steinblöcke und baut damit ein Gebäude. Auf den Steinen stehen Ziele, u. a.: „Menschenwürdige Wohnverhältnisse“, „Gleiches Recht für Alle“, „Gesetzlicher Schutz der Freiheit der Person“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“, „Förderung einer gesunden Bauernsiedlung“, „Eine freie Kirche im freien Staate“, „Dem Befähigten höchste geistige Ausbildung“, „Völkerbund“, „Gerecht verteilte Steuern“, „Nationalversammlung“. Unten steht: <strong>„Die Bausteine der Deutschen Demokratischen Partei“</strong>.</p>
+<p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
+</div>`,
+  tips:[
+    `Arbeitsschritte: 1. Beschreiben (Wer? Wann? Was ist zu sehen?) – 2. Untersuchen (Symbole, Text und Bild) – 3. Deuten (Botschaft, Zielgruppe) – 4. Beurteilen. Die genauen Schritte findest du im Buch auf S. 19.`,
+    `Ein „Neubau“ ist ein Haus, das gerade erst gebaut wird. Was wurde 1919 in Deutschland neu „gebaut“?`
+  ],
+  parts:[{
+    type:'choice', id:'t9a',
+    questions:[
+      // PRÜFEN: Anlass – sehr wahrscheinlich Wahl zur Nationalversammlung (19.1.1919); im Buch nur „1919“.
+      {id:'q1', q:'Schritt 1 – Beschreiben: Zu welchem Anlass entstand das Plakat vermutlich?', options:[
+        {t:'Zur Wahl der Nationalversammlung im Januar 1919', ok:true, fb:'Sehr wahrscheinlich: Das Plakat stammt von 1919, und auf einem Stein steht „Nationalversammlung“. Die DDP warb hier für ihre Ziele für die neue Republik.'},
+        {t:'Zur Reichstagswahl 1932', ok:false, fb:'Das Plakat ist auf 1919 datiert – also aus der Gründungszeit der Republik.'},
+        {t:'Für den Bau eines neuen Rathauses', ok:false, fb:'Der „Neubau“ ist ein Bild (eine Metapher), kein echtes Bauprojekt.'}
+      ]},
+      {id:'q2', q:'Schritt 2 – Untersuchen: Wofür steht das Bild vom „Neubau“?', options:[
+        {t:'Für die Zerstörung durch den Krieg', ok:false, fb:'Das Plakat zeigt kein zerstörtes Haus, sondern eines, das gerade entsteht.'},
+        {t:'Für den Aufbau eines neuen, demokratischen Staates – Stein für Stein', ok:true, fb:'Genau. Nach Krieg und Revolution muss Deutschland neu aufgebaut werden. Jeder Stein ist ein Ziel der DDP.'},
+        {t:'Für die Rückkehr zur Monarchie', ok:false, fb:'Die Ziele wie „Gleiches Recht für Alle“ passen nicht zur Monarchie. Die DDP war eine demokratische Partei.'}
+      ]},
+      {id:'q3', q:'Schritt 3 – Deuten: Wen wollte das Plakat vor allem ansprechen?', options:[
+        {t:'Nur Großgrundbesitzer und Adlige', ok:false, fb:'Schau auf die Steine: Da geht es um Wohnungen, Arbeitsrecht, Kriegsbeschädigte, Bauern …'},
+        {t:'Möglichst viele verschiedene Gruppen: Arbeiter, Bauern, Kriegsversehrte, Gebildete', ok:true, fb:'Richtig. Mit vielen unterschiedlichen „Bausteinen“ wollte die linksliberale DDP Wählerinnen und Wähler aus vielen Schichten gewinnen.'},
+        {t:'Nur Soldaten', ok:false, fb:'Die Kriegsbeschädigten sind nur eine von vielen Gruppen auf dem Plakat.'}
+      ]}
+    ]
+  },{
+    type:'write', id:'t9w', min:150,
+    prompt:`<h4>Schritt 4 – Schreibe: Erkläre die Botschaft von M3.</h4><p>Nutze deine Antworten oben. Schreibe mindestens vier Sätze.</p>`,
+    scaffold:['Das Wahlplakat der … stammt aus dem Jahr …','Es zeigt …','Auf den Steinen stehen Ziele wie …','Die Botschaft lautet: …','Damit möchte die Partei … ansprechen.'],
+    solution:`<p>Das Wahlplakat der linksliberalen <strong>Deutschen Demokratischen Partei (DDP)</strong> stammt aus dem Jahr 1919, vermutlich aus dem Wahlkampf zur Nationalversammlung. Es zeigt einen kräftigen Arbeiter, der aus großen Steinen ein Gebäude errichtet – einen „Neubau“. Auf den Steinen stehen die Ziele der Partei, z. B. „Gleiches Recht für Alle“, „Menschenwürdige Wohnverhältnisse“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“ und „Völkerbund“.</p>
+<p><strong>Botschaft:</strong> Nach Krieg und Revolution muss Deutschland als demokratischer und sozialer Staat neu aufgebaut werden. Die DDP will diesen Bau Stein für Stein errichten – wer sie wählt, hilft beim Aufbau der Demokratie mit. Mit den vielen verschiedenen Zielen spricht das Plakat möglichst viele Gruppen an: Arbeiter, Bauern, Kriegsversehrte und Gebildete.</p>`,
+    check:['Hast du Partei, Jahr und Art der Quelle genannt?','Hast du das Bild (Neubau, Steine) beschrieben?','Hast du die Botschaft in eigenen Worten erklärt?','Hast du die Zielgruppe genannt?']
+  }]
+},
+{
+  id:'t10', sec:'s3', title:'Eine Karikatur erschließen (M4)',
+  intro:`<p>Schlage im Buch <strong>S. 49, M4</strong> auf. Hier ist die Karikatur beschrieben:</p>
+<div class="source">
+<p>Karikatur von Jacobus Belsen in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“ vom 27. Februar 1932. Titel: <strong>„Wie Herr Hitler das Wort ‚legal‘ in den Mund nimmt“</strong>. Zu sehen ist Hitlers Gesicht in Großaufnahme mit starrem Blick und weit aufgerissenem Mund. Im Mund steht in großen Buchstaben das Wort <strong>„LEGAL“</strong>. Zwischen den Buchstaben sind kleine Figuren zu erkennen, die wie uniformierte SA-Männer aussehen – schau dir die Abbildung im Buch genau an.</p>
+<p class="cap">Beschreibung nach der Abbildung im Schulbuch.</p>
+</div>
+<div class="source"><p><strong>Hintergrund:</strong> 1930 erklärte Hitler als Zeuge vor dem Reichsgericht unter Eid, die NSDAP wolle nur auf legalem (gesetzmäßigem) Weg an die Macht kommen. Gleichzeitig verübte die SA, die Schlägertruppe der NSDAP, auf den Straßen Gewalt gegen politische Gegner.</p></div>`,
+  // PRÜFEN: Die Figuren im Mund sind auf der Buchabbildung klein – Beschreibung als „wie SA-Männer“ bitte mit dem Original abgleichen.
+  tips:[
+    `Die Redewendung „etwas in den Mund nehmen“ bedeutet: ein Wort aussprechen, benutzen. Was steckt hier aber wörtlich in Hitlers Mund?`,
+    `Bedenke, wer die Karikatur veröffentlicht hat. Welche Haltung hatte die Zeitschrift zur NSDAP?`,
+    `Die Arbeitsschritte zur Karikatur findest du im Buch auf S. 41.`
+  ],
+  parts:[{
+    type:'choice', id:'t10a',
+    questions:[
+      {id:'q1', q:'Wer hat die Karikatur veröffentlicht – und was folgt daraus?', options:[
+        {t:'Eine NSDAP-Zeitung – die Karikatur lobt Hitler.', ok:false, fb:'Schau auf die Quellenangabe: „Der wahre Jakob“ war eine sozialdemokratische Zeitschrift.'},
+        {t:'Eine sozialdemokratische Zeitschrift – sie steht der NSDAP kritisch gegenüber.', ok:true, fb:'Richtig. Der Zeichner ist also parteiisch. Das musst du beim Beurteilen berücksichtigen.'},
+        {t:'Eine neutrale Zeitung ohne Meinung.', ok:false, fb:'Karikaturen sind nie neutral – sie wollen eine Meinung zuspitzen.'}
+      ]},
+      {id:'q2', q:'Was will der Zeichner mit dem Wort „LEGAL“ im Mund zeigen?', options:[
+        {t:'Hitler redet zwar von Legalität – dahinter stehen aber Gewalt und die SA.', ok:true, fb:'Genau. „Legal“ ist nur ein Wort, das Hitler im Mund führt. Was wirklich in ihm steckt, sind gewaltbereite Kämpfer.'},
+        {t:'Hitler hält sich wirklich an alle Gesetze.', ok:false, fb:'Das Bild wirkt bedrohlich und spöttisch – der Zeichner glaubt Hitlers Versprechen gerade nicht.'},
+        {t:'Hitler hat Zahnschmerzen.', ok:false, fb:'Karikaturen übertreiben bewusst. Der aufgerissene Mund ist ein Stilmittel, um auf das Wort „LEGAL“ zu zeigen.'}
+      ]}
+    ]
+  },{
+    type:'write', id:'t10w', min:150,
+    prompt:`<h4>Schreibe: Erschließe die Aussage von M4.</h4><p>Beschreibe, untersuche, deute. Schreibe mindestens vier Sätze.</p>`,
+    scaffold:['Die Karikatur von … erschien am … in …','Sie zeigt …','Der Titel spielt mit der Redewendung …','Der Zeichner kritisiert, dass …','Seine Botschaft an die Leser: …'],
+    solution:`<p>Die Karikatur von Jacobus Belsen erschien am 27. Februar 1932 in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“. Sie zeigt Hitlers Gesicht in Großaufnahme mit weit aufgerissenem Mund. Darin steht groß das Wort „LEGAL“, zwischen den Buchstaben sind kleine uniformierte Figuren zu sehen, die an SA-Männer erinnern.</p>
+<p>Der Titel spielt mit der Redewendung „etwas in den Mund nehmen“: Hitler <em>sagt</em> zwar „legal“ – er hatte 1930 sogar geschworen, nur legal an die Macht zu wollen. Doch in seinem Mund stecken in Wahrheit die gewalttätigen SA-Truppen.</p>
+<p><strong>Botschaft:</strong> Glaubt Hitlers Versprechen nicht! Hinter der legalen Fassade steht Gewalt, die NSDAP ist eine Gefahr für die Demokratie. Weil die Zeitschrift der SPD nahestand, ist die Karikatur parteiisch – sie trifft aber einen wahren Kern.</p>`,
+    check:['Hast du Zeichner, Datum und Zeitschrift genannt?','Hast du das Wortspiel „in den Mund nehmen“ erklärt?','Hast du den Hintergrund (Legalitätseid, SA) einbezogen?','Hast du die Botschaft formuliert?']
+  }],
+  expert:{
+    title:'Expertenauftrag (freiwillig): Hatte der Zeichner recht?',
+    parts:[{
+      type:'write', id:'x10', min:120,
+      prompt:`<p>Beurteile mit deinem Wissen, ob die Aussage der Karikatur zutrifft (vgl. Buch Aufgabe 6, S. 42/43). Denke an das, was nach dem 30. Januar 1933 geschah.</p>`,
+      scaffold:['Einerseits kam Hitler … ins Amt.','Andererseits …','Ich finde, der Zeichner hatte …, weil …'],
+      solution:`<p>Die Karikatur trifft weitgehend zu. <strong>Einerseits</strong> kam Hitler am 30. Januar 1933 formal legal ins Amt: Der Reichspräsident ernannte ihn nach der Verfassung. <strong>Andererseits</strong> setzte die NSDAP sofort Gewalt ein: Die SA verfolgte, verhaftete und misshandelte politische Gegner, Grundrechte wurden im Februar 1933 außer Kraft gesetzt, und das Ermächtigungsgesetz wurde im März 1933 unter Drohungen der SA beschlossen. Die „Legalität“ war also tatsächlich nur eine Fassade – genau davor hatte der Zeichner 1932 gewarnt.</p>`,
+      check:['Hast du beide Seiten (legal/Gewalt) abgewogen?','Hast du dein Urteil begründet?']
+    }]
+  }
+},
+{
+  id:'t11', sec:'s3', title:'Warum scheiterte die Weimarer Republik?',
+  intro:`<p>Historiker erklären das Scheitern <strong>multikausal</strong> – also mit vielen Ursachen, die zusammenwirkten. Ordne jeden Faktor einem Bereich zu. Bei manchen passen zwei Bereiche – die Rückmeldung erklärt dir das.</p>`,
+  tips:[
+    `„Belastungen aus Krieg und Versailles“ sind Dinge, die die Republik schon bei ihrer Gründung „geerbt“ hat.`,
+    `„Eliten“ sind einflussreiche Personen und Gruppen in Militär, Justiz, Verwaltung und Wirtschaft – und Politiker um den Reichspräsidenten.`
+  ],
+  parts:[{
+    type:'sort', id:'t11a',
+    cats:[{v:'v',t:'Verfassung'},{v:'w',t:'Wirtschaft'},{v:'k',t:'Krieg & Versailles'},{v:'g',t:'Politik & Gesellschaft'},{v:'e',t:'Eliten & Personen'}],
+    items:[
+      {id:'a', t:'Art. 48 machte Regieren ohne Reichstag möglich', ok:['v'], fb:'Eine Regel der Verfassung – sie ermöglichte die Präsidialkabinette.', hint:'In welchem Dokument steht ein „Artikel 48“?'},
+      {id:'b', t:'Viele kleine Parteien im Reichstag, keine Sperrklausel', ok:['v'], fb:'Das Wahlrecht der Verfassung erschwerte stabile Mehrheiten.', hint:'Welche Regel bestimmt, wer in den Reichstag kommt?'},
+      {id:'c', t:'Die Hyperinflation 1923 vernichtete Ersparnisse', ok:['w'], fb:'Eine wirtschaftliche Katastrophe, die besonders den Mittelstand gegen die Republik aufbrachte.', hint:'Es geht um Geld.'},
+      {id:'d', t:'Massenarbeitslosigkeit ab 1929', ok:['w'], fb:'Die Weltwirtschaftskrise trieb Millionen Menschen in Not und zu den Extremen.', hint:'Es geht um Arbeit und Wirtschaft.'},
+      {id:'e', t:'Reparationen und das Gefühl eines „Diktatfriedens“', ok:['k'], fb:'Der Versailler Vertrag belastete die Republik von Anfang an – wirtschaftlich und vor allem psychologisch.', hint:'Woher kamen die Reparationen?'},
+      {id:'f', t:'Die Dolchstoßlegende und Hetze gegen die „Novemberverbrecher“', ok:['k','g'], fb:'Die Lüge entstand aus der Kriegsniederlage (Krieg) und wurde von republikfeindlichen Gruppen in der Politik verbreitet (Politik & Gesellschaft) – beides passt.', hint:'Woraus entstand diese Lüge – und wer verbreitete sie?'},
+      {id:'g', t:'Viele Menschen blieben innerlich Anhänger der Monarchie („Demokratie ohne Demokraten“)', ok:['g'], fb:'Eine Demokratie braucht Bürger, die sie unterstützen. Daran fehlte es in Weimar.', hint:'Es geht um die Einstellung der Bevölkerung.'},
+      {id:'h', t:'KPD und NSDAP bekämpften die Republik, Gewalt auf der Straße', ok:['g'], fb:'Extreme Parteien von links und rechts wollten die Demokratie abschaffen.', hint:'Es geht um Parteien und um das, was auf den Straßen passierte.'},
+      {id:'i', t:'Moderne NS-Propaganda und Führerkult', ok:['g'], fb:'Neue Methoden des Wahlkampfs halfen der NSDAP, Massen zu gewinnen.', hint:'Es geht um Wahlkampf und Beeinflussung der Menschen.'},
+      {id:'j', t:'Richter bestraften rechte Täter oft milde', ok:['e'], fb:'Die Justiz – ein Teil der alten Eliten – schützte die Republik nicht ausreichend.', hint:'Richter gehören zu einer einflussreichen Gruppe im Staat.'},
+      {id:'k', t:'Hindenburg und konservative Politiker um Papen übertrugen Hitler die Macht', ok:['e'], fb:'Am Ende war es die Entscheidung weniger einflussreicher Männer – kein Wahlsieg.', hint:'Wer hat Hitler am 30. Januar 1933 ernannt?'}
+    ]
+  }]
+},
+{
+  id:'t12', sec:'s3', title:'Dein Urteil: War Weimar „zum Scheitern verurteilt“?',
+  intro:`<p>„Zum Scheitern verurteilt“ heißt: Es hätte gar nicht anders kommen können. Siehst du das auch so? Wäge Gründe dafür und dagegen ab und komme zu einem eigenen, begründeten Urteil.</p>`,
+  tips:[
+    `Nutze deine Ergebnisse aus Aufgabe 11: Welche Belastungen gab es von Anfang an?`,
+    `Für ein „Nein“ helfen dir die Jahre 1924–1929 und der 30. Januar 1933: Wer hat entschieden?`,
+    `Ein gutes Urteil nennt beide Seiten und endet mit einem klaren „Ich bin der Meinung …, weil …“.`
+  ],
+  parts:[{
+    type:'write', id:'t12w', min:250,
+    prompt:`<p>Schreibe eine Stellungnahme (mindestens 8 Sätze).</p>`,
+    scaffold:['Für die These, dass Weimar zum Scheitern verurteilt war, spricht …','Außerdem …','Gegen diese These spricht jedoch …','Besonders wichtig finde ich …','Ich bin der Meinung, dass …, weil …'],
+    solution:`<p><strong>Für</strong> die These spricht: Die Republik startete mit schweren Belastungen – Kriegsniederlage, Versailler Vertrag und Dolchstoßlegende. Viele Menschen in Militär, Justiz und Verwaltung lehnten die Demokratie ab. Die Verfassung gab dem Reichspräsidenten mit Art. 48 sehr viel Macht, und die Inflation 1923 sowie die Weltwirtschaftskrise ab 1929 trieben viele Wählerinnen und Wähler zu den Extremen.</p>
+<p><strong>Gegen</strong> die These spricht: Die Republik überstand das Krisenjahr 1923 und erlebte 1924–1929 eine Phase der Stabilisierung mit Erfolgen wie Locarno und der Aufnahme in den Völkerbund. Noch im November 1932 verlor die NSDAP Stimmen. Hitler gewann nie eine Mehrheit, sondern wurde von Hindenburg ernannt – auf Drängen konservativer Politiker wie Papen, die glaubten, ihn kontrollieren zu können. Diese Entscheidung hätte auch anders ausfallen können.</p>
+<p><strong>Urteil:</strong> Ich bin der Meinung, dass die Weimarer Republik es sehr schwer hatte, aber <em>nicht</em> von Anfang an zum Scheitern verurteilt war. Viele Ursachen wirkten zusammen – entscheidend war aber, dass zu wenige Menschen die Demokratie verteidigten. Daraus können wir heute lernen: Eine Demokratie lebt davon, dass Bürgerinnen und Bürger sich beteiligen und für sie eintreten.</p>
+<p class="cap">Auch ein anderes Urteil ist möglich – wenn es gut begründet ist und beide Seiten berücksichtigt.</p>`,
+    check:['Hast du mindestens zwei Gründe für die These genannt?','Hast du mindestens zwei Gründe gegen die These genannt?','Hast du ein klares eigenes Urteil mit „weil“ formuliert?','Hast du Fachbegriffe verwendet (z. B. Art. 48, Präsidialkabinett, Weltwirtschaftskrise)?']
+  }],
+  expert:{
+    title:'Expertenaufträge (freiwillig): Weimar und wir heute',
+    parts:[{
+      type:'write', id:'x12a', min:150,
+      prompt:`<p><strong>A – Was bleibt von 1918?</strong> Bundespräsident Frank-Walter Steinmeier sagte 2018 in einer Gedenkstunde des Bundestages (M2, S. 48):</p>
+<blockquote>„Die Revolution, so ungeplant und improvisiert sie auch war, steht für eine tiefgreifende Zäsur in der deutschen Geschichte, für einen Aufbruch in die Moderne.“</blockquote>
+<p>Nenne drei Errungenschaften der Revolution, die für uns heute wichtig sind (M2), und erkläre an einem Beispiel, wie du selbst Demokratie mitgestalten kannst.</p>`,
+      scaffold:['Eine wichtige Errungenschaft ist …','Heute bedeutet das …','Ich selbst kann mitbestimmen, indem …'],
+      solution:`<p>Errungenschaften laut M2: das <strong>allgemeine und gleiche Wahlrecht – zum ersten Mal auch für Frauen</strong>, die <strong>parlamentarische Demokratie</strong> mit republikanischer Verfassung, der <strong>Achtstundentag</strong>, die <strong>Tarifpartnerschaft</strong> und die <strong>Mitbestimmung durch Betriebsräte</strong>.</p>
+<p>Heute ist es selbstverständlich, dass alle Erwachsenen wählen dürfen und dass Frauen und Männer gleichberechtigt sind – das wurde 1918/19 erkämpft. Ich selbst kann mitgestalten, z. B. in der Schülermitverantwortung (SMV), als Klassensprecherin oder Klassensprecher, in Jugendparlamenten oder später bei Wahlen.</p>`,
+      check:['Hast du drei Errungenschaften genannt?','Hast du einen Bezug zu heute bzw. zu dir hergestellt?']
+    },{
+      type:'write', id:'x12b', min:150,
+      prompt:`<p><strong>B – Eine Persönlichkeit würdigen.</strong> Wähle eine Persönlichkeit aus dem Kapitel (z. B. Friedrich Ebert, Gustav Stresemann, Kurt Eisner oder Marie Juchacz, die 1919 als erste Frau in einem deutschen Parlament sprach). Begründe, warum ihre Leistung bemerkenswert war (vgl. Buch Aufgabe 7).</p>`,
+      scaffold:['Ich habe … gewählt.','In der Zeit von … hat sie/er …','Bemerkenswert finde ich das, weil …'],
+      solution:`<p><strong>Beispiel Gustav Stresemann:</strong> Stresemann übernahm 1923 als Reichskanzler mitten im Krisenjahr Verantwortung. Er beendete den Ruhrkampf und stoppte mit der Rentenmark die Inflation – beides war unbeliebt, aber notwendig. Als Außenminister (1923–1929) erreichte er mit dem Vertrag von Locarno und der Aufnahme in den Völkerbund, dass Deutschland wieder als gleichberechtigter Partner galt. Bemerkenswert ist das, weil er als ehemaliger Monarchist zum „Vernunftrepublikaner“ wurde und für Verständigung statt Revanche eintrat – obwohl er dafür von Rechten heftig angefeindet wurde.</p>`,
+      check:['Hast du konkrete Taten genannt?','Hast du begründet, warum die Leistung bemerkenswert war (Situation, Widerstände)?']
+    }]
+  }
+}
+];
+
+const SELF = [
+  {id:'k1', t:'Ich kann die Geschichte der Weimarer Republik mit den Daten 1918, 1923, 1929 und 30. Januar 1933 gliedern.', tasks:['t1','t2']},
+  {id:'k2', t:'Ich kann am Beispiel der Novemberrevolution beurteilen, welche Rolle das Volk spielte.', tasks:['t3']},
+  {id:'k3', t:'Ich kann Stärken und Schwächen der Weimarer Reichsverfassung erklären.', tasks:['t4']},
+  {id:'k4', t:'Ich kann erklären, warum extreme Kräfte und die Inflation die Republik bis 1923 bedrohten – auch in Bayern mit dem Hitler-Putsch.', tasks:['t5']},
+  {id:'k5', t:'Ich kann erklären, was die Republik Mitte der 1920er-Jahre stabilisierte.', tasks:['t6']},
+  {id:'k6', t:'Ich kann Wahlplakate, Karikaturen und Statistiken mit den Arbeitsschritten erschließen und eigene Fragen stellen.', tasks:['t8','t9','t10']},
+  {id:'k7', t:'Ich kann den Aufstieg der NSDAP beschreiben und die Rolle neuer Wahlkampfmethoden erklären.', tasks:['t7','t8']},
+  {id:'k8', t:'Ich kann das Scheitern der Republik mit mehreren Ursachen (multikausal) erklären.', tasks:['t11']},
+  {id:'k9', t:'Ich kann begründet Stellung nehmen, ob Weimar „zum Scheitern verurteilt“ war – und erklären, warum Demokratie Schutz braucht.', tasks:['t12']}
+];
+const LEVELS = [
+  {v:3, t:'●●● Kann ich sicher'},
+  {v:2, t:'●●○ Kann ich meistens'},
+  {v:1, t:'●○○ Noch unsicher'},
+  {v:0, t:'○○○ Kann ich noch nicht'}
+];
+
+// PRÜFEN: Wahlergebnisse und Arbeitslosenzahlen gerundet nach gängigen Angaben (Jahresdurchschnitt Arbeitslose).
+const ELECTIONS = [
+  {d:'Mai 1928', v:{NSDAP:2.6, KPD:10.6, SPD:29.8}},
+  {d:'Sept. 1930', v:{NSDAP:18.3, KPD:13.1, SPD:24.5}},
+  {d:'Juli 1932', v:{NSDAP:37.3, KPD:14.3, SPD:21.6}},
+  {d:'Nov. 1932', v:{NSDAP:33.1, KPD:16.9, SPD:20.4}}
+];
+const UNEMP = [['1928',1.4],['1929',1.9],['1930',3.1],['1931',4.5],['1932',5.6]];
+
+/* =====================================================================
+   SPEICHER (nur lokal im Browser)
+   ===================================================================== */
+const KEY = 'weimar-kapitelabschluss-v1';
+function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, theme:'auto'}; }
+function load(){
+  try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r && typeof r === 'object') return Object.assign(blank(), r); }catch(e){}
+  return blank();
+}
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* =====================================================================
+   HILFSFUNKTIONEN
+   ===================================================================== */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => String(n).replace('.', ',');
+const k = (p, i) => p + ':' + i;
+const PARTS = {};
+TASKS.forEach(t => { t.parts.forEach(p => PARTS[p.id] = {p, t}); if(t.expert) t.expert.parts.forEach(p => PARTS[p.id] = {p, t}); });
+
+function itemOf(p, id){ return (p.items || p.questions).find(x => x.id === id); }
+
+function evaluate(p, item, v){
+  if(v === undefined || v === null || v === '') return null;
+  switch(p.type){
+    case 'choice': { const o = item.options[+v]; if(!o) return null; return {ok:o.ok, html:o.fb}; }
+    case 'tf': {
+      const said = v === 'w'; const ok = said === item.ok;
+      return {ok, html: ok ? item.fb : 'Die Aussage ' + (item.ok ? '<strong>stimmt</strong>. ' : '<strong>stimmt nicht</strong>. ') + item.fb};
+    }
+    case 'sort': { const ok = item.ok.includes(v); return {ok, html: ok ? item.fb : 'Überlege noch einmal: ' + item.hint}; }
+    case 'select': case 'cloze': {
+      const opts = item.options || p.options; const ok = v === item.answer;
+      if(ok) return {ok, html:item.fb};
+      const o = opts.find(x => x.v === v);
+      return {ok, html:(o && o.info) ? o.info : 'Lies noch einmal im Buch nach.'};
+    }
+  }
+  return null;
+}
+function itemOk(p, item){ const r = evaluate(p, item, S.a[k(p.id, item.id)]); return !!(r && r.ok); }
+function partDone(p){
+  switch(p.type){
+    case 'choice': return p.questions.every(q => itemOk(p, q));
+    case 'tf': case 'sort': case 'select': case 'cloze': return p.items.every(i => itemOk(p, i));
+    case 'write': return !!S.unl[p.id];
+    default: return true;
+  }
+}
+function taskDone(t){ return t.parts.every(partDone); }
+
+/* =====================================================================
+   RENDERN
+   ===================================================================== */
+function fbBox(pid, iid){ return `<div class="fb" id="fb-${pid}-${iid}" aria-live="polite"></div>`; }
+
+function renderChoice(p){
+  return p.questions.map(q => `
+  <fieldset class="q">
+    <legend>${q.q}</legend>
+    <div class="opts">${q.options.map((o, i) => `
+      <label class="opt"><input type="radio" name="${p.id}-${q.id}" value="${i}" data-part="${p.id}" data-item="${q.id}"><span>${o.t}</span></label>`).join('')}
+    </div>${fbBox(p.id, q.id)}
+  </fieldset>`).join('');
+}
+function renderTF(p){
+  return p.items.map((it, n) => `
+  <fieldset class="q">
+    <legend>${n + 1}. „${it.t}“</legend>
+    <div class="tfbtns">
+      <label class="chip"><input type="radio" name="${p.id}-${it.id}" value="w" data-part="${p.id}" data-item="${it.id}">stimmt</label>
+      <label class="chip"><input type="radio" name="${p.id}-${it.id}" value="f" data-part="${p.id}" data-item="${it.id}">stimmt nicht</label>
+    </div>${fbBox(p.id, it.id)}
+  </fieldset>`).join('');
+}
+function renderSort(p){
+  return `<p class="sr-only">Kategorien: ${p.cats.map(c => c.t).join(', ')}</p>` + p.items.map(it => `
+  <fieldset class="sortitem">
+    <legend>${it.t}</legend>
+    <div class="chips">${p.cats.map(c => `
+      <label class="chip"><input type="radio" name="${p.id}-${it.id}" value="${c.v}" data-part="${p.id}" data-item="${it.id}">${c.t}</label>`).join('')}
+    </div>${fbBox(p.id, it.id)}
+  </fieldset>`).join('');
+}
+function renderSelect(p){
+  return p.items.map(it => `
+  <div class="selrow">
+    <label for="sel-${p.id}-${it.id}">${it.label}</label>
+    <select id="sel-${p.id}-${it.id}" data-part="${p.id}" data-item="${it.id}">
+      <option value="">– Ereignis wählen –</option>
+      ${p.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+    </select>${fbBox(p.id, it.id)}
+  </div>`).join('');
+}
+function renderCloze(p){
+  return p.items.map((it, n) => `
+  <div class="selrow">
+    <p class="cloze" id="cz-${p.id}-${it.id}"><span class="sr-only">Satz ${n + 1}: </span>${it.before}
+      <select id="sel-${p.id}-${it.id}" data-part="${p.id}" data-item="${it.id}" aria-label="Lücke ${n + 1}" aria-describedby="cz-${p.id}-${it.id}">
+        <option value="">– wählen –</option>
+        ${it.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+      </select> ${it.after}</p>${fbBox(p.id, it.id)}
+  </div>`).join('');
+}
+function renderWrite(p){
+  return `<div class="write">
+    ${p.prompt}
+    ${p.scaffold ? `<details class="scaffold"><summary>Satzanfänge als Hilfe</summary><ul>${p.scaffold.map(s => `<li>${s}</li>`).join('')}</ul></details>` : ''}
+    <label for="ta-${p.id}"><strong>Deine Antwort</strong></label>
+    <textarea id="ta-${p.id}" data-write="${p.id}" rows="7" spellcheck="true" aria-describedby="cnt-${p.id}"></textarea>
+    <p class="counter" id="cnt-${p.id}" aria-live="polite"></p>
+    <button type="button" class="btn" data-unlock="${p.id}">Musterlösung anzeigen</button>
+    <div class="solution" id="sol-${p.id}" hidden tabindex="-1">
+      <h4>Musterlösung</h4>${p.solution}
+      <h4>Vergleiche mit deinem Text</h4><ul>${p.check.map(c => `<li>${c}</li>`).join('')}</ul>
+      <p>Du kannst deinen Text oben jetzt noch verbessern.</p>
+    </div>
+  </div>`;
+}
+function renderCharts(){
+  const max = 40;
+  const el = ELECTIONS.map(e => `
+    <h4>${e.d}</h4>
+    ${Object.entries(e.v).map(([party, val]) => `
+      <div class="brow"><span class="blabel">${party}</span>
+        <span class="btrack"><span class="bfill${party === 'NSDAP' ? '' : ' alt'}" style="width:${(val / max * 100).toFixed(1)}%"></span><span class="bval">${fmt(val)} %</span></span></div>`).join('')}
+  `).join('');
+  const um = UNEMP.map(([y, v]) => `
+      <div class="brow"><span class="blabel">${y}</span>
+        <span class="btrack"><span class="bfill" style="width:${(v / 6 * 100).toFixed(1)}%"></span><span class="bval">${fmt(v)} Mio.</span></span></div>`).join('');
+  const table = `<details><summary>Zahlen als Tabelle</summary><div class="tablewrap"><table>
+    <caption class="sr-only">Stimmenanteile bei Reichstagswahlen in Prozent</caption>
+    <thead><tr><th scope="col">Wahl</th><th scope="col">NSDAP</th><th scope="col">KPD</th><th scope="col">SPD</th></tr></thead>
+    <tbody>${ELECTIONS.map(e => `<tr><th scope="row">${e.d}</th><td>${fmt(e.v.NSDAP)} %</td><td>${fmt(e.v.KPD)} %</td><td>${fmt(e.v.SPD)} %</td></tr>`).join('')}</tbody></table></div>
+    <div class="tablewrap"><table><caption class="sr-only">Arbeitslose in Millionen</caption>
+    <thead><tr><th scope="col">Jahr</th><th scope="col">Arbeitslose (Jahresdurchschnitt)</th></tr></thead>
+    <tbody>${UNEMP.map(([y, v]) => `<tr><th scope="row">${y}</th><td>${fmt(v)} Mio.</td></tr>`).join('')}</tbody></table></div></details>`;
+  return `<div class="chart card" role="group" aria-label="Diagramm 1: Reichstagswahlen">
+      <strong>Diagramm 1: Stimmenanteile bei den Reichstagswahlen (in %)</strong>
+      ${el}</div>
+    <div class="chart card" role="group" aria-label="Diagramm 2: Arbeitslose">
+      <strong>Diagramm 2: Arbeitslose im Deutschen Reich (Jahresdurchschnitt, in Millionen)</strong>
+      ${um}
+      <p class="cap" style="font-size:.9rem">Daten: amtliche Wahlergebnisse und Arbeitslosenstatistik des Deutschen Reiches, gerundet.</p></div>
+    ${table}`;
+}
+function renderPart(p){
+  switch(p.type){
+    case 'choice': return renderChoice(p);
+    case 'tf': return renderTF(p);
+    case 'sort': return renderSort(p);
+    case 'select': return renderSelect(p);
+    case 'cloze': return renderCloze(p);
+    case 'write': return renderWrite(p);
+    case 'html': return p.html === 'CHARTS' ? renderCharts() : p.html;
+  }
+  return '';
+}
+function taskNr(t){ return TASKS.indexOf(t) + 1; }
+function renderTask(t){
+  return `<article class="task" id="task-${t.id}" aria-labelledby="h-${t.id}">
+    <div class="task-head">
+      <h3 id="h-${t.id}" tabindex="-1"><span class="nr">Aufgabe ${taskNr(t)}</span>${t.title}</h3>
+      <span class="status" id="st-${t.id}"></span>
+    </div>
+    ${t.intro || ''}
+    <div class="tips">${t.tips.map((tp, i) => `<details><summary>💡 Tipp ${i + 1}</summary><div>${tp}</div></details>`).join('')}</div>
+    ${t.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}
+    ${t.expert ? `<div class="expert"><h4>★ ${t.expert.title}</h4>${t.expert.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}</div>` : ''}
+  </article>`;
+}
+
+function stageCount(sec){ const ts = TASKS.filter(t => t.sec === sec); return [ts.filter(taskDone).length, ts.length]; }
+
+function renderStart(){
+  const st = SECTIONS.filter(s => s.level);
+  $('#sec-start').innerHTML = `
+    <h2 id="h-start" tabindex="-1">Willkommen zum Kapitelabschluss!</h2>
+    <p class="lead">Vierzehn Jahre lang war Deutschland eine Demokratie – zum ersten Mal in seiner Geschichte. Sie begann 1918 mit einer Revolution und endete 1933 mit Hitler als Reichskanzler. Wie konnte das passieren? Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
+    <div class="card">
+      <h3>So funktioniert’s</h3>
+      <ul>
+        <li>Die Aufgaben werden von Stufe zu Stufe schwieriger – fang am besten bei Stufe 1 an.</li>
+        <li>Nach jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung. Falsch ist nicht schlimm: Du kannst neu wählen.</li>
+        <li>Bei jeder Aufgabe gibt es Tipps. 💡</li>
+        <li>Bei Schreibaufgaben schreibst du zuerst selbst – danach kannst du die Musterlösung öffnen.</li>
+        <li>★ Expertenaufträge sind freiwillig – für alle, die mehr wissen wollen.</li>
+        <li>Halte dein Geschichtsbuch bereit (S. 46–49).</li>
+      </ul>
+    </div>
+    <h3 style="margin-top:1.4rem">Deine Stationen</h3>
+    <div class="stages">
+      ${st.map(s => { const [d, n] = stageCount(s.id); return `
+      <div class="card">
+        <span class="level">Schwierigkeit: ${s.level}</span>
+        <h3>${s.title}</h3>
+        <p>${TASKS.filter(t => t.sec === s.id).map(t => t.title).join(' · ')}</p>
+        <p><strong>${d} von ${n}</strong> erledigt</p>
+        <button class="btn" type="button" data-go="${s.id}">${d === 0 ? 'Starten' : (d === n ? 'Ansehen' : 'Weitermachen')}</button>
+      </div>`; }).join('')}
+      <div class="card">
+        <span class="level">Zum Schluss</span>
+        <h3>Abschluss</h3>
+        <p>Zusammenfassung und Selbsteinschätzung: Was kann ich schon?</p>
+        <button class="btn secondary" type="button" data-go="end">Zum Abschluss</button>
+      </div>
+    </div>`;
+}
+
+function renderStage(sec){
+  const s = SECTIONS.find(x => x.id === sec);
+  const i = SECTIONS.indexOf(s);
+  const next = SECTIONS[i + 1], prev = SECTIONS[i - 1];
+  $('#sec-' + sec).innerHTML = `
+    <h2 id="h-${sec}" tabindex="-1">${s.title}</h2>
+    <p class="level">Schwierigkeit: ${s.level}</p>
+    <p>${s.intro}</p>
+    ${TASKS.filter(t => t.sec === sec).map(renderTask).join('')}
+    <div class="btnrow">
+      <button class="btn secondary" type="button" data-go="${prev.id}">← ${prev.nav}</button>
+      <button class="btn" type="button" data-go="${next.id}">Weiter: ${next.nav} →</button>
+    </div>`;
+}
+
+function renderEnd(){
+  $('#sec-end').innerHTML = `
+    <h2 id="h-end" tabindex="-1">Abschluss</h2>
+    <p id="endstatus"></p>
+    <h3>Das Wichtigste in Kürze</h3>
+    <div class="phase"><h3>1918/19 – Revolution und Neubeginn</h3>
+      <p>Der Weltkrieg war verloren. Die OHL schob die Verantwortung auf die Politiker ab. Ein Matrosenaufstand löste die <strong>Novemberrevolution</strong> aus: Am 9. November 1918 dankte der Kaiser ab, die Republik wurde ausgerufen – in Bayern rief Kurt Eisner schon am 7. November den Freistaat aus. Im Januar 1919 wählten erstmals auch Frauen die Nationalversammlung. Die <strong>Weimarer Reichsverfassung</strong> (in Kraft am 14. August 1919) brachte Grundrechte und Demokratie, gab aber dem Reichspräsidenten als „Ersatzkaiser“ große Macht (Art. 48).</p></div>
+    <div class="phase"><h3>1919–1923 – Krisenjahre</h3>
+      <p>Der Versailler Vertrag galt als „Diktatfrieden“, die Dolchstoßlegende vergiftete das Klima. Extreme von rechts und links verübten Putsche und Morde. <strong>1923</strong> wurde zum Krisenjahr: Ruhrbesetzung, Hyperinflation und der gescheiterte <strong>Hitler-Putsch in München</strong>. Die Justiz verurteilte Hitler nur milde.</p></div>
+    <div class="phase"><h3>1924–1929 – Stabilisierung</h3>
+      <p>Rentenmark, Dawesplan und US-Kredite stabilisierten die Wirtschaft. Außenminister Stresemann erreichte mit <strong>Locarno</strong> (1925) und dem <strong>Völkerbund</strong> (1926) Verständigung. Kultur und Gesellschaft blühten auf. Doch der Aufschwung stand auf wackligen Füßen, und 1925 wurde Hindenburg Reichspräsident.</p></div>
+    <div class="phase"><h3>1929–1933 – Scheitern</h3>
+      <p>Die <strong>Weltwirtschaftskrise</strong> ab 1929 brachte Massenarbeitslosigkeit. 1930 zerbrach die letzte demokratische Mehrheitsregierung, es folgten <strong>Präsidialkabinette</strong> mit Notverordnungen. Mit moderner Propaganda wurde die NSDAP im Juli 1932 stärkste Partei. Am <strong>30. Januar 1933</strong> ernannte Hindenburg Hitler zum Reichskanzler – die Macht wurde ihm übertragen.</p></div>
+    <div class="card"><strong>Merke:</strong> Das Scheitern der Weimarer Republik hatte viele Ursachen (multikausal). Zwangsläufig war es nicht – entscheidend war auch, dass zu wenige Menschen die Demokratie verteidigten.</div>
+
+    <h3>Selbsteinschätzung: Was kann ich schon?</h3>
+    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben.</p>
+    ${SELF.map(s => `
+      <fieldset class="self">
+        <legend>${s.t}</legend>
+        <div class="chips">${LEVELS.map(l => `
+          <label class="chip"><input type="radio" name="self-${s.id}" value="${l.v}" data-self="${s.id}">${l.t}</label>`).join('')}</div>
+        <p style="margin:.3rem 0 0;font-size:.95rem">Üben mit: ${s.tasks.map(id => { const t = TASKS.find(x => x.id === id); return `<button type="button" class="goto" data-task="${id}">Aufgabe ${taskNr(t)}</button>`; }).join(' ')}</p>
+      </fieldset>`).join('')}
+
+    <h3>Deine Ergebnisse sichern</h3>
+    <p>Drucke deine Texte und deine Selbsteinschätzung aus oder speichere sie als PDF (im Druckfenster „Als PDF speichern“ wählen).</p>
+    <div class="btnrow">
+      <button class="btn" type="button" id="printBtn">🖨 Drucken / als PDF speichern</button>
+      <button class="btn secondary" type="button" id="resetBtn">Alles zurücksetzen</button>
+    </div>`;
+}
+
+function renderNav(){
+  $('#nav').innerHTML = SECTIONS.map(s => {
+    let c = '';
+    if(s.level){ const [d, n] = stageCount(s.id); c = ` <span class="cnt">(${d}/${n})</span>`; }
+    return `<li><button class="navbtn" type="button" data-go="${s.id}">${s.nav}${c}</button></li>`;
+  }).join('');
+  markNav();
+}
+function markNav(){
+  document.querySelectorAll('#nav .navbtn').forEach(b => {
+    if(b.dataset.go === current) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+
+/* =====================================================================
+   ZUSTAND IN DIE OBERFLÄCHE ÜBERTRAGEN
+   ===================================================================== */
+function showFb(pid, iid){
+  const {p} = PARTS[pid]; const item = itemOf(p, iid);
+  const el = document.getElementById(`fb-${pid}-${iid}`); if(!el) return;
+  const r = evaluate(p, item, S.a[k(pid, iid)]);
+  if(!r){ el.className = 'fb'; el.innerHTML = ''; return; }
+  el.className = 'fb ' + (r.ok ? 'ok' : 'bad');
+  el.innerHTML = `<span class="fb-tag">${r.ok ? '✓ Richtig!' : '✗ Noch nicht richtig.'}</span> ${r.html}`;
+}
+function restoreAll(){
+  Object.entries(S.a).forEach(([key, v]) => {
+    const [pid, iid] = key.split(':'); if(!PARTS[pid]) return;
+    const sel = document.querySelector(`select[data-part="${pid}"][data-item="${iid}"]`);
+    if(sel){ sel.value = v; }
+    else { const r = document.querySelector(`input[name="${pid}-${iid}"][value="${v}"]`); if(r) r.checked = true; }
+    showFb(pid, iid);
+  });
+  document.querySelectorAll('textarea[data-write]').forEach(ta => { ta.value = S.txt[ta.dataset.write] || ''; updWrite(ta.dataset.write); });
+  Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
+}
+function updWrite(pid){
+  const {p} = PARTS[pid];
+  const len = (S.txt[pid] || '').trim().length;
+  const btn = document.querySelector(`[data-unlock="${pid}"]`);
+  const cnt = document.getElementById('cnt-' + pid);
+  const sol = document.getElementById('sol-' + pid);
+  if(S.unl[pid]){
+    sol.hidden = false; btn.hidden = true;
+    cnt.textContent = `${len} Zeichen geschrieben.`;
+  } else {
+    const rest = p.min - len;
+    btn.disabled = rest > 0;
+    cnt.textContent = rest > 0 ? `Schreib zuerst selbst: Noch ${rest} Zeichen, dann kannst du die Musterlösung öffnen.` : 'Gut! Du kannst jetzt die Musterlösung öffnen.';
+  }
+}
+function updProgress(){
+  const done = TASKS.filter(taskDone).length, n = TASKS.length;
+  $('#ptext').textContent = `Fortschritt: ${done} von ${n} Aufgaben erledigt`;
+  const pb = $('#pbar'); pb.setAttribute('aria-valuenow', done); pb.setAttribute('aria-valuetext', `${done} von ${n}`);
+  pb.firstElementChild.style.width = (done / n * 100) + '%';
+  TASKS.forEach(t => {
+    const el = document.getElementById('st-' + t.id); if(!el) return;
+    const d = taskDone(t);
+    el.className = 'status' + (d ? ' done' : '');
+    el.textContent = d ? '✓ erledigt' : '○ offen';
+  });
+  document.querySelectorAll('#nav .navbtn').forEach(b => {
+    const s = SECTIONS.find(x => x.id === b.dataset.go);
+    if(s && s.level){ const [d, m] = stageCount(s.id); b.querySelector('.cnt').textContent = `(${d}/${m})`; }
+  });
+  const es = $('#endstatus');
+  if(es) es.textContent = done === n ? `Stark – du hast alle ${n} Aufgaben erledigt!` : `Du hast ${done} von ${n} Aufgaben erledigt. Offene Aufgaben kannst du jederzeit nachholen.`;
+}
+
+/* =====================================================================
+   NAVIGATION
+   ===================================================================== */
+let current = 'start';
+function go(sec, focusEl){
+  if(!SECTIONS.some(s => s.id === sec)) sec = 'start';
+  current = sec;
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== sec);
+  if(sec === 'start') renderStart();
+  markNav();
+  try{ history.replaceState(null, '', '#' + sec); }catch(e){}
+  const target = focusEl || document.getElementById('h-' + sec);
+  window.scrollTo(0, 0);
+  if(target){ target.focus({preventScroll:true}); if(focusEl) target.scrollIntoView({block:'start'}); }
+}
+
+/* =====================================================================
+   DARSTELLUNG (hell/dunkel)
+   ===================================================================== */
+const THEMES = {auto:'automatisch', light:'hell', dark:'dunkel'};
+function applyTheme(){
+  const t = S.theme || 'auto';
+  if(t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  $('#themeBtn').textContent = 'Darstellung: ' + THEMES[t];
+}
+
+/* =====================================================================
+   DRUCKANSICHT
+   ===================================================================== */
+function buildPrint(){
+  const done = TASKS.filter(taskDone).length;
+  let h = `<h1>Mein Ergebnis: Weimarer Republik – die erste deutsche Demokratie</h1>
+    <p>Name: ______________________ &nbsp; Datum: ______________</p>
+    <p>Erledigte Aufgaben: ${done} von ${TASKS.length}</p><h2>Meine Texte</h2>`;
+  let any = false;
+  Object.entries(PARTS).forEach(([pid, {p, t}]) => {
+    if(p.type !== 'write') return;
+    const txt = (S.txt[pid] || '').trim(); if(!txt) return;
+    any = true;
+    const tmp = document.createElement('div'); tmp.innerHTML = p.prompt;
+    const isX = t.expert && t.expert.parts.includes(p);
+    h += `<h3>Aufgabe ${taskNr(t)}${isX ? ' (Expertenauftrag)' : ''}: ${esc(t.title)}</h3>
+      <p><em>${esc(tmp.textContent.trim().slice(0, 300))}</em></p><div class="ptxt">${esc(txt)}</div>`;
+  });
+  if(!any) h += '<p>Noch keine Texte geschrieben.</p>';
+  h += '<h2>Meine Selbsteinschätzung</h2><ul>';
+  SELF.forEach(s => { const l = LEVELS.find(x => String(x.v) === String(S.self[s.id])); h += `<li>${esc(s.t)}<br><strong>${l ? l.t : '– nicht ausgefüllt –'}</strong></li>`; });
+  h += '</ul>';
+  $('#printout').innerHTML = h;
+}
+
+/* =====================================================================
+   EREIGNISSE
+   ===================================================================== */
+document.addEventListener('change', e => {
+  const el = e.target;
+  if(el.dataset.part){
+    S.a[k(el.dataset.part, el.dataset.item)] = el.value; save();
+    showFb(el.dataset.part, el.dataset.item); updProgress();
+  } else if(el.dataset.self){
+    S.self[el.dataset.self] = el.value; save();
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if(el.dataset.write){ S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.go){ go(b.dataset.go); return; }
+  if(b.dataset.unlock){
+    const pid = b.dataset.unlock;
+    if((S.txt[pid] || '').trim().length < PARTS[pid].p.min) return;
+    S.unl[pid] = true; save(); updWrite(pid); updProgress();
+    document.getElementById('sol-' + pid).focus();
+    return;
+  }
+  if(b.dataset.task){
+    const t = TASKS.find(x => x.id === b.dataset.task);
+    go(t.sec, document.getElementById('h-' + t.id)); return;
+  }
+  if(b.id === 'themeBtn'){
+    const order = ['auto', 'light', 'dark'];
+    S.theme = order[(order.indexOf(S.theme || 'auto') + 1) % 3]; save(); applyTheme(); return;
+  }
+  if(b.id === 'printBtn'){ buildPrint(); window.print(); return; }
+  if(b.id === 'resetBtn'){
+    if(confirm('Wirklich alle Antworten, Texte und die Selbsteinschätzung löschen?')){
+      const th = S.theme; S = blank(); S.theme = th; save(); location.hash = '#start'; location.reload();
+    }
+  }
+});
+window.addEventListener('beforeprint', buildPrint);
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(h && h !== current) go(h); });
+
+/* =====================================================================
+   START
+   ===================================================================== */
+['s1', 's2', 's3'].forEach(renderStage);
+renderEnd();
+renderNav();
+restoreAll();
+applyTheme();
+updProgress();
+(function(){
+  const h = (location.hash || '').slice(1);
+  current = SECTIONS.some(s => s.id === h) ? h : 'start';
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== current);
+  if(current === 'start') renderStart();
+  markNav();
+})();
+</script>
+</body>
+</html>
