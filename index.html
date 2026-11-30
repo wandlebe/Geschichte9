@@ -312,6 +312,14 @@ html{scroll-padding-top:4rem}
 .sb-game{display:flex;gap:.7rem;white-space:nowrap;flex:none}
 .sb-bar{height:6px;background:rgba(255,255,255,.15)}
 .sb-bar span{display:block;height:100%;width:0;background:#f2c230;transition:width .3s}
+/* Namensseite */
+.gate nav,.gate .progress,.gate .stickybar{display:none!important}
+.namecard{max-width:34rem;border-top:8px solid var(--stage)}
+.namecard input[type=text]{width:100%;min-height:48px;padding:.5rem .8rem;margin:.3rem 0}
+.namecard input[aria-invalid="true"]{border-color:var(--bad);border-style:dashed}
+.namecard .err{color:var(--bad);font-weight:700;margin:.2rem 0 .6rem}
+.namecard .err:empty{display:none}
+.hello{font-size:1.1rem;margin:.2rem 0 1rem}
 /* Zeitstrahl */
 .tl{list-style:none;margin:1rem 0;padding:0 0 0 2rem;position:relative}
 .tl::before{content:"";position:absolute;left:.62rem;top:.5rem;bottom:1.2rem;width:5px;border-radius:3px;background:linear-gradient(var(--blue),var(--yellow),var(--red),var(--ink))}
@@ -375,6 +383,7 @@ html{scroll-padding-top:4rem}
 </div>
 
 <main id="main" class="wrap" tabindex="-1">
+  <section id="sec-name" data-sec="name" aria-labelledby="h-name" hidden></section>
   <section id="sec-start" data-sec="start" aria-labelledby="h-start"></section>
   <section id="sec-s1" data-sec="s1" aria-labelledby="h-s1" hidden></section>
   <section id="sec-s2" data-sec="s2" aria-labelledby="h-s2" hidden></section>
@@ -384,7 +393,7 @@ html{scroll-padding-top:4rem}
 </main>
 
 <footer class="wrap foot">
-  Deine Antworten werden nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt, und du brauchst kein Konto.
+  Dein Name und deine Antworten werden nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt, und du brauchst kein Konto.
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -897,7 +906,7 @@ const UNEMP = [['1928',1.4],['1929',1.9],['1930',3.1],['1931',4.5],['1932',5.6]]
    SPEICHER (nur lokal im Browser)
    ===================================================================== */
 const KEY = 'weimar-kapitelabschluss-v1';
-function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, v:{}, first:{}, streak:0, best:0, badges:{}, rank:0, theme:'auto'}; }
+function blank(){ return {name:'', a:{}, txt:{}, unl:{}, self:{}, v:{}, first:{}, streak:0, best:0, badges:{}, rank:0, theme:'auto'}; }
 function load(){
   try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r && typeof r === 'object') return Object.assign(blank(), r); }catch(e){}
   return blank();
@@ -1175,6 +1184,7 @@ function renderStart(){
   const st = SECTIONS.filter(s => s.level);
   $('#sec-start').innerHTML = `
     <div class="sechead"><h2 id="h-start" tabindex="-1">Willkommen zum Kapitelabschluss!</h2></div>
+    <p class="hello">👋 Hallo, <strong>${esc(S.name)}</strong>! <button type="button" class="goto" data-go="name">Namen ändern</button></p>
     <div class="card rankcard" id="rankcard" data-stage="end"></div>
     <p class="lead hero-lead">Vierzehn Jahre lang war Deutschland eine Demokratie – zum ersten Mal in seiner Geschichte. Sie begann 1918 mit einer Revolution und endete 1933 mit Hitler als Reichskanzler. Wie konnte das passieren? Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
     <h3>Vier Daten, die du kennen musst</h3>
@@ -1215,6 +1225,24 @@ function renderStart(){
       </div>
     </div>`;
   renderGameUI();
+}
+
+function renderName(){
+  const edit = !!S.name;
+  $('#sec-name').innerHTML = `
+    <div class="sechead"><h2 id="h-name" tabindex="-1">${edit ? 'Namen ändern' : 'Bevor es losgeht …'}</h2></div>
+    <div class="card namecard" data-stage="end">
+      <form id="nameForm" novalidate>
+        <label for="nameInput"><strong>Wie heißt du?</strong></label>
+        <p id="nameHint">Vorname und der erste Buchstabe deines Nachnamens reichen, z. B. „Lena M.“. Dein Name bleibt nur auf diesem Gerät und steht am Ende auf deinem Ausdruck.</p>
+        <input type="text" id="nameInput" name="name" maxlength="40" autocomplete="off" spellcheck="false" aria-describedby="nameHint nameErr" value="${esc(S.name)}">
+        <p class="err" id="nameErr" aria-live="polite"></p>
+        <div class="btnrow">
+          <button class="btn" type="submit">${edit ? 'Speichern' : 'Los geht’s →'}</button>
+          ${edit ? '<button class="btn secondary" type="button" data-go="start">Abbrechen</button>' : ''}
+        </div>
+      </form>
+    </div>`;
 }
 
 function renderStage(sec){
@@ -1263,8 +1291,9 @@ function renderEnd(){
     <p>Drucke deine Texte und deine Selbsteinschätzung aus oder speichere sie als PDF (im Druckfenster „Als PDF speichern“ wählen).</p>
     <div class="btnrow">
       <button class="btn" type="button" id="printBtn">🖨 Drucken / als PDF speichern</button>
-      <button class="btn secondary" type="button" id="resetBtn">Alles zurücksetzen</button>
-    </div>`;
+      <button class="btn secondary" type="button" id="resetBtn">Alles löschen (auch deinen Namen)</button>
+    </div>
+    <p>Arbeitest du an einem Gerät, das auch andere benutzen (z. B. im Computerraum)? Dann drucke zuerst und lösche danach alles.</p>`;
 }
 
 function renderNav(){
@@ -1415,11 +1444,15 @@ function updProgress(){
    NAVIGATION
    ===================================================================== */
 let current = 'start';
+let pendingSec = 'start';
 function go(sec, focusEl){
-  if(!SECTIONS.some(s => s.id === sec)) sec = 'start';
+  if(sec !== 'name' && !SECTIONS.some(s => s.id === sec)) sec = 'start';
+  if(!S.name && sec !== 'name'){ pendingSec = sec; sec = 'name'; focusEl = null; }
   current = sec;
+  document.body.classList.toggle('gate', !S.name);
   document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== sec);
   if(sec === 'start') renderStart();
+  if(sec === 'name'){ renderName(); if(S.name) focusEl = null; }
   markNav(); updSticky();
   try{ history.replaceState(null, '', '#' + sec); }catch(e){}
   const target = focusEl || document.getElementById('h-' + sec);
@@ -1444,7 +1477,7 @@ function applyTheme(){
 function buildPrint(){
   const done = TASKS.filter(taskDone).length;
   let h = `<h1>Mein Ergebnis: Weimarer Republik – die erste deutsche Demokratie</h1>
-    <p>Name: ______________________ &nbsp; Datum: ______________</p>
+    <p>Name: <strong>${esc(S.name || '–')}</strong> · Gedruckt am ${new Date().toLocaleDateString('de-DE')}</p>
     <p>Erledigte Aufgaben: ${done} von ${TASKS.length} · Punkte: ${score()} · Rang: ${RANKS[rankIndex(score())].name}</p>
     <p>Abzeichen: ${BADGES.filter(b => S.badges[b.id]).map(b => esc(b.name)).join(', ') || 'noch keine'}</p><h2>Meine Texte</h2>`;
   let any = false;
@@ -1483,6 +1516,19 @@ document.addEventListener('change', e => {
     S.self[el.dataset.self] = el.value; save(); updProgress();
   }
 });
+document.addEventListener('submit', e => {
+  if(e.target.id !== 'nameForm') return;
+  e.preventDefault();
+  const inp = $('#nameInput'), val = inp.value.replace(/\s+/g, ' ').trim();
+  if(val.length < 2){
+    inp.setAttribute('aria-invalid', 'true');
+    $('#nameErr').textContent = '✗ Bitte trage deinen Namen ein (mindestens 2 Zeichen).';
+    inp.focus(); return;
+  }
+  const first = !S.name;
+  S.name = val; save();
+  go(first ? pendingSec : 'start');
+});
 document.addEventListener('input', e => {
   const el = e.target;
   if(el.dataset.write){ S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); }
@@ -1508,7 +1554,7 @@ document.addEventListener('click', e => {
   }
   if(b.id === 'printBtn'){ buildPrint(); window.print(); return; }
   if(b.id === 'resetBtn'){
-    if(confirm('Wirklich alle Antworten, Texte und die Selbsteinschätzung löschen?')){
+    if(confirm('Wirklich alles löschen – deinen Namen, alle Antworten, Texte, Punkte und die Selbsteinschätzung?')){
       const th = S.theme; S = blank(); S.theme = th; save(); location.hash = '#start'; location.reload();
     }
   }
@@ -1532,6 +1578,8 @@ try{
 (function(){
   const h = (location.hash || '').slice(1);
   current = SECTIONS.some(s => s.id === h) ? h : 'start';
+  if(!S.name){ pendingSec = current; current = 'name'; renderName(); }
+  document.body.classList.toggle('gate', !S.name);
   document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== current);
   if(current === 'start') renderStart();
   markNav(); updSticky();
