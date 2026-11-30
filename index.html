@@ -301,6 +301,17 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
   .pill{font-size:.85rem;padding:.1rem .55rem}
   .pill .lbl,.ptext .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 }
+/* Mitlaufende Kurzleiste */
+html{scroll-padding-top:4rem}
+.stickybar{position:fixed;top:0;left:0;right:0;z-index:15;background:var(--hero);color:#fff;transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.stickybar.show{transform:none;visibility:visible}
+.sb-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:44px;padding-top:.25rem;padding-bottom:.25rem;font-size:.92rem}
+.sb-sec{display:flex;align-items:center;gap:.45rem;font-weight:700;min-width:0}
+.sb-sec span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-sec .shape{width:1rem;height:1rem}
+.sb-game{display:flex;gap:.7rem;white-space:nowrap;flex:none}
+.sb-bar{height:6px;background:rgba(255,255,255,.15)}
+.sb-bar span{display:block;height:100%;width:0;background:#f2c230;transition:width .3s}
 /* Zeitstrahl */
 .tl{list-style:none;margin:1rem 0;padding:0 0 0 2rem;position:relative}
 .tl::before{content:"";position:absolute;left:.62rem;top:.5rem;bottom:1.2rem;width:5px;border-radius:3px;background:linear-gradient(var(--blue),var(--yellow),var(--red),var(--ink))}
@@ -358,6 +369,10 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
     </div>
   </div>
 </header>
+<div class="stickybar" id="stickybar" aria-hidden="true">
+  <div class="wrap sb-row"><span class="sb-sec" id="sb-sec"></span><span class="sb-game" id="sb-game"></span></div>
+  <div class="sb-bar"><span id="sb-fill"></span></div>
+</div>
 
 <main id="main" class="wrap" tabindex="-1">
   <section id="sec-start" data-sec="start" aria-labelledby="h-start"></section>
@@ -1346,11 +1361,19 @@ function badgesHTML(){
     <span class="bicon" aria-hidden="true">${on ? b.icon : '🔒'}</span>
     <span><strong>${b.name}</strong><br><span class="bdesc">${b.desc}</span><br><span class="bstate">${on ? '✓ freigeschaltet' : 'noch gesperrt'}</span></span></li>`; }).join('');
 }
+function updSticky(){
+  const s = SECTIONS.find(x => x.id === current); if(!s || !$('#sb-sec')) return;
+  const done = TASKS.filter(taskDone).length, pts = score(), R = RANKS[rankIndex(pts)];
+  $('#sb-sec').innerHTML = (s.level ? shape(s.id) : '') + `<span>${s.nav}</span>`;
+  $('#sb-game').innerHTML = `<span>✓ ${done}/${TASKS.length}</span><span>⭐ ${pts}</span><span>${R.icon}</span><span>🔥 ${S.streak}</span>`;
+  $('#sb-fill').style.width = (done / TASKS.length * 100) + '%';
+}
 function renderGameUI(){
   const pts = score(), ri = rankIndex(pts), R = RANKS[ri];
   $('#gamebar').innerHTML = `<span class="pill" title="Punkte"><span aria-hidden="true">⭐</span> <strong>${pts}</strong><span class="lbl">&nbsp;Punkte</span></span><span class="pill" title="Rang: ${R.name}"><span aria-hidden="true">${R.icon}</span><span class="lbl">&nbsp;${R.name}</span></span><span class="pill" title="Serie"><span aria-hidden="true">🔥</span><span class="lbl">&nbsp;Serie:</span>&nbsp;${S.streak}</span>`;
   const rc = $('#rankcard'); if(rc) rc.innerHTML = rankCardHTML(pts, ri);
   const bg = $('#badges'); if(bg) bg.innerHTML = badgesHTML();
+  updSticky();
 }
 function updGame(){
   const pts = score(), ri = rankIndex(pts), msgs = [];
@@ -1397,7 +1420,7 @@ function go(sec, focusEl){
   current = sec;
   document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== sec);
   if(sec === 'start') renderStart();
-  markNav();
+  markNav(); updSticky();
   try{ history.replaceState(null, '', '#' + sec); }catch(e){}
   const target = focusEl || document.getElementById('h-' + sec);
   window.scrollTo(0, 0);
@@ -1503,12 +1526,15 @@ restoreAll();
 applyTheme();
 updProgress();
 gameReady = true;
+try{
+  new IntersectionObserver(([e]) => $('#stickybar').classList.toggle('show', !e.isIntersecting)).observe($('.top'));
+}catch(e){}
 (function(){
   const h = (location.hash || '').slice(1);
   current = SECTIONS.some(s => s.id === h) ? h : 'start';
   document.querySelectorAll('main > section').forEach(s => s.hidden = s.dataset.sec !== current);
   if(current === 'start') renderStart();
-  markNav();
+  markNav(); updSticky();
 })();
 </script>
 </body>
