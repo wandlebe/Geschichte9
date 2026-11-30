@@ -87,7 +87,7 @@ section > h2:first-child{margin-top:1.4rem}
 .task-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.4rem .8rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.6rem}
 .task-head h3:focus,section > h2:focus,main:focus{outline:none}
 .nr{display:block;font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.status{font-size:.9rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+.status{font-size:.9rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:2px solid var(--line);}
 .status.done{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
 .part{margin:1rem 0}
 .part > h4{margin-top:1.2rem}
@@ -148,8 +148,20 @@ select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
 .solution h4{color:var(--ok);margin-top:.8rem}
 .scaffold{background:var(--surface2);border-radius:10px;padding:0 .8rem}
 
-.expert{background:var(--expert-bg);border:2px dashed var(--expert);border-radius:12px;padding:.3rem 1rem .8rem;margin-top:1.4rem}
-.expert > h4{color:var(--expert);margin-top:.7rem}
+.expert{background:var(--expert-bg);border:2px dashed var(--expert);border-radius:12px;padding:0 1rem;margin-top:1.4rem}
+.expert[open]{padding-bottom:.8rem}
+.expert > summary{color:var(--expert);flex-wrap:wrap;gap:.3rem .6rem;padding:.5rem 0;list-style:none}
+.expert > summary::-webkit-details-marker{display:none}
+.expert > summary::before{content:"▸";font-size:1.1rem}
+.expert[open] > summary::before{content:"▾"}
+.exbadge{background:var(--expert);color:var(--expert-bg);border-radius:999px;padding:.05rem .6rem;font-size:.9rem}
+.extitle{flex:1 1 12rem}
+.exhint{font-weight:400;font-size:.9rem;text-decoration:underline}
+.expert[open] .exhint{display:none}
+.exnote{font-size:.95rem;margin-top:0}
+.mustbadge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem}
+.mustlabel{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:700;border-radius:999px;padding:.05rem .6rem;margin-right:.3rem}
+.status.todo{border-color:var(--bad);color:var(--bad);border-style:dashed}
 .variant{border-top:2px solid var(--line);margin-top:.8rem;padding-top:.2rem}
 .vtitle{font-size:1.1rem}
 .vhint{font-size:.95rem;color:var(--muted)}
@@ -1013,6 +1025,9 @@ function taskWhyOpen(t){
   const w = parts.filter(p => p.type === 'write');
   if(w.some(p => (S.txt[p.id] || '').trim() && !writeState(p.id).draftOk)) return 'Text zu kurz';
   if(w.some(p => S.unl[p.id] && !writeState(p.id).revOk)) return 'Verbesserung fehlt';
+  if(w.some(p => (S.txt[p.id] || '').trim() && !S.unl[p.id])) return 'Entwurf noch nicht abgegeben';
+  if(t.variants && !S.v[t.id]) return '';
+  if(w.length && parts.filter(p => p.type !== 'write').every(partDone)) return 'Schreibaufgabe fehlt';
   return '';
 }
 function taskPerfect(t){
@@ -1162,7 +1177,9 @@ function renderCloze(p){
   </div>`).join('');
 }
 function renderWrite(p){
+  const {t, x} = PARTS[p.id];
   return `<div class="write">
+    ${x ? '' : `<p class="mustbadge"><span class="mustlabel">✍️ Pflicht</span> Diese Schreibaufgabe gehört zu Aufgabe ${taskNr(t)} dazu. Erst wenn du Entwurf <em>und</em> Verbesserung geschrieben hast, ist die Aufgabe erledigt.</p>`}
     ${p.prompt}
     ${p.scaffold ? `<details class="scaffold"><summary>Satzanfänge als Hilfe</summary><ul>${p.scaffold.map(s => `<li>${s}</li>`).join('')}</ul></details>` : ''}
     <p class="steps"><strong>So geht’s:</strong> ① Entwurf schreiben → ② Musterlösung vergleichen → ③ Verbesserung schreiben. Erst dann ist die Aufgabe erledigt.</p>
@@ -1229,7 +1246,10 @@ function renderBody(o){
   return `${o.intro || ''}
     <div class="tips">${o.tips.map((tp, i) => `<details><summary>💡 Tipp ${i + 1}</summary><div>${tp}</div></details>`).join('')}</div>
     ${o.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}
-    ${o.expert ? `<div class="expert"><h4>★ ${o.expert.title}</h4>${o.expert.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}</div>` : ''}`;
+    ${o.expert ? `<details class="expert" data-expert="${o.expert.parts.map(p => p.id).join(' ')}">
+      <summary><span class="exbadge">★ Freiwillig</span><span class="extitle">${o.expert.title.replace(/^Expertenauftr(ag|äge) \(freiwillig\): /, (m, a) => a === 'äge' ? 'Expertenaufträge: ' : 'Expertenauftrag: ')}</span><span class="exhint">aufklappen</span></summary>
+      <p class="exnote">Nur für alle, die schon fertig sind und mehr wissen wollen. Diese Zusatzaufgabe zählt <strong>nicht</strong> dafür, ob die Aufgabe erledigt ist${SHOW_PTS ? ' – bringt aber Extra-Punkte und Abzeichen' : ''}.</p>
+      ${o.expert.parts.map(p => `<div class="part">${renderPart(p)}</div>`).join('')}</details>` : ''}`;
 }
 function renderTask(t){
   const head = `<div class="task-head">
@@ -1252,7 +1272,7 @@ function applyVariant(tid){
   const t = TASKS.find(x => x.id === tid), cur = S.v[tid];
   t.variants.forEach(v => { document.getElementById(`var-${tid}-${v.id}`).hidden = v.id !== cur; });
   $('#vh-' + tid).innerHTML = cur
-    ? '★ Freiwillig: Wenn du noch Zeit hast, wähle oben die andere Quelle und bearbeite sie zusätzlich. Deine Antworten bleiben gespeichert.'
+    ? '<strong>Pflicht ist eine Quelle</strong> – mit allen Fragen und der Schreibaufgabe. ★ Wer danach noch Zeit hat, kann freiwillig auch die andere Quelle bearbeiten (oben umschalten, deine Antworten bleiben gespeichert).'
     : 'Wähle oben eine Quelle aus – dann erscheinen die Aufgaben dazu.';
 }
 
@@ -1422,6 +1442,7 @@ function restoreAll(){
   });
   document.querySelectorAll('textarea[data-write]').forEach(ta => { const pid = ta.dataset.write; ta.value = S.txt[pid] || ''; const rv = document.getElementById('rv-' + pid); if(rv) rv.value = S.rev[pid] || ''; updWrite(pid); });
   Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
+  document.querySelectorAll('details.expert').forEach(d => { if(d.dataset.expert.split(' ').some(pid => (S.txt[pid] || '').trim())) d.open = true; });
   TASKS.filter(t => t.variants).forEach(t => {
     const r = document.querySelector(`input[name="var-${t.id}"][value="${S.v[t.id]}"]`); if(r) r.checked = true;
     applyVariant(t.id);
@@ -1533,7 +1554,9 @@ function updProgress(){
     const d = taskDone(t);
     el.className = 'status' + (d ? ' done' : '');
     const vd = d && t.variants ? t.variants.filter(variantDone).map(v => v.id.toUpperCase()).join(' + ') : '';
-    el.textContent = d ? '✓ erledigt' + (vd ? ` (${vd})` : '') : '○ offen';
+    const why = d ? '' : taskWhyOpen(t);
+    el.textContent = d ? '✓ erledigt' + (vd ? ` (${vd})` : '') : '○ offen' + (why ? ` – ${why}` : '');
+    el.classList.toggle('todo', !!why);
   });
   document.querySelectorAll('#nav .navbtn').forEach(b => {
     const s = SECTIONS.find(x => x.id === b.dataset.go);
@@ -1829,7 +1852,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if(el.dataset.write){ if(S.unl[el.dataset.write]) return; S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); }
+  if(el.dataset.write){ if(S.unl[el.dataset.write]) return; S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); clearTimeout(window._stT); window._stT = setTimeout(updProgress, 400); }
   if(el.dataset.rev){
     const pid = el.dataset.rev, before = writeState(pid).revOk;
     S.rev[pid] = el.value; save(); updWrite(pid);
