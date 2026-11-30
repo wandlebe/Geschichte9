@@ -899,10 +899,10 @@ const SELF = [
   {id:'k9', t:'Ich kann begründet Stellung nehmen, ob Weimar „zum Scheitern verurteilt“ war – und erklären, warum Demokratie Schutz braucht.', tasks:['t12']}
 ];
 const LEVELS = [
-  {v:3, t:'●●● Kann ich sicher'},
-  {v:2, t:'●●○ Kann ich meistens'},
-  {v:1, t:'●○○ Noch unsicher'},
-  {v:0, t:'○○○ Kann ich noch nicht'}
+  {v:3, t:'●●● sehr sicher'},
+  {v:2, t:'●●○ sicher'},
+  {v:1, t:'●○○ unsicher'},
+  {v:0, t:'○○○ sehr unsicher'}
 ];
 
 // PRÜFEN: Wahlergebnisse und Arbeitslosenzahlen gerundet nach gängigen Angaben (Jahresdurchschnitt Arbeitslose).
@@ -1349,7 +1349,7 @@ function renderEnd(){
     <div class="card"><strong>Merke:</strong> Das Scheitern der Weimarer Republik hatte viele Ursachen (multikausal). Zwangsläufig war es nicht – entscheidend war auch, dass zu wenige Menschen die Demokratie verteidigten.</div>
 
     <h3>Selbsteinschätzung: Was kann ich schon?</h3>
-    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben. ${SHOW_PTS ? 'Die 10 Punkte gibt es fürs vollständige Ausfüllen, nicht für eine hohe Einschätzung.' : ''}</p>
+    <p>Wie sicher fühlst du dich bei diesen Themen? Sei ehrlich: Deine Einschätzung steht auch in deinem Ergebnis, das du am Ende an deine Lehrkraft schickst. So sieht sie, welche Themen gut sitzen und was im Unterricht noch einmal wiederholt werden sollte. Unter jedem Punkt findest du die passenden Aufgaben zum Üben. ${SHOW_PTS ? 'Die 10 Punkte gibt es fürs vollständige Ausfüllen, nicht für eine hohe Einschätzung.' : ''}</p>
     ${SELF.map(s => `
       <fieldset class="self">
         <legend>${s.t}</legend>
@@ -1591,7 +1591,7 @@ function buildPrint(){
   });
   if(!any) h += '<p>Noch keine Texte geschrieben.</p>';
   h += '<h2>Meine Selbsteinschätzung</h2><ul>';
-  const LVP = {3:'Kann ich sicher (3 von 3)', 2:'Kann ich meistens (2 von 3)', 1:'Noch unsicher (1 von 3)', 0:'Kann ich noch nicht (0 von 3)'};
+  const LVP = {3:'sehr sicher', 2:'sicher', 1:'unsicher', 0:'sehr unsicher'};
   SELF.forEach(s => { const v = S.self[s.id]; h += `<li style="margin-bottom:5pt">${esc(s.t)}<br><strong>-> ${v !== undefined ? LVP[v] : 'nicht ausgefüllt'}</strong></li>`; });
   h += '</ul>';
   $('#printout').innerHTML = h;
@@ -1706,7 +1706,7 @@ function buildResultPdf(){
   if(!any) text('Noch keine Texte geschrieben.', {size:11, color:'#555555'});
 
   heading('Meine Selbsteinschätzung', 16);
-  const LV = {3:'Kann ich sicher (3 von 3)', 2:'Kann ich meistens (2 von 3)', 1:'Noch unsicher (1 von 3)', 0:'Kann ich noch nicht (0 von 3)'};
+  const LV = {3:'sehr sicher', 2:'sicher', 1:'unsicher', 0:'sehr unsicher'};
   SELF.forEach(sx => {
     text(sx.t, {size:10.5, keep:true, after:0});
     const v = S.self[sx.id];
