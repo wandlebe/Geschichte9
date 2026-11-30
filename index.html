@@ -192,12 +192,119 @@ th{background:var(--surface2)}
   #printout h1{font-size:16pt}
   #printout .ptxt{white-space:pre-wrap;border:1px solid #999;padding:6pt;margin:4pt 0 12pt}
 }
+
+/* ===================== Bauhaus-Akzente ===================== */
+:root{
+  --blue:#1f4fa0; --red:#b3261e; --yellow:#f2c230; --ink:#1b1e23;
+  --on-blue:#ffffff; --on-red:#ffffff; --on-ink:#ffffff;
+  --accent:#1f4fa0; --accent-soft:#e4ebf8; --bar:#1f4fa0;
+  --hero:#14213d; --hero-text:#ffffff; --hero-muted:#c9d3e6;
+  --bg:#f7f5ef;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --blue:#8fb4ff; --red:#ff8f80; --ink:#ecebe6;
+    --on-blue:#0e1a26; --on-red:#2a0d09; --on-ink:#14171b;
+    --accent:#8fb4ff; --accent-soft:#1f2c3a; --bar:#8fb4ff;
+    --hero:#0b1222; --bg:#14171b;
+  }
+}
+:root[data-theme="dark"]{
+  --blue:#8fb4ff; --red:#ff8f80; --ink:#ecebe6;
+  --on-blue:#0e1a26; --on-red:#2a0d09; --on-ink:#14171b;
+  --accent:#8fb4ff; --accent-soft:#1f2c3a; --bar:#8fb4ff;
+  --hero:#0b1222; --bg:#14171b;
+}
+[data-stage="s1"],[data-sec="s1"]{--stage:var(--blue);--on-stage:var(--on-blue)}
+[data-stage="s2"],[data-sec="s2"]{--stage:var(--yellow);--on-stage:#1b1e23}
+[data-stage="s3"],[data-sec="s3"]{--stage:var(--red);--on-stage:var(--on-red)}
+[data-stage="s4"],[data-sec="s4"]{--stage:var(--ink);--on-stage:var(--on-ink)}
+[data-sec="start"],[data-sec="end"],[data-stage="start"],[data-stage="end"]{--stage:var(--accent);--on-stage:var(--accent-text)}
+
+h1,h2,h3,.nr,.year,.stagenr{font-family:"Futura","Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;letter-spacing:.01em}
+h2{font-size:1.7rem}
+
+/* Kopf als dunkles Band */
+.top{background:var(--hero);color:var(--hero-text);border-bottom:0;position:relative;overflow:hidden}
+.top::after{content:"";display:block;height:8px;background:linear-gradient(90deg,var(--blue) 0 25%,var(--yellow) 25% 50%,var(--red) 50% 75%,#1b1e23 75% 100%)}
+.top h1{font-size:clamp(1.5rem,4.5vw,2.2rem);font-weight:800;max-width:30ch}
+.top .kicker{color:var(--hero-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.top .wrap{position:relative;z-index:1}
+.deco{position:absolute;right:-30px;top:-20px;width:230px;height:230px;opacity:.9;z-index:0;pointer-events:none}
+@media (max-width:75rem){.deco{display:none}}
+.top .btn.secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.75);box-shadow:none}
+.top :focus-visible{outline-color:#ffd23f}
+.top .navbtn{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.45);display:inline-flex;align-items:center;gap:.45rem}
+.top .navbtn:hover{background:rgba(255,255,255,.14)}
+.top .navbtn[aria-current="page"]{background:#f2c230;color:#14171b;border-color:#f2c230}
+.top .navbtn .shape{width:.95rem;height:.95rem}
+.top .ptext{color:var(--hero-muted)}
+.top .pbar{border-color:#fff;background:rgba(255,255,255,.08);height:16px}
+.top .pbar span{background:repeating-linear-gradient(135deg,#f2c230 0 10px,#e0ad12 10px 20px)}
+
+/* Formen */
+.shape{width:1.4rem;height:1.4rem;flex:none;vertical-align:middle}
+.shape *{fill:var(--stage);stroke:currentColor;stroke-width:1.5}
+.shape.lg{width:2.2rem;height:2.2rem}
+
+/* Knöpfe mit etwas Tiefe */
+.btn{box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.btn:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.secondary{box-shadow:0 3px 0 var(--line)}
+section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnrow .btn:not(.secondary),section[data-sec="s3"] .btnrow .btn:not(.secondary),section[data-sec="s4"] .btnrow .btn:not(.secondary){background:var(--stage);border-color:var(--stage);color:var(--on-stage)}
+
+/* Abschnittsüberschriften */
+.sechead{display:flex;align-items:center;gap:.7rem;margin:1.6rem 0 .3rem}
+.sechead h2{margin:0}
+.sechead + .level{margin-top:0}
+.level{display:inline-block;background:var(--surface2);border-radius:999px;padding:.1rem .7rem}
+
+/* Startseite */
+.hero-lead{font-size:1.15rem;max-width:42rem}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none}
+.date{position:relative;background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--stage);border-radius:12px;padding:.7rem .9rem .8rem}
+.date .year{display:block;font-size:1.9rem;font-weight:800;line-height:1.1}
+.date .shape{position:absolute;right:.7rem;top:.7rem}
+.stages .card{border-top:8px solid var(--stage)}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.stagenr{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stages .card .btn:not(.secondary){background:var(--stage);border-color:var(--stage);color:var(--on-stage)}
+.minibar{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.minibar span{display:block;height:100%;background:var(--stage)}
+
+/* Aufgabenkarten */
+.task{border-left:8px solid var(--stage);box-shadow:0 2px 0 var(--line)}
+.nr{display:inline-block;background:var(--stage);color:var(--on-stage);padding:.12rem .6rem;border-radius:6px;margin-bottom:.35rem;letter-spacing:.06em}
+.status.done{background:var(--ok);color:var(--surface);border-color:var(--ok)}
+
+/* Rückmeldung mit kleinem Schwung */
+@keyframes pop{0%{transform:scale(.97);opacity:.4}60%{transform:scale(1.01);opacity:1}100%{transform:scale(1)}}
+@keyframes wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.fb.ok{animation:pop .3s ease-out}
+.fb.bad{animation:wiggle .25s ease-in-out}
+.fb.ok .fb-tag::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--ok);margin-right:.4rem;vertical-align:.05rem}
+
+/* Meldung "Aufgabe erledigt" */
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,150%);max-width:calc(100% - 32px);width:max-content;background:var(--hero);color:#fff;border:3px solid #f2c230;border-radius:12px;padding:.7rem 1rem;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s;z-index:20}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast:not(.show){visibility:hidden}
+
+/* Abschluss */
+.phase{border-left:6px solid var(--stage)}
+.celebrate{background:var(--hero);color:#fff;border:0;border-radius:14px;padding:1rem 1.1rem;display:flex;align-items:center;gap:.9rem;font-weight:700;font-size:1.1rem}
+.celebrate svg{width:3rem;height:3rem;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.toast{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="top">
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+    <circle cx="120" cy="80" r="58" fill="#b3261e"/>
+    <rect x="40" y="95" width="80" height="80" fill="#f2c230"/>
+    <polygon points="150,190 200,100 200,190" fill="#3d6fd1"/>
+  </svg>
   <div class="wrap">
     <div class="top-row">
       <div>
@@ -229,6 +336,7 @@ th{background:var(--surface2)}
   Deine Antworten werden nur in diesem Browser auf diesem Gerät gespeichert. Es werden keine Daten verschickt, und du brauchst kein Konto.
 </footer>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="printout" aria-hidden="true"></div>
 
 <script>
@@ -932,13 +1040,28 @@ function applyVariant(tid){
     : 'Wähle oben eine Quelle aus – dann erscheinen die Aufgaben dazu.';
 }
 
+const SHAPES = {
+  s1:'<rect x="3" y="3" width="18" height="18"/>',
+  s2:'<polygon points="12,2.5 22,21 2,21"/>',
+  s3:'<circle cx="12" cy="12" r="9.5"/>',
+  s4:'<polygon points="12,2 22,12 12,22 2,12"/>',
+  start:'<circle cx="12" cy="12" r="9.5"/>', end:'<rect x="3" y="3" width="18" height="18"/>'
+};
+function shape(id, cls = ''){ return `<svg class="shape ${cls}" data-stage="${id}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${SHAPES[id] || ''}</svg>`; }
 function stageCount(sec){ const ts = TASKS.filter(t => t.sec === sec); return [ts.filter(taskDone).length, ts.length]; }
 
 function renderStart(){
   const st = SECTIONS.filter(s => s.level);
   $('#sec-start').innerHTML = `
-    <h2 id="h-start" tabindex="-1">Willkommen zum Kapitelabschluss!</h2>
-    <p class="lead">Vierzehn Jahre lang war Deutschland eine Demokratie – zum ersten Mal in seiner Geschichte. Sie begann 1918 mit einer Revolution und endete 1933 mit Hitler als Reichskanzler. Wie konnte das passieren? Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
+    <div class="sechead"><h2 id="h-start" tabindex="-1">Willkommen zum Kapitelabschluss!</h2></div>
+    <p class="lead hero-lead">Vierzehn Jahre lang war Deutschland eine Demokratie – zum ersten Mal in seiner Geschichte. Sie begann 1918 mit einer Revolution und endete 1933 mit Hitler als Reichskanzler. Wie konnte das passieren? Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
+    <h3>Vier Daten, die du kennen musst</h3>
+    <ul class="dates">
+      <li class="date" data-stage="s1">${shape('s1')}<span class="year">1918</span>Novemberrevolution</li>
+      <li class="date" data-stage="s2">${shape('s2')}<span class="year">1923</span>Krisenjahr</li>
+      <li class="date" data-stage="s3">${shape('s3')}<span class="year">1929</span>Weltwirtschaftskrise</li>
+      <li class="date" data-stage="s4">${shape('s4')}<span class="year">1933</span>30. Januar: Hitler Reichskanzler</li>
+    </ul>
     <div class="card">
       <h3>So funktioniert’s</h3>
       <ul>
@@ -953,15 +1076,16 @@ function renderStart(){
     <h3 style="margin-top:1.4rem">Deine Stationen</h3>
     <div class="stages">
       ${st.map(s => { const [d, n] = stageCount(s.id); return `
-      <div class="card">
-        <span class="level">Schwierigkeit: ${s.level}</span>
+      <div class="card" data-stage="${s.id}">
+        <div class="cardtop"><span class="stagenr">Schwierigkeit: ${s.level}</span>${shape(s.id, 'lg')}</div>
         <h3>${s.title}</h3>
         <p>${TASKS.filter(t => t.sec === s.id).map(t => t.title).join(' · ')}</p>
         <p><strong>${d} von ${n}</strong> erledigt</p>
+        <div class="minibar" aria-hidden="true"><span style="width:${d / n * 100}%"></span></div>
         <button class="btn" type="button" data-go="${s.id}">${d === 0 ? 'Starten' : (d === n ? 'Ansehen' : 'Weitermachen')}</button>
       </div>`; }).join('')}
-      <div class="card">
-        <span class="level">Zum Schluss</span>
+      <div class="card" data-stage="end">
+        <span class="stagenr">Zum Schluss</span>
         <h3>Abschluss</h3>
         <p>Zusammenfassung und Selbsteinschätzung: Was kann ich schon?</p>
         <button class="btn secondary" type="button" data-go="end">Zum Abschluss</button>
@@ -974,7 +1098,7 @@ function renderStage(sec){
   const i = SECTIONS.indexOf(s);
   const next = SECTIONS[i + 1], prev = SECTIONS[i - 1];
   $('#sec-' + sec).innerHTML = `
-    <h2 id="h-${sec}" tabindex="-1">${s.title}</h2>
+    <div class="sechead">${shape(sec, 'lg')}<h2 id="h-${sec}" tabindex="-1">${s.title}</h2></div>
     <p class="level">Schwierigkeit: ${s.level}</p>
     <p>${s.intro}</p>
     ${TASKS.filter(t => t.sec === sec).map(renderTask).join('')}
@@ -986,16 +1110,16 @@ function renderStage(sec){
 
 function renderEnd(){
   $('#sec-end').innerHTML = `
-    <h2 id="h-end" tabindex="-1">Abschluss</h2>
-    <p id="endstatus"></p>
+    <div class="sechead"><h2 id="h-end" tabindex="-1">Abschluss</h2></div>
+    <div id="endstatus"></div>
     <h3>Das Wichtigste in Kürze</h3>
-    <div class="phase"><h3>1918/19 – Revolution und Neubeginn</h3>
+    <div class="phase" data-stage="s1"><h3>1918/19 – Revolution und Neubeginn</h3>
       <p>Der Weltkrieg war verloren. Die OHL schob die Verantwortung auf die Politiker ab. Ein Matrosenaufstand löste die <strong>Novemberrevolution</strong> aus: Am 9. November 1918 dankte der Kaiser ab, die Republik wurde ausgerufen – in Bayern rief Kurt Eisner schon am 7. November den Freistaat aus. Im Januar 1919 wählten erstmals auch Frauen die Nationalversammlung. Die <strong>Weimarer Reichsverfassung</strong> (in Kraft am 14. August 1919) brachte Grundrechte und Demokratie, gab aber dem Reichspräsidenten als „Ersatzkaiser“ große Macht (Art. 48).</p></div>
-    <div class="phase"><h3>1919–1923 – Krisenjahre</h3>
+    <div class="phase" data-stage="s2"><h3>1919–1923 – Krisenjahre</h3>
       <p>Der Versailler Vertrag galt als „Diktatfrieden“, die Dolchstoßlegende vergiftete das Klima. Extreme von rechts und links verübten Putsche und Morde. <strong>1923</strong> wurde zum Krisenjahr: Ruhrbesetzung, Hyperinflation und der gescheiterte <strong>Hitler-Putsch in München</strong>. Die Justiz verurteilte Hitler nur milde.</p></div>
-    <div class="phase"><h3>1924–1929 – Stabilisierung</h3>
+    <div class="phase" data-stage="s3"><h3>1924–1929 – Stabilisierung</h3>
       <p>Rentenmark, Dawesplan und US-Kredite stabilisierten die Wirtschaft. Außenminister Stresemann erreichte mit <strong>Locarno</strong> (1925) und dem <strong>Völkerbund</strong> (1926) Verständigung. Kultur und Gesellschaft blühten auf. Doch der Aufschwung stand auf wackligen Füßen, und 1925 wurde Hindenburg Reichspräsident.</p></div>
-    <div class="phase"><h3>1929–1933 – Scheitern</h3>
+    <div class="phase" data-stage="s4"><h3>1929–1933 – Scheitern</h3>
       <p>Die <strong>Weltwirtschaftskrise</strong> ab 1929 brachte Massenarbeitslosigkeit. 1930 zerbrach die letzte demokratische Mehrheitsregierung, es folgten <strong>Präsidialkabinette</strong> mit Notverordnungen. Mit moderner Propaganda wurde die NSDAP im Juli 1932 stärkste Partei. Am <strong>30. Januar 1933</strong> ernannte Hindenburg Hitler zum Reichskanzler – die Macht wurde ihm übertragen.</p></div>
     <div class="card"><strong>Merke:</strong> Das Scheitern der Weimarer Republik hatte viele Ursachen (multikausal). Zwangsläufig war es nicht – entscheidend war auch, dass zu wenige Menschen die Demokratie verteidigten.</div>
 
@@ -1021,7 +1145,7 @@ function renderNav(){
   $('#nav').innerHTML = SECTIONS.map(s => {
     let c = '';
     if(s.level){ const [d, n] = stageCount(s.id); c = ` <span class="cnt">(${d}/${n})</span>`; }
-    return `<li><button class="navbtn" type="button" data-go="${s.id}">${s.nav}${c}</button></li>`;
+    return `<li><button class="navbtn" type="button" data-go="${s.id}">${s.level ? shape(s.id) : ''}<span>${s.nav}${c}</span></button></li>`;
   }).join('');
   markNav();
 }
@@ -1072,8 +1196,18 @@ function updWrite(pid){
     cnt.textContent = rest > 0 ? `Schreib zuerst selbst: Noch ${rest} Zeichen, dann kannst du die Musterlösung öffnen.` : 'Gut! Du kannst jetzt die Musterlösung öffnen.';
   }
 }
+let doneBefore = null, toastTimer = null;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+}
 function updProgress(){
-  const done = TASKS.filter(taskDone).length, n = TASKS.length;
+  const doneList = TASKS.filter(taskDone), done = doneList.length, n = TASKS.length;
+  if(doneBefore){
+    const fresh = doneList.filter(t => !doneBefore.includes(t.id));
+    if(fresh.length) toast(done === n ? '🎉 Geschafft – alle Aufgaben erledigt!' : `✓ Aufgabe ${taskNr(fresh[0])} erledigt – noch ${n - done} offen.`);
+  }
+  doneBefore = doneList.map(t => t.id);
   $('#ptext').textContent = `Fortschritt: ${done} von ${n} Aufgaben erledigt`;
   const pb = $('#pbar'); pb.setAttribute('aria-valuemax', n); pb.setAttribute('aria-valuenow', done); pb.setAttribute('aria-valuetext', `${done} von ${n}`);
   pb.firstElementChild.style.width = (done / n * 100) + '%';
@@ -1089,7 +1223,9 @@ function updProgress(){
     if(s && s.level){ const [d, m] = stageCount(s.id); b.querySelector('.cnt').textContent = `(${d}/${m})`; }
   });
   const es = $('#endstatus');
-  if(es) es.textContent = done === n ? `Stark – du hast alle ${n} Aufgaben erledigt!` : `Du hast ${done} von ${n} Aufgaben erledigt. Offene Aufgaben kannst du jederzeit nachholen.`;
+  if(es) es.innerHTML = done === n
+    ? `<div class="celebrate"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="#b3261e"/><rect x="22" y="22" width="22" height="22" fill="#f2c230"/><polygon points="4,46 16,26 28,46" fill="#3d6fd1"/></svg><span>Stark – du hast alle ${n} Aufgaben erledigt!</span></div>`
+    : `<p>Du hast ${done} von ${n} Aufgaben erledigt. Offene Aufgaben kannst du jederzeit nachholen.</p>`;
 }
 
 /* =====================================================================
