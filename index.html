@@ -159,6 +159,7 @@ select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
 .exhint{font-weight:400;font-size:.9rem;text-decoration:underline}
 .expert[open] .exhint{display:none}
 .exnote{font-size:.95rem;margin-top:0}
+.leitfrage{font-size:1.1rem;border-left:6px solid var(--stage,var(--accent));background:var(--surface2);padding:.6rem .9rem;border-radius:0 10px 10px 0}
 .mustbadge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem}
 .mustlabel{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:700;border-radius:999px;padding:.05rem .6rem;margin-right:.3rem}
 .status.todo{border-color:var(--bad);color:var(--bad);border-style:dashed}
@@ -357,6 +358,7 @@ textarea.locked{background:var(--surface2);border-style:dashed}
 .tlitem{position:relative;padding:0 0 1.1rem .4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
 .tlitem::before{content:"";position:absolute;left:-1.85rem;top:.25rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--surface);border:3px solid var(--text)}
 .tlitem.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+.gd{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.02em;background:#f2c230;color:#1b1e23;border-radius:999px;padding:.05rem .55rem;margin-left:.3rem;vertical-align:.2em;font-family:system-ui,sans-serif}
 .tdate{font-family:"Futura","Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.2}
 .pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.2rem .75rem;font-size:.95rem;color:#fff}
 .pts{display:inline-block;background:var(--ok);color:var(--surface);border-radius:999px;padding:0 .5rem;font-size:.85rem;margin-left:.3rem;font-weight:700}
@@ -404,7 +406,7 @@ textarea.locked{background:var(--surface2);border-style:dashed}
         <p class="ptext" id="ptext">Fortschritt wird geladen …</p>
         <div class="gamebar" id="gamebar"></div>
       </div>
-      <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
+      <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
     </div>
   </div>
 </header>
@@ -456,7 +458,7 @@ const TASKS = [
 /* ---------------- STUFE 1 ---------------- */
 {
   id:'t1', sec:'s1', title:'Der Zeitstrahl der Weimarer Republik',
-  intro:`<p>Der Zeitstrahl der Weimarer Republik ist noch leer (wie M1 im Buch, S. 48). Wähle bei jedem Datum das passende Ereignis. Achtung: Die Ereignisse in der Liste sind bunt gemischt.</p>`,
+  intro:`<p>Der Zeitstrahl der Weimarer Republik ist noch leer (wie M1 im Buch, S. 48). Wähle bei jedem Datum das passende Ereignis. Achtung: Die Ereignisse in der Liste sind bunt gemischt. Die vier mit ★ markierten <strong>Grundlegenden Daten</strong> musst du sicher können.</p>`,
   tips:[
     `Fang mit dem an, was du sicher weißt: Wann wurde Hitler Reichskanzler? Wann begann die Revolution?`,
     `Die „guten Jahre“ der Republik lagen in der Mitte der 1920er-Jahre. Dazu gehören zwei außenpolitische Erfolge von Stresemann.`
@@ -474,48 +476,15 @@ const TASKS = [
       {v:'hitler', t:'Ernennung Hitlers zum Reichskanzler', info:'Hitler wurde am 30. Januar 1933 zum Reichskanzler ernannt.'}
     ],
     items:[
-      {id:'a', label:'November 1918', answer:'rev', fb:'Matrosen in Kiel verweigerten Befehle, die Revolution breitete sich aus. Am 9. November 1918 wurde in Berlin die Republik ausgerufen.'},
+      {id:'a', label:'November 1918', key:true, answer:'rev', fb:'Matrosen in Kiel verweigerten Befehle, die Revolution breitete sich aus. Am 9. November 1918 wurde in Berlin die Republik ausgerufen.'},
       // PRÜFEN: Im Buch (M1) steht „Juli 1919“. Beschlossen am 31.7.1919, in Kraft am 14.8.1919 (so auch S. 46).
       {id:'b', label:'Juli/August 1919', answer:'wrv', fb:'Die Nationalversammlung beschloss die Verfassung am 31. Juli 1919, am 14. August 1919 trat sie in Kraft.'},
-      {id:'c', label:'1923', answer:'krise', fb:'Ruhrbesetzung, Hyperinflation und der Hitler-Putsch in München machten 1923 zum Krisenjahr.'},
+      {id:'c', label:'1923', key:true, answer:'krise', fb:'Ruhrbesetzung, Hyperinflation und der Hitler-Putsch in München machten 1923 zum Krisenjahr.'},
       {id:'d', label:'Oktober 1925', answer:'loc', fb:'In Locarno erkannte Deutschland seine Westgrenze zu Frankreich und Belgien an – ein Erfolg Stresemanns.'},
       {id:'e', label:'September 1926', answer:'vb', fb:'Mit der Aufnahme in den Völkerbund war Deutschland wieder ein gleichberechtigter Partner in Europa.'},
-      {id:'f', label:'Oktober 1929', answer:'wwk', fb:'Der Börsenkrach in New York löste eine weltweite Wirtschaftskrise aus. Deutschland traf sie besonders hart, weil es von US-Krediten abhing.'},
+      {id:'f', label:'Oktober 1929', key:true, answer:'wwk', fb:'Der Börsenkrach in New York löste eine weltweite Wirtschaftskrise aus. Deutschland traf sie besonders hart, weil es von US-Krediten abhing.'},
       {id:'g', label:'1930–1933', answer:'praes', fb:'Ab 1930 regierten Kanzler, die keine Mehrheit im Reichstag hatten, mit Notverordnungen des Reichspräsidenten (Art. 48).'},
-      {id:'h', label:'30. Januar 1933', answer:'hitler', fb:'Reichspräsident Hindenburg ernannte Hitler zum Reichskanzler. Damit endete die Weimarer Demokratie.'}
-    ]
-  }]
-},
-{
-  id:'t2', sec:'s1', title:'Die vier Grundlegenden Daten',
-  intro:`<p>Diese vier Daten musst du sicher können: <strong>1918 Novemberrevolution · 1923 Krisenjahr · 1929 Weltwirtschaftskrise · 30. Januar 1933 Hitler Reichskanzler</strong>. Warum ist jedes davon ein Wendepunkt?</p>`,
-  tips:[
-    `Ein Wendepunkt ist ein Ereignis, nach dem sich die Lage grundlegend verändert.`,
-    `Achte bei 1933 genau darauf, <em>wie</em> Hitler ins Amt kam. Lies dazu auf S. 47 den Abschnitt „Hitler wird Reichskanzler“.`
-  ],
-  parts:[{
-    type:'choice', id:'t2a',
-    questions:[
-      {id:'q1', q:'1918: Was veränderte die Novemberrevolution grundlegend?', options:[
-        {t:'Die Monarchie endete, Deutschland wurde eine Republik.', ok:true, fb:'Der Kaiser dankte ab, am 9. November 1918 wurde die Republik ausgerufen. Damit begann die erste deutsche Demokratie.'},
-        {t:'Deutschland gewann doch noch den Ersten Weltkrieg.', ok:false, fb:'Gerade umgekehrt: Die Revolution fiel in die Zeit der Niederlage. Der Waffenstillstand wurde am 11. November 1918 geschlossen.'},
-        {t:'Hitler kam zum ersten Mal an die Macht.', ok:false, fb:'Hitler spielte 1918 politisch noch keine Rolle. An der Macht war er erst ab 1933.'}
-      ]},
-      {id:'q2', q:'1923: Welche Ereignisse gehören zum Krisenjahr?', options:[
-        {t:'Locarno, Völkerbund, Dawesplan', ok:false, fb:'Das sind Erfolge der Stabilisierung ab 1924 – also das Gegenteil einer Krise.'},
-        {t:'Ruhrbesetzung, Hyperinflation, Hitler-Putsch', ok:true, fb:'Genau: Frankreich und Belgien besetzten das Ruhrgebiet, das Geld verlor völlig seinen Wert, und in München scheiterte Hitlers Putsch.'},
-        {t:'Weltwirtschaftskrise, Präsidialkabinette', ok:false, fb:'Das gehört zur Endphase der Republik ab 1929/1930.'}
-      ]},
-      {id:'q3', q:'1929: Warum wurde die Weltwirtschaftskrise zum Wendepunkt?', options:[
-        {t:'Weil die Inflation von 1923 zurückkam und das Geld wertlos wurde.', ok:false, fb:'Nein, 1929 kam nicht die Inflation zurück. Das Problem war ein Einbruch der Wirtschaft: Firmen gingen pleite, Menschen verloren ihre Arbeit.'},
-        {t:'Weil Deutschland ab sofort keine Reparationen mehr zahlen musste.', ok:false, fb:'Das stimmt so nicht. Entscheidend für den Wendepunkt war die Not vieler Menschen.'},
-        {t:'Weil Massenarbeitslosigkeit und Not viele Menschen zu den radikalen Parteien KPD und NSDAP trieben.', ok:true, fb:'Richtig. 1930 zerbrach außerdem die letzte demokratische Mehrheitsregierung. Danach regierten Präsidialkabinette.'}
-      ]},
-      {id:'q4', q:'30. Januar 1933: Wie wurde Hitler Reichskanzler?', options:[
-        {t:'Die NSDAP gewann bei einer Reichstagswahl die absolute Mehrheit.', ok:false, fb:'Die NSDAP hatte in freien Wahlen nie die absolute Mehrheit. Ihr bestes Ergebnis waren rund 37 % im Juli 1932.'},
-        {t:'Reichspräsident Hindenburg ernannte ihn – gedrängt von konservativen Politikern wie Franz von Papen.', ok:true, fb:'Genau. Die Konservativen glaubten, sie könnten Hitler kontrollieren. Deshalb sagen Historiker: Die Macht wurde ihm „übertragen“, er hat sie nicht „ergriffen“.'},
-        {t:'Er putschte erfolgreich in Berlin.', ok:false, fb:'Hitlers Putsch 1923 in München scheiterte. 1933 kam er auf scheinbar legalem Weg ins Amt.'}
-      ]}
+      {id:'h', label:'30. Januar 1933', key:true, answer:'hitler', fb:'Reichspräsident Hindenburg ernannte Hitler zum Reichskanzler. Damit endete die Weimarer Demokratie.'}
     ]
   }]
 },
@@ -583,14 +552,12 @@ const TASKS = [
     items:[
       {id:'a', t:'Allgemeines, gleiches und geheimes Wahlrecht für Männer und Frauen ab 20 Jahren', ok:['s'], fb:'Eine klare Stärke: Zum ersten Mal konnten alle Erwachsenen mitbestimmen – auch die Frauen.', hint:'Überlege: Wer durfte im Kaiserreich nicht wählen?'},
       {id:'b', t:'Grundrechte wie Meinungs-, Presse- und Versammlungsfreiheit stehen in der Verfassung', ok:['s'], fb:'Grundrechte schützen die Bürger vor Willkür des Staates – eine Stärke. (Allerdings konnten einige davon mit Art. 48 vorübergehend außer Kraft gesetzt werden.)', hint:'Wem nützen Grundrechte – den Bürgern oder ihren Gegnern?'},
-      {id:'c', t:'„Die Staatsgewalt geht vom Volke aus“ (Artikel 1)', ok:['s'], fb:'Das ist der Kern der Demokratie: Das Volk ist der Souverän, nicht mehr ein Kaiser.', hint:'Vergleiche mit dem Kaiserreich: Wer hatte dort die Macht?'},
       {id:'d', t:'Reines Verhältniswahlrecht ohne Sperrklausel (keine 5-%-Hürde)', ok:['w','b'], fb:'Gerecht, weil jede Stimme gleich zählt. Aber: Viele kleine Parteien kamen in den Reichstag, Koalitionen wurden schwierig und zerbrachen schnell. Deshalb meist als Schwäche gesehen.', hint:'Was passiert, wenn sehr viele kleine Parteien im Parlament sitzen?'},
       {id:'e', t:'Der Reichspräsident wird direkt vom Volk gewählt, für 7 Jahre', ok:['b'], fb:'Die Direktwahl ist demokratisch. Aber sie machte den Präsidenten zu einem starken Gegenspieler des Reichstags – zu einem „Ersatzkaiser“.', hint:'Demokratisch ist die Direktwahl – aber was bedeutet sie für die Macht des Präsidenten?'},
       {id:'f', t:'Der Reichspräsident kann den Reichskanzler ernennen und entlassen und den Reichstag auflösen', ok:['w'], fb:'Eine Schwäche: So hing die Regierung vom Präsidenten ab statt vom Parlament. Hindenburg nutzte das 1930–1933 aus.', hint:'Von wem ist die Regierung hier abhängig – vom Parlament oder vom Präsidenten?'},
       {id:'g', t:'Artikel 48: In Notlagen darf der Reichspräsident Notverordnungen erlassen und Grundrechte einschränken', ok:['w','b'], fb:'Gedacht war Art. 48 zum Schutz der Republik – Ebert nutzte ihn 1923 so. Ab 1930 regierten Präsidialkabinette damit aber am Reichstag vorbei. Deshalb gilt er meist als große Schwäche.', hint:'Denk an die Präsidialkabinette 1930–1933.'},
       {id:'h', t:'Der Reichstag kann den Kanzler stürzen, ohne selbst einen neuen wählen zu müssen', ok:['w'], fb:'Eine Schwäche: Radikale Parteien konnten gemeinsam eine Regierung stürzen, ohne eine eigene Lösung zu haben. (Das Grundgesetz verlangt heute ein „konstruktives Misstrauensvotum“.)', hint:'Was passiert, wenn KPD und NSDAP zwar gemeinsam „nein“ sagen, aber nichts zusammen aufbauen wollen?'},
       {id:'i', t:'Volksbegehren und Volksentscheid sind möglich', ok:['b'], fb:'Mehr direkte Mitbestimmung ist eine Stärke. Aber Gegner der Republik nutzten das für Hetzkampagnen, z. B. 1929 gegen den Young-Plan.', hint:'Mehr Mitbestimmung ist gut – aber wer könnte das ebenfalls nutzen?'},
-      {id:'j', t:'Gewaltenteilung: Der Reichstag macht die Gesetze, Gerichte sind unabhängig', ok:['s'], fb:'Gewaltenteilung verhindert, dass einer allein alle Macht hat – eine Stärke.', hint:'Was soll Gewaltenteilung verhindern?'}
     ]
   }]
 },
@@ -673,17 +640,12 @@ const TASKS = [
         {t:'Weil Deutschland 1926 den Völkerbund wieder verließ.', ok:false, fb:'Das stimmt nicht. Deutschland trat erst 1933 unter Hitler aus.'}
       ]}
     ]
-  }]
-},
-{
-  id:'t7', sec:'s2', title:'Stimmt das?',
-  intro:`<p>Entscheide bei jeder Aussage: <strong>stimmt</strong> oder <strong>stimmt nicht</strong>. Lies die Begründung genau – sie ist der eigentliche Lerneffekt.</p>`,
-  tips:[
-    `Achte auf kleine Wörter wie „stärkste“, „absolute“ oder „Ostgrenze“ – sie entscheiden oft.`,
-    `Bei Wahlergebnissen hilft dir die Statistik in Aufgabe 8.`
-  ],
-  parts:[{
+  }],
+  expert:{
+    title:'Expertenauftrag (freiwillig): Stimmt das?',
+    parts:[{
     type:'tf', id:'t7a',
+    intro:`<p>Entscheide bei jeder Aussage: <strong>stimmt</strong> oder <strong>stimmt nicht</strong>. Achte auf kleine Wörter wie „stärkste“, „absolute“ oder „Ostgrenze“ – sie entscheiden oft.</p>`,
     items:[
       // PRÜFEN: Buch S. 47 (Zeitleiste) formuliert „1930 … Aufstieg der NSDAP zur stärksten Kraft im Parlament“ – ungenau.
       {id:'a', t:'Bei der Reichstagswahl 1930 wurde die NSDAP stärkste Partei.', ok:false, fb:'Im September 1930 kam die NSDAP auf rund 18 % und wurde <strong>zweitstärkste</strong> Partei hinter der SPD. Stärkste Partei wurde sie erst im Juli 1932. (Die Zeitleiste im Buch auf S. 47 ist hier ungenau – der Text auf S. 47 stimmt.)'},
@@ -696,6 +658,7 @@ const TASKS = [
       {id:'h', t:'Frauen durften 1919 in Deutschland zum ersten Mal wählen.', ok:true, fb:'Bei der Wahl zur Nationalversammlung am 19. Januar 1919 durften Frauen erstmals wählen und gewählt werden.'}
     ]
   }]
+  }
 },
 /* ---------------- STUFE 3 ---------------- */
 {
@@ -782,8 +745,8 @@ const TASKS = [
         ]}
       ]
     },{
-      type:'write', id:'t9w', min:150,
-      prompt:`<h4>Schritt 4 – Schreibe: Erkläre die Botschaft von M3.</h4><p>Nutze deine Antworten oben. Schreibe mindestens vier Sätze.</p>`,
+      type:'write', id:'t9w', minWords:50, minSent:3,
+      prompt:`<h4>Schritt 4 – Schreibe: Erkläre die Botschaft von M3.</h4><p>Nutze deine Antworten oben. Schreibe mindestens 3 Sätze und 50 Wörter.</p>`,
       scaffold:['Das Wahlplakat der … stammt aus dem Jahr …','Es zeigt …','Auf den Steinen stehen Ziele wie …','Die Botschaft lautet: …','Damit möchte die Partei … ansprechen.'],
       solution:`<p>Das Wahlplakat der linksliberalen <strong>Deutschen Demokratischen Partei (DDP)</strong> stammt aus dem Jahr 1919, aus dem Wahlkampf zur Nationalversammlung. Es zeigt einen kräftigen Arbeiter, der aus großen Steinen ein Gebäude errichtet – einen „Neubau“. Auf den Steinen stehen die Ziele der Partei, z. B. „Gleiches Recht für Alle“, „Menschenwürdige Wohnverhältnisse“, „Soziales Arbeitsrecht“, „Fürsorge für die Kriegsbeschädigten“ und „Völkerbund“.</p>
   <p><strong>Botschaft:</strong> Nach Krieg und Revolution muss Deutschland als demokratischer und sozialer Staat neu aufgebaut werden. Die DDP will diesen Bau Stein für Stein errichten – wer sie wählt, hilft beim Aufbau der Demokratie mit. Mit den vielen verschiedenen Zielen spricht das Plakat möglichst viele Gruppen an: Arbeiter, Bauern, Kriegsversehrte und Gebildete.</p>`,
@@ -820,8 +783,8 @@ const TASKS = [
         ]}
       ]
     },{
-      type:'write', id:'t10w', min:150,
-      prompt:`<h4>Schreibe: Erschließe die Aussage von M4.</h4><p>Beschreibe, untersuche, deute. Schreibe mindestens vier Sätze.</p>`,
+      type:'write', id:'t10w', minWords:50, minSent:3,
+      prompt:`<h4>Schreibe: Erschließe die Aussage von M4.</h4><p>Beschreibe, untersuche, deute. Schreibe mindestens 3 Sätze und 50 Wörter.</p>`,
       scaffold:['Die Karikatur von … erschien am … in …','Sie zeigt …','Der Titel spielt mit der Redewendung …','Der Zeichner kritisiert, dass …','Seine Botschaft an die Leser: …'],
       solution:`<p>Die Karikatur von Jacobus Belsen erschien am 27. Februar 1932 in der sozialdemokratischen Satirezeitschrift „Der wahre Jakob“. Sie zeigt Hitlers Gesicht in Großaufnahme mit weit aufgerissenem Mund. Darin steht groß das Wort „LEGAL“. Zwischen den Buchstaben drängen sich SA-Männer mit Hakenkreuzbinden, die einen Dolch, einen Galgenstrick und Gewehre tragen.</p>
   <p>Der Titel spielt mit der Redewendung „etwas in den Mund nehmen“: Hitler <em>sagt</em> zwar „legal“ – er hatte 1930 sogar geschworen, nur legal an die Macht zu wollen. Doch in seinem Mund stecken in Wahrheit die bewaffneten SA-Truppen – der Galgenstrick deutet an, was politischen Gegnern droht.</p>
@@ -870,7 +833,7 @@ const TASKS = [
   id:'t12', sec:'s4', title:'Dein Urteil: War Weimar „zum Scheitern verurteilt“?',
   intro:`<p>„Zum Scheitern verurteilt“ heißt: Es hätte gar nicht anders kommen können. Siehst du das auch so? Wäge Gründe dafür und dagegen ab und komme zu einem eigenen, begründeten Urteil.</p>`,
   tips:[
-    `Nutze deine Ergebnisse aus Aufgabe 10: Welche Belastungen gab es von Anfang an?`,
+    `Nutze deine Ergebnisse aus Aufgabe 8: Welche Belastungen gab es von Anfang an?`,
     `Für ein „Nein“ helfen dir die Jahre 1924–1929 und der 30. Januar 1933: Wer hat entschieden?`,
     `Ein gutes Urteil nennt beide Seiten und endet mit einem klaren „Ich bin der Meinung …, weil …“.`
   ],
@@ -885,14 +848,16 @@ const TASKS = [
       {id:'e', t:'Ab 1930 konnten Reichskanzler ohne Mehrheit im Reichstag regieren, weil der Reichspräsident nach Art. 48 Notverordnungen erließ.', ok:true, fb:'Richtig – das waren die Präsidialkabinette. Das ist ein gutes Argument für dein Urteil.'}
     ]
   },{
-    type:'write', id:'t12w', minWords:100, minSent:8,
+    type:'write', id:'t12w', minWords:80, minSent:6,
     signals:[
       {label:'Gründe dafür', re:'(spricht|sprechen) dafür|für die these|einerseits|ein grund|zum einen|belast'},
       {label:'Gründe dagegen', re:'dagegen|andererseits|jedoch|aber |allerdings|zum anderen'},
       {label:'Begründung mit „weil“, „da“ oder „denn“', re:'\\bweil\\b|\\bda\\b|\\bdenn\\b|deshalb|deswegen'},
       {label:'Eigenes Urteil', re:'meiner meinung|ich (bin|finde|denke|meine|glaube|urteile)|insgesamt|fazit|abschließend'}
     ],
-    prompt:`<h4>Dann: Dein Urteil</h4><p>Schreibe eine Stellungnahme mit <strong>mindestens 8 Sätzen und 100 Wörtern</strong>. Nenne Gründe dafür und dagegen und ende mit deinem eigenen Urteil.</p>`,
+    prompt:`<h4>Dann: Dein Urteil</h4>
+      <p class="leitfrage">❓ <strong>War die Weimarer Republik „zum Scheitern verurteilt“ – oder hätte ihre Geschichte auch anders ausgehen können?</strong></p>
+      <p>Nimm Stellung zu dieser Frage. Schreibe <strong>mindestens 6 Sätze und 80 Wörter</strong>: Nenne Gründe dafür und dagegen und ende mit deinem eigenen, begründeten Urteil.</p>`,
     scaffold:['Für die These, dass Weimar zum Scheitern verurteilt war, spricht …','Außerdem …','Gegen diese These spricht jedoch …','Besonders wichtig finde ich …','Ich bin der Meinung, dass …, weil …'],
     solution:`<p><strong>Für</strong> die These spricht: Die Republik startete mit schweren Belastungen – Kriegsniederlage, Versailler Vertrag und Dolchstoßlegende. Viele Menschen in Militär, Justiz und Verwaltung lehnten die Demokratie ab. Die Verfassung gab dem Reichspräsidenten mit Art. 48 sehr viel Macht, und die Inflation 1923 sowie die Weltwirtschaftskrise ab 1929 trieben viele Wählerinnen und Wähler zu den Extremen.</p>
 <p><strong>Gegen</strong> die These spricht: Die Republik überstand das Krisenjahr 1923 und erlebte 1924–1929 eine Phase der Stabilisierung mit Erfolgen wie Locarno und der Aufnahme in den Völkerbund. Noch im November 1932 verlor die NSDAP Stimmen. Hitler gewann nie eine Mehrheit, sondern wurde von Hindenburg ernannt – auf Drängen konservativer Politiker wie Papen, die glaubten, ihn kontrollieren zu können. Diese Entscheidung hätte auch anders ausfallen können.</p>
@@ -923,13 +888,13 @@ const TASKS = [
 ];
 
 const SELF = [
-  {id:'k1', t:'Ich kann die Geschichte der Weimarer Republik mit den Daten 1918, 1923, 1929 und 30. Januar 1933 gliedern.', tasks:['t1','t2']},
+  {id:'k1', t:'Ich kann die Geschichte der Weimarer Republik mit den Daten 1918, 1923, 1929 und 30. Januar 1933 gliedern.', tasks:['t1']},
   {id:'k2', t:'Ich kann am Beispiel der Novemberrevolution beurteilen, welche Rolle das Volk spielte.', tasks:['t3']},
   {id:'k3', t:'Ich kann Stärken und Schwächen der Weimarer Reichsverfassung erklären.', tasks:['t4']},
   {id:'k4', t:'Ich kann erklären, warum extreme Kräfte und die Inflation die Republik bis 1923 bedrohten – auch in Bayern mit dem Hitler-Putsch.', tasks:['t5']},
   {id:'k5', t:'Ich kann erklären, was die Republik Mitte der 1920er-Jahre stabilisierte.', tasks:['t6']},
   {id:'k6', t:'Ich kann Wahlplakate, Karikaturen und Statistiken mit den Arbeitsschritten erschließen und eigene Fragen stellen.', tasks:['t8','t9']},
-  {id:'k7', t:'Ich kann den Aufstieg der NSDAP beschreiben und die Rolle neuer Wahlkampfmethoden erklären.', tasks:['t7','t8']},
+  {id:'k7', t:'Ich kann den Aufstieg der NSDAP beschreiben und die Rolle neuer Wahlkampfmethoden erklären.', tasks:['t8']},
   {id:'k8', t:'Ich kann das Scheitern der Republik mit mehreren Ursachen (multikausal) erklären.', tasks:['t11']},
   {id:'k9', t:'Ich kann begründet Stellung nehmen, ob Weimar „zum Scheitern verurteilt“ war – und erklären, warum Demokratie Schutz braucht.', tasks:['t12']}
 ];
@@ -1042,8 +1007,8 @@ const BADGES = [
   {id:'s4', icon:'⚖️', name:'Urteilskraft', desc:'Alle Aufgaben in Stufe 4 erledigt.', test:() => stageFull('s4')},
   {id:'perfect', icon:'🎯', name:'Volltreffer', desc:'Eine ganze Aufgabe gelöst, ohne einen einzigen Fehler.', test:() => TASKS.some(taskPerfect)},
   {id:'streak', icon:'🔥', name:'Heiße Serie', desc:'10 Antworten hintereinander beim ersten Versuch richtig.', test:() => S.best >= 10},
-  {id:'writer', icon:'✍️', name:'Schreibprofi', desc:'Beide Pflicht-Schreibaufgaben mit Verbesserung fertig (Aufgabe 9 und 11).', test:() => writeState('t12w').revOk && (writeState('t9w').revOk || writeState('t10w').revOk)},
-  {id:'both', icon:'🖼️', name:'Doppelt hält besser', desc:'Bei Aufgabe 9 beide Quellen bearbeitet – M3 und M4.', test:() => TASKS.find(t => t.variants).variants.every(variantDone)},
+  {id:'writer', icon:'✍️', name:'Schreibprofi', desc:'Beide Pflicht-Schreibaufgaben mit Verbesserung fertig (Aufgabe 7 und 9).', test:() => writeState('t12w').revOk && (writeState('t9w').revOk || writeState('t10w').revOk)},
+  {id:'both', icon:'🖼️', name:'Doppelt hält besser', desc:'Bei Aufgabe 7 beide Quellen bearbeitet – M3 und M4.', test:() => TASKS.find(t => t.variants).variants.every(variantDone)},
   {id:'expert', icon:'⭐', name:'Expert/in', desc:'Drei freiwillige Expertenaufträge mit Verbesserung fertig.', test:() => Object.values(PARTS).filter(({p, x}) => x && p.type === 'write' && writeState(p.id).revOk).length >= 3},
   {id:'self', icon:'🪞', name:'Ehrlicher Blick', desc:'Die Selbsteinschätzung vollständig ausgefüllt.', test:selfDone},
   {id:'all', icon:'🏆', name:'Demokratie verstanden', desc:'Alle Aufgaben erledigt.', test:() => TASKS.every(taskDone)}
@@ -1157,7 +1122,7 @@ function renderSelect(p){
     </select>`;
   if(p.timeline) return `<ol class="tl" aria-label="Zeitstrahl 1918 bis 1933">${p.items.map(it => `
     <li class="tlitem" id="tl-${p.id}-${it.id}">
-      <label class="tdate" for="sel-${p.id}-${it.id}">${it.label}</label>
+      <label class="tdate" for="sel-${p.id}-${it.id}">${it.label}${it.key ? ' <span class="gd">★ Grundlegendes Datum</span>' : ''}</label>
       ${sel(it)}${fbBox(p.id, it.id)}
     </li>`).join('')}</ol>`;
   return p.items.map(it => `
@@ -1442,7 +1407,7 @@ function restoreAll(){
   });
   document.querySelectorAll('textarea[data-write]').forEach(ta => { const pid = ta.dataset.write; ta.value = S.txt[pid] || ''; const rv = document.getElementById('rv-' + pid); if(rv) rv.value = S.rev[pid] || ''; updWrite(pid); });
   Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
-  document.querySelectorAll('details.expert').forEach(d => { if(d.dataset.expert.split(' ').some(pid => (S.txt[pid] || '').trim())) d.open = true; });
+  document.querySelectorAll('details.expert').forEach(d => { if(d.dataset.expert.split(' ').some(pid => (S.txt[pid] || '').trim() || Object.keys(S.a).some(key => key.startsWith(pid + ':')))) d.open = true; });
   TASKS.filter(t => t.variants).forEach(t => {
     const r = document.querySelector(`input[name="var-${t.id}"][value="${S.v[t.id]}"]`); if(r) r.checked = true;
     applyVariant(t.id);
