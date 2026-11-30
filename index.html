@@ -293,7 +293,27 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
 .phase{border-left:6px solid var(--stage)}
 .celebrate{background:var(--hero);color:#fff;border:0;border-radius:14px;padding:1rem 1.1rem;display:flex;align-items:center;gap:.9rem;font-weight:700;font-size:1.1rem}
 .celebrate svg{width:3rem;height:3rem;flex:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.toast{transition:none}}
+/* Spielelemente */
+.gamebar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.2rem .75rem;font-size:.95rem;color:#fff}
+.pts{display:inline-block;background:var(--ok);color:var(--surface);border-radius:999px;padding:0 .5rem;font-size:.85rem;margin-left:.3rem;font-weight:700}
+.rankcard{display:flex;gap:1rem;align-items:flex-start;border-top:8px solid var(--stage)}
+.rankicon{font-size:2.4rem;line-height:1;width:4rem;height:4rem;display:grid;place-items:center;background:var(--surface2);border-radius:50%;flex:none}
+.rankbody{flex:1;min-width:0}
+.rankbody h3{margin:.1rem 0 .2rem;font-size:1.3rem}
+.rankbody p{margin:.3rem 0}
+.badges{list-style:none;padding:0;margin:.6rem 0 1.4rem;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.badge{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem;border:2px dashed var(--line);border-radius:12px;background:var(--surface);color:var(--muted)}
+.badge.on{border:2px solid var(--yellow);color:var(--text);box-shadow:0 3px 0 var(--yellow)}
+.bicon{font-size:1.6rem;line-height:1;width:2.8rem;height:2.8rem;display:grid;place-items:center;border-radius:50%;background:var(--surface2);flex:none}
+.badge.on .bicon{background:#f2c230}
+.bdesc{font-size:.92rem}
+.bstate{font-size:.85rem;font-weight:700}
+.badge.on .bstate{color:var(--ok)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.toast{transition:none}.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -319,6 +339,7 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
     <div class="progress">
       <p class="ptext" id="ptext">Fortschritt wird geladen …</p>
       <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
+      <div class="gamebar" id="gamebar"></div>
     </div>
   </div>
 </header>
@@ -846,7 +867,7 @@ const UNEMP = [['1928',1.4],['1929',1.9],['1930',3.1],['1931',4.5],['1932',5.6]]
    SPEICHER (nur lokal im Browser)
    ===================================================================== */
 const KEY = 'weimar-kapitelabschluss-v1';
-function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, v:{}, theme:'auto'}; }
+function blank(){ return {a:{}, txt:{}, unl:{}, self:{}, v:{}, first:{}, streak:0, best:0, badges:{}, rank:0, theme:'auto'}; }
 function load(){
   try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r && typeof r === 'object') return Object.assign(blank(), r); }catch(e){}
   return blank();
@@ -868,6 +889,59 @@ function regParts(o, t, x){
   (o.variants || []).forEach(v => regParts(v, t, x));
 }
 TASKS.forEach(t => regParts(t, t, false));
+
+/* =====================================================================
+   SPIELELEMENTE: Punkte, Ränge, Serie, Abzeichen
+   ===================================================================== */
+const PTS_FIRST = 10, PTS_LATER = 4, PTS_WRITE = 20, PTS_EXPERT = 30, PTS_SELF = 20;
+const RANKS = [
+  {f:0,    name:'Zeitungsleser/in',        icon:'📰'},
+  {f:.15,  name:'Wähler/in',               icon:'🗳️'},
+  {f:.35,  name:'Abgeordnete/r',           icon:'🏛️'},
+  {f:.6,   name:'Verfassungsprofi',        icon:'📜'},
+  {f:.85,  name:'Hüter/in der Demokratie', icon:'🛡️'}
+];
+function itemsOf(p){ return p.items || p.questions || null; }
+function partMax(p, x){ if(p.type === 'write') return x ? PTS_EXPERT : PTS_WRITE; const its = itemsOf(p); return its ? its.length * PTS_FIRST : 0; }
+const sumParts = ps => ps.reduce((a, p) => a + partMax(p, false), 0);
+const CORE_MAX = TASKS.reduce((a, t) => a + (t.variants ? Math.max(...t.variants.map(v => sumParts(v.parts))) : sumParts(t.parts)), 0) + PTS_SELF;
+function itemPts(pid, iid){ return S.first[k(pid, iid)] ? PTS_FIRST : PTS_LATER; }
+function selfDone(){ return SELF.every(x => S.self[x.id] !== undefined); }
+function score(){
+  let pts = 0;
+  Object.values(PARTS).forEach(({p, x}) => {
+    if(p.type === 'write'){ if(S.unl[p.id]) pts += x ? PTS_EXPERT : PTS_WRITE; return; }
+    const its = itemsOf(p); if(its) its.forEach(it => { if(itemOk(p, it)) pts += itemPts(p.id, it.id); });
+  });
+  if(selfDone()) pts += PTS_SELF;
+  return pts;
+}
+function rankIndex(pts){ let i = 0; RANKS.forEach((r, j) => { if(pts >= Math.round(r.f * CORE_MAX)) i = j; }); return i; }
+function stageFull(sec){ const [d, n] = stageCount(sec); return d === n; }
+function taskPerfect(t){
+  if(t.variants || !taskDone(t)) return false;
+  const ip = t.parts.filter(itemsOf); if(!ip.length) return false;
+  return ip.every(p => itemsOf(p).every(it => S.first[k(p.id, it.id)]));
+}
+const BADGES = [
+  {id:'s1', icon:'🧱', name:'Fundament gelegt', desc:'Alle Aufgaben in Stufe 1 erledigt.', test:() => stageFull('s1')},
+  {id:'s2', icon:'🔍', name:'Durchblick', desc:'Alle Aufgaben in Stufe 2 erledigt.', test:() => stageFull('s2')},
+  {id:'s3', icon:'🕵️', name:'Quellendetektiv/in', desc:'Alle Aufgaben in Stufe 3 erledigt.', test:() => stageFull('s3')},
+  {id:'s4', icon:'⚖️', name:'Urteilskraft', desc:'Alle Aufgaben in Stufe 4 erledigt.', test:() => stageFull('s4')},
+  {id:'perfect', icon:'🎯', name:'Volltreffer', desc:'Eine ganze Aufgabe gelöst, ohne einen einzigen Fehler.', test:() => TASKS.some(taskPerfect)},
+  {id:'streak', icon:'🔥', name:'Heiße Serie', desc:'10 Antworten hintereinander beim ersten Versuch richtig.', test:() => S.best >= 10},
+  {id:'writer', icon:'✍️', name:'Schreibprofi', desc:'Beide Pflicht-Schreibaufgaben geschrieben (Aufgabe 9 und 11).', test:() => !!S.unl.t12w && !!(S.unl.t9w || S.unl.t10w)},
+  {id:'both', icon:'🖼️', name:'Doppelt hält besser', desc:'Bei Aufgabe 9 beide Quellen bearbeitet – M3 und M4.', test:() => TASKS.find(t => t.variants).variants.every(variantDone)},
+  {id:'expert', icon:'⭐', name:'Expert/in', desc:'Drei freiwillige Expertenaufträge bearbeitet.', test:() => Object.values(PARTS).filter(({p, x}) => x && S.unl[p.id]).length >= 3},
+  {id:'self', icon:'🪞', name:'Ehrlicher Blick', desc:'Die Selbsteinschätzung vollständig ausgefüllt.', test:selfDone},
+  {id:'all', icon:'🏆', name:'Demokratie verstanden', desc:'Alle Aufgaben erledigt.', test:() => TASKS.every(taskDone)}
+];
+// Ältere Speicherstände: erste Versuche aus den vorhandenen Antworten ableiten
+Object.keys(S.a).forEach(key => {
+  if(key in S.first) return;
+  const [pid, iid] = key.split(':'); if(!PARTS[pid]) return;
+  const r = evaluate(PARTS[pid].p, itemOf(PARTS[pid].p, iid), S.a[key]); if(r) S.first[key] = r.ok;
+});
 
 function itemOf(p, id){ return (p.items || p.questions).find(x => x.id === id); }
 
@@ -1054,6 +1128,7 @@ function renderStart(){
   const st = SECTIONS.filter(s => s.level);
   $('#sec-start').innerHTML = `
     <div class="sechead"><h2 id="h-start" tabindex="-1">Willkommen zum Kapitelabschluss!</h2></div>
+    <div class="card rankcard" id="rankcard" data-stage="end"></div>
     <p class="lead hero-lead">Vierzehn Jahre lang war Deutschland eine Demokratie – zum ersten Mal in seiner Geschichte. Sie begann 1918 mit einer Revolution und endete 1933 mit Hitler als Reichskanzler. Wie konnte das passieren? Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
     <h3>Vier Daten, die du kennen musst</h3>
     <ul class="dates">
@@ -1068,6 +1143,7 @@ function renderStart(){
         <li>Die Aufgaben werden von Stufe zu Stufe schwieriger – fang am besten bei Stufe 1 an.</li>
         <li>Nach jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung. Falsch ist nicht schlimm: Du kannst neu wählen.</li>
         <li>Bei jeder Aufgabe gibt es Tipps. 💡</li>
+        <li>⭐ Für jede richtige Antwort gibt es Punkte: <strong>10</strong> beim ersten Versuch, <strong>4</strong>, wenn du dich verbessert hast. Für Schreibaufgaben gibt es 20, für Expertenaufträge 30 Punkte. Sammle Punkte, steig im Rang auf, halte deine 🔥 Serie und schalte 🏅 Abzeichen frei.</li>
         <li>Bei Schreibaufgaben schreibst du zuerst selbst – danach kannst du die Musterlösung öffnen.</li>
         <li>★ Expertenaufträge sind freiwillig – für alle, die mehr wissen wollen.</li>
         <li>Halte dein Geschichtsbuch bereit (S. 46–49).</li>
@@ -1091,6 +1167,7 @@ function renderStart(){
         <button class="btn secondary" type="button" data-go="end">Zum Abschluss</button>
       </div>
     </div>`;
+  renderGameUI();
 }
 
 function renderStage(sec){
@@ -1112,6 +1189,8 @@ function renderEnd(){
   $('#sec-end').innerHTML = `
     <div class="sechead"><h2 id="h-end" tabindex="-1">Abschluss</h2></div>
     <div id="endstatus"></div>
+    <h3 id="h-badges" tabindex="-1">🏅 Deine Abzeichen</h3>
+    <ul class="badges" id="badges"></ul>
     <h3>Das Wichtigste in Kürze</h3>
     <div class="phase" data-stage="s1"><h3>1918/19 – Revolution und Neubeginn</h3>
       <p>Der Weltkrieg war verloren. Die OHL schob die Verantwortung auf die Politiker ab. Ein Matrosenaufstand löste die <strong>Novemberrevolution</strong> aus: Am 9. November 1918 dankte der Kaiser ab, die Republik wurde ausgerufen – in Bayern rief Kurt Eisner schon am 7. November den Freistaat aus. Im Januar 1919 wählten erstmals auch Frauen die Nationalversammlung. Die <strong>Weimarer Reichsverfassung</strong> (in Kraft am 14. August 1919) brachte Grundrechte und Demokratie, gab aber dem Reichspräsidenten als „Ersatzkaiser“ große Macht (Art. 48).</p></div>
@@ -1124,7 +1203,7 @@ function renderEnd(){
     <div class="card"><strong>Merke:</strong> Das Scheitern der Weimarer Republik hatte viele Ursachen (multikausal). Zwangsläufig war es nicht – entscheidend war auch, dass zu wenige Menschen die Demokratie verteidigten.</div>
 
     <h3>Selbsteinschätzung: Was kann ich schon?</h3>
-    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben.</p>
+    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben. Die 20 Punkte gibt es fürs vollständige Ausfüllen, nicht für eine hohe Einschätzung.</p>
     ${SELF.map(s => `
       <fieldset class="self">
         <legend>${s.t}</legend>
@@ -1164,7 +1243,7 @@ function showFb(pid, iid){
   const r = evaluate(p, item, S.a[k(pid, iid)]);
   if(!r){ el.className = 'fb'; el.innerHTML = ''; return; }
   el.className = 'fb ' + (r.ok ? 'ok' : 'bad');
-  el.innerHTML = `<span class="fb-tag">${r.ok ? '✓ Richtig!' : '✗ Noch nicht richtig.'}</span> ${r.html}`;
+  el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!<span class="pts">+${itemPts(pid, iid)} Punkte</span>` : '✗ Noch nicht richtig.'}</span> ${r.html}`;
 }
 function restoreAll(){
   Object.entries(S.a).forEach(([key, v]) => {
@@ -1196,10 +1275,57 @@ function updWrite(pid){
     cnt.textContent = rest > 0 ? `Schreib zuerst selbst: Noch ${rest} Zeichen, dann kannst du die Musterlösung öffnen.` : 'Gut! Du kannst jetzt die Musterlösung öffnen.';
   }
 }
-let doneBefore = null, toastTimer = null;
-function toast(msg){
-  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+let doneBefore = null, toastBusy = false, gameReady = false;
+const toastQ = [];
+function toast(msg){ toastQ.push(msg); if(!toastBusy) nextToast(); }
+function nextToast(){
+  const el = $('#toast'), m = toastQ.shift();
+  if(!m){ el.classList.remove('show'); toastBusy = false; return; }
+  toastBusy = true; el.textContent = m; el.classList.add('show');
+  setTimeout(nextToast, 2800);
+}
+function confetti(){
+  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  const cols = ['#1f4fa0', '#f2c230', '#b3261e', '#1b1e23'];
+  for(let i = 0; i < 44; i++){
+    const d = document.createElement('i'), sz = 7 + Math.random() * 10;
+    d.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;background:${cols[i % 4]};` +
+      (i % 3 === 0 ? 'border-radius:50%;' : i % 3 === 1 ? 'clip-path:polygon(50% 0,100% 100%,0 100%);' : '') +
+      `animation-delay:${(Math.random() * .4).toFixed(2)}s;animation-duration:${(1.4 + Math.random()).toFixed(2)}s`;
+    box.appendChild(d);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2800);
+}
+function rankCardHTML(pts, ri){
+  const R = RANKS[ri], N = RANKS[ri + 1];
+  const lo = Math.round(R.f * CORE_MAX), hi = N ? Math.round(N.f * CORE_MAX) : CORE_MAX;
+  const pct = N ? Math.max(0, Math.min(100, (pts - lo) / (hi - lo) * 100)) : 100;
+  const nb = BADGES.filter(b => S.badges[b.id]).length;
+  return `<div class="rankicon" aria-hidden="true">${R.icon}</div>
+    <div class="rankbody"><span class="stagenr">Dein Rang</span><h3>${R.name}</h3>
+      <p><strong>${pts} Punkte</strong> · ${N ? `noch ${hi - pts} bis „${N.name}“ ${N.icon}` : 'Höchster Rang erreicht!'}</p>
+      <div class="minibar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <p>🏅 Abzeichen: ${nb} von ${BADGES.length} · 🔥 Beste Serie: ${S.best} <button type="button" class="goto" data-go="end" data-focus="h-badges">Abzeichen ansehen</button></p></div>`;
+}
+function badgesHTML(){
+  return BADGES.map(b => { const on = !!S.badges[b.id]; return `<li class="badge${on ? ' on' : ''}">
+    <span class="bicon" aria-hidden="true">${on ? b.icon : '🔒'}</span>
+    <span><strong>${b.name}</strong><br><span class="bdesc">${b.desc}</span><br><span class="bstate">${on ? '✓ freigeschaltet' : 'noch gesperrt'}</span></span></li>`; }).join('');
+}
+function renderGameUI(){
+  const pts = score(), ri = rankIndex(pts), R = RANKS[ri];
+  $('#gamebar').innerHTML = `<span class="pill">⭐ <strong>${pts}</strong>&nbsp;Punkte</span><span class="pill"><span aria-hidden="true">${R.icon}</span> ${R.name}</span><span class="pill">🔥 Serie: ${S.streak}</span>`;
+  const rc = $('#rankcard'); if(rc) rc.innerHTML = rankCardHTML(pts, ri);
+  const bg = $('#badges'); if(bg) bg.innerHTML = badgesHTML();
+}
+function updGame(){
+  const pts = score(), ri = rankIndex(pts), msgs = [];
+  BADGES.forEach(b => { if(!S.badges[b.id] && b.test()){ S.badges[b.id] = true; msgs.push(`🏅 Neues Abzeichen: ${b.name}`); } });
+  if(ri > (S.rank || 0)){ msgs.push(`${RANKS[ri].icon} Neuer Rang: ${RANKS[ri].name}!`); S.rank = ri; }
+  save();
+  if(gameReady && msgs.length){ msgs.forEach(toast); confetti(); }
+  renderGameUI();
 }
 function updProgress(){
   const doneList = TASKS.filter(taskDone), done = doneList.length, n = TASKS.length;
@@ -1226,6 +1352,7 @@ function updProgress(){
   if(es) es.innerHTML = done === n
     ? `<div class="celebrate"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="#b3261e"/><rect x="22" y="22" width="22" height="22" fill="#f2c230"/><polygon points="4,46 16,26 28,46" fill="#3d6fd1"/></svg><span>Stark – du hast alle ${n} Aufgaben erledigt!</span></div>`
     : `<p>Du hast ${done} von ${n} Aufgaben erledigt. Offene Aufgaben kannst du jederzeit nachholen.</p>`;
+  updGame();
 }
 
 /* =====================================================================
@@ -1262,7 +1389,8 @@ function buildPrint(){
   const done = TASKS.filter(taskDone).length;
   let h = `<h1>Mein Ergebnis: Weimarer Republik – die erste deutsche Demokratie</h1>
     <p>Name: ______________________ &nbsp; Datum: ______________</p>
-    <p>Erledigte Aufgaben: ${done} von ${TASKS.length}</p><h2>Meine Texte</h2>`;
+    <p>Erledigte Aufgaben: ${done} von ${TASKS.length} · Punkte: ${score()} · Rang: ${RANKS[rankIndex(score())].name}</p>
+    <p>Abzeichen: ${BADGES.filter(b => S.badges[b.id]).map(b => esc(b.name)).join(', ') || 'noch keine'}</p><h2>Meine Texte</h2>`;
   let any = false;
   Object.entries(PARTS).forEach(([pid, {p, t, x}]) => {
     if(p.type !== 'write') return;
@@ -1285,12 +1413,18 @@ function buildPrint(){
 document.addEventListener('change', e => {
   const el = e.target;
   if(el.dataset.part){
-    S.a[k(el.dataset.part, el.dataset.item)] = el.value; save();
+    const key = k(el.dataset.part, el.dataset.item);
+    S.a[key] = el.value;
+    if(!(key in S.first) && el.value !== ''){
+      const {p} = PARTS[el.dataset.part], r = evaluate(p, itemOf(p, el.dataset.item), el.value);
+      if(r){ S.first[key] = r.ok; if(r.ok){ S.streak++; S.best = Math.max(S.best, S.streak); } else S.streak = 0; }
+    }
+    save();
     showFb(el.dataset.part, el.dataset.item); updProgress();
   } else if(el.dataset.variant){
     S.v[el.dataset.variant] = el.value; save(); applyVariant(el.dataset.variant);
   } else if(el.dataset.self){
-    S.self[el.dataset.self] = el.value; save();
+    S.self[el.dataset.self] = el.value; save(); updProgress();
   }
 });
 document.addEventListener('input', e => {
@@ -1299,11 +1433,12 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.go){ go(b.dataset.go); return; }
+  if(b.dataset.go){ go(b.dataset.go, b.dataset.focus ? document.getElementById(b.dataset.focus) : null); return; }
   if(b.dataset.unlock){
     const pid = b.dataset.unlock;
     if((S.txt[pid] || '').trim().length < PARTS[pid].p.min) return;
-    S.unl[pid] = true; save(); updWrite(pid); updProgress();
+    S.unl[pid] = true; save(); updWrite(pid);
+    toast(`✍️ +${PARTS[pid].x ? PTS_EXPERT : PTS_WRITE} Punkte für deinen Text!`); updProgress();
     document.getElementById('sol-' + pid).focus();
     return;
   }
@@ -1334,6 +1469,7 @@ renderNav();
 restoreAll();
 applyTheme();
 updProgress();
+gameReady = true;
 (function(){
   const h = (location.hash || '').slice(1);
   current = SECTIONS.some(s => s.id === h) ? h : 'start';
