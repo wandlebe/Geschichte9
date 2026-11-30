@@ -130,7 +130,7 @@ select,textarea,input[type=text]{font:inherit;font-size:max(16px,1rem);color:var
 select{min-height:44px;padding:.4rem .6rem;width:100%;max-width:100%}
 .cloze{margin:0}
 .cloze select{width:auto;display:inline-block;margin:.15rem 0;max-width:100%}
-textarea{width:100%;padding:.7rem;line-height:1.5;resize:vertical;min-height:9rem}
+textarea{width:100%;padding:.7rem;line-height:1.5;resize:vertical;min-height:9rem;-webkit-hyphens:manual;hyphens:manual}
 select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
 
 .fb{margin:.5rem 0 0;padding:.6rem .8rem;border-radius:0 10px 10px 0}
@@ -189,8 +189,15 @@ th{background:var(--surface2)}
   body{background:#fff;color:#000}
   body > *:not(#printout){display:none!important}
   #printout{display:block;font-size:11pt}
-  #printout h1{font-size:16pt}
-  #printout .ptxt{white-space:pre-wrap;border:1px solid #999;padding:6pt;margin:4pt 0 12pt}
+  #printout, #printout *{-webkit-hyphens:manual!important;hyphens:manual!important;color:#000;font-family:Helvetica,Arial,sans-serif;letter-spacing:0}
+  #printout h1{font-size:17pt;margin:0 0 4pt;border-top:5pt solid #1f4fa0;padding-top:6pt}
+  #printout h2{font-size:13.5pt;margin:14pt 0 4pt}
+  #printout h3{font-size:11.5pt;margin:12pt 0 3pt;break-after:avoid}
+  #printout p{margin:2pt 0}
+  #printout ul{list-style:none;padding:0;margin:2pt 0}
+  #printout li{margin:1pt 0}
+  #printout .ptxt{white-space:pre-wrap;border-left:2.5pt solid #999;padding:2pt 0 2pt 8pt;margin:3pt 0 8pt}
+  #printout .meta{font-size:9.5pt;color:#444}
 }
 
 /* ===================== Bauhaus-Akzente ===================== */
@@ -320,6 +327,18 @@ html{scroll-padding-top:4rem}
 .namecard .err{color:var(--bad);font-weight:700;margin:.2rem 0 .6rem}
 .namecard .err:empty{display:none}
 .hello{font-size:1.1rem;margin:.2rem 0 1rem}
+/* Schreibaufgaben */
+.steps{background:var(--surface2);border-radius:10px;padding:.5rem .8rem;font-size:.95rem}
+.write .counter{font-size:.95rem;color:var(--text);margin:.3rem 0 .6rem}
+.write .counter p{margin:.3rem 0;color:var(--muted)}
+.signals{list-style:none;padding:0;margin:.35rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.doneinfo{color:var(--ok)!important;font-weight:700}
+.lockinfo{font-weight:600}
+textarea.locked{background:var(--surface2);border-style:dashed}
+.nopaste{color:var(--bad);font-weight:700;margin:.2rem 0}
+.nopaste:empty{display:none}
+.nocopy{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.revision{border:2px solid var(--accent);border-radius:12px;padding:.4rem 1rem .8rem;margin-top:1rem;background:var(--accent-soft)}
 /* Zeitstrahl */
 .tl{list-style:none;margin:1rem 0;padding:0 0 0 2rem;position:relative}
 .tl::before{content:"";position:absolute;left:.62rem;top:.5rem;bottom:1.2rem;width:5px;border-radius:3px;background:linear-gradient(var(--blue),var(--yellow),var(--red),var(--ink))}
@@ -844,8 +863,24 @@ const TASKS = [
     `Ein gutes Urteil nennt beide Seiten und endet mit einem klaren „Ich bin der Meinung …, weil …“.`
   ],
   parts:[{
-    type:'write', id:'t12w', min:250,
-    prompt:`<p>Schreibe eine Stellungnahme (mindestens 8 Sätze).</p>`,
+    type:'tf', id:'t12f',
+    intro:`<h4>Zuerst: Fehlerdetektiv</h4><p>Diese Sätze stammen so ähnlich aus Schülertexten. Stimmen sie? Achte darauf, dass dir diese Fehler in deinem eigenen Urteil nicht passieren.</p>`,
+    items:[
+      {id:'a', t:'Gustav Stresemann rief am 9. November 1918 die Republik aus.', ok:false, fb:'Die Republik rief <strong>Philipp Scheidemann (SPD)</strong> aus. Stresemann wurde erst 1923 Reichskanzler und war danach bis 1929 Außenminister.'},
+      {id:'b', t:'Die Richter wurden von der NSDAP bestochen und haben Hitler deshalb 1924 so milde verurteilt.', ok:false, fb:'Für eine Bestechung gibt es keine Belege. Viele Richter stammten aus dem Kaiserreich und lehnten die Republik ab – deshalb urteilten sie gegenüber rechten Tätern oft milde („auf dem rechten Auge blind“).'},
+      {id:'c', t:'Die Oberste Heeresleitung sorgte 1918 dafür, dass Politiker – nicht die Armee – den Waffenstillstand verantworten mussten.', ok:true, fb:'Genau so ist es präzise formuliert. Daraus entstand später die Dolchstoßlegende. Schreib lieber so genau, statt nur „das Militär suchte einen Schuldigen“.'},
+      {id:'d', t:'Hitler wurde 1933 vom Volk zum Reichskanzler gewählt.', ok:false, fb:'Den Reichskanzler wählte nicht das Volk. Reichspräsident <strong>Hindenburg ernannte</strong> Hitler am 30. Januar 1933.'},
+      {id:'e', t:'Ab 1930 konnten Reichskanzler ohne Mehrheit im Reichstag regieren, weil der Reichspräsident nach Art. 48 Notverordnungen erließ.', ok:true, fb:'Richtig – das waren die Präsidialkabinette. Das ist ein gutes Argument für dein Urteil.'}
+    ]
+  },{
+    type:'write', id:'t12w', minWords:100, minSent:8,
+    signals:[
+      {label:'Gründe dafür', re:'(spricht|sprechen) dafür|für die these|einerseits|ein grund|zum einen|belast'},
+      {label:'Gründe dagegen', re:'dagegen|andererseits|jedoch|aber |allerdings|zum anderen'},
+      {label:'Begründung mit „weil“, „da“ oder „denn“', re:'\\bweil\\b|\\bda\\b|\\bdenn\\b|deshalb|deswegen'},
+      {label:'Eigenes Urteil', re:'meiner meinung|ich (bin|finde|denke|meine|glaube|urteile)|insgesamt|fazit|abschließend'}
+    ],
+    prompt:`<h4>Dann: Dein Urteil</h4><p>Schreibe eine Stellungnahme mit <strong>mindestens 8 Sätzen und 100 Wörtern</strong>. Nenne Gründe dafür und dagegen und ende mit deinem eigenen Urteil.</p>`,
     scaffold:['Für die These, dass Weimar zum Scheitern verurteilt war, spricht …','Außerdem …','Gegen diese These spricht jedoch …','Besonders wichtig finde ich …','Ich bin der Meinung, dass …, weil …'],
     solution:`<p><strong>Für</strong> die These spricht: Die Republik startete mit schweren Belastungen – Kriegsniederlage, Versailler Vertrag und Dolchstoßlegende. Viele Menschen in Militär, Justiz und Verwaltung lehnten die Demokratie ab. Die Verfassung gab dem Reichspräsidenten mit Art. 48 sehr viel Macht, und die Inflation 1923 sowie die Weltwirtschaftskrise ab 1929 trieben viele Wählerinnen und Wähler zu den Extremen.</p>
 <p><strong>Gegen</strong> die These spricht: Die Republik überstand das Krisenjahr 1923 und erlebte 1924–1929 eine Phase der Stabilisierung mit Erfolgen wie Locarno und der Aufnahme in den Völkerbund. Noch im November 1932 verlor die NSDAP Stimmen. Hitler gewann nie eine Mehrheit, sondern wurde von Hindenburg ernannt – auf Drängen konservativer Politiker wie Papen, die glaubten, ihn kontrollieren zu können. Diese Entscheidung hätte auch anders ausfallen können.</p>
@@ -906,7 +941,7 @@ const UNEMP = [['1928',1.4],['1929',1.9],['1930',3.1],['1931',4.5],['1932',5.6]]
    SPEICHER (nur lokal im Browser)
    ===================================================================== */
 const KEY = 'weimar-kapitelabschluss-v1';
-function blank(){ return {name:'', a:{}, txt:{}, unl:{}, self:{}, v:{}, first:{}, streak:0, best:0, badges:{}, rank:0, theme:'auto'}; }
+function blank(){ return {name:'', a:{}, txt:{}, rev:{}, unl:{}, self:{}, v:{}, first:{}, tries:{}, streak:0, best:0, badges:{}, rank:0, theme:'auto'}; }
 function load(){
   try{ const r = JSON.parse(localStorage.getItem(KEY)); if(r && typeof r === 'object') return Object.assign(blank(), r); }catch(e){}
   return blank();
@@ -932,7 +967,10 @@ TASKS.forEach(t => regParts(t, t, false));
 /* =====================================================================
    SPIELELEMENTE: Punkte, Ränge, Serie, Abzeichen
    ===================================================================== */
-const PTS_FIRST = 10, PTS_LATER = 4, PTS_WRITE = 20, PTS_EXPERT = 30, PTS_SELF = 20;
+const PTS_FIRST = 4, PTS_SECOND = 1, PTS_SELF = 10;
+const PTS_TEXT = {core:{draft:60, rev:20}, expert:{draft:40, rev:15}};
+// Punkte nur zeigen, wenn die Seite nicht mit ?punkte=aus aufgerufen wurde
+const SHOW_PTS = !/[?&]punkte=aus\b/i.test(location.search);
 const RANKS = [
   {f:0,    name:'Zeitungsleser/in',        icon:'📰'},
   {f:.15,  name:'Wähler/in',               icon:'🗳️'},
@@ -941,15 +979,23 @@ const RANKS = [
   {f:.85,  name:'Hüter/in der Demokratie', icon:'🛡️'}
 ];
 function itemsOf(p){ return p.items || p.questions || null; }
-function partMax(p, x){ if(p.type === 'write') return x ? PTS_EXPERT : PTS_WRITE; const its = itemsOf(p); return its ? its.length * PTS_FIRST : 0; }
+function partMax(p, x){ if(p.type === 'write'){ const t = PTS_TEXT[x ? 'expert' : 'core']; return t.draft + t.rev; } const its = itemsOf(p); return its ? its.length * PTS_FIRST : 0; }
 const sumParts = ps => ps.reduce((a, p) => a + partMax(p, false), 0);
 const CORE_MAX = TASKS.reduce((a, t) => a + (t.variants ? Math.max(...t.variants.map(v => sumParts(v.parts))) : sumParts(t.parts)), 0) + PTS_SELF;
-function itemPts(pid, iid){ return S.first[k(pid, iid)] ? PTS_FIRST : PTS_LATER; }
+function itemPts(pid, iid){
+  const key = k(pid, iid);
+  if(S.first[key]) return PTS_FIRST;
+  return (S.tries[key] || 1) <= 1 ? PTS_SECOND : 0;   // 2. Versuch: 1 Punkt, danach 0 – Raten lohnt sich nicht
+}
+function writePts(pid, x){
+  const t = PTS_TEXT[x ? 'expert' : 'core'], st = writeState(pid);
+  return (st.draftOk && S.unl[pid] ? t.draft : 0) + (st.revOk ? t.rev : 0);
+}
 function selfDone(){ return SELF.every(x => S.self[x.id] !== undefined); }
 function score(){
   let pts = 0;
   Object.values(PARTS).forEach(({p, x}) => {
-    if(p.type === 'write'){ if(S.unl[p.id]) pts += x ? PTS_EXPERT : PTS_WRITE; return; }
+    if(p.type === 'write'){ pts += writePts(p.id, x); return; }
     const its = itemsOf(p); if(its) its.forEach(it => { if(itemOk(p, it)) pts += itemPts(p.id, it.id); });
   });
   if(selfDone()) pts += PTS_SELF;
@@ -957,6 +1003,18 @@ function score(){
 }
 function rankIndex(pts){ let i = 0; RANKS.forEach((r, j) => { if(pts >= Math.round(r.f * CORE_MAX)) i = j; }); return i; }
 function stageFull(sec){ const [d, n] = stageCount(sec); return d === n; }
+function taskTries(t){
+  const parts = t.variants ? t.variants.flatMap(v => v.parts) : t.parts;
+  return parts.reduce((a, p) => a + (itemsOf(p) || []).reduce((b, it) => b + (S.tries[k(p.id, it.id)] || 0), 0), 0);
+}
+function taskWhyOpen(t){
+  if(taskDone(t)) return '';
+  const parts = t.variants ? (t.variants.find(v => v.id === S.v[t.id]) || t.variants[0]).parts : t.parts;
+  const w = parts.filter(p => p.type === 'write');
+  if(w.some(p => (S.txt[p.id] || '').trim() && !writeState(p.id).draftOk)) return 'Text zu kurz';
+  if(w.some(p => S.unl[p.id] && !writeState(p.id).revOk)) return 'Verbesserung fehlt';
+  return '';
+}
 function taskPerfect(t){
   if(t.variants || !taskDone(t)) return false;
   const ip = t.parts.filter(itemsOf); if(!ip.length) return false;
@@ -969,12 +1027,14 @@ const BADGES = [
   {id:'s4', icon:'⚖️', name:'Urteilskraft', desc:'Alle Aufgaben in Stufe 4 erledigt.', test:() => stageFull('s4')},
   {id:'perfect', icon:'🎯', name:'Volltreffer', desc:'Eine ganze Aufgabe gelöst, ohne einen einzigen Fehler.', test:() => TASKS.some(taskPerfect)},
   {id:'streak', icon:'🔥', name:'Heiße Serie', desc:'10 Antworten hintereinander beim ersten Versuch richtig.', test:() => S.best >= 10},
-  {id:'writer', icon:'✍️', name:'Schreibprofi', desc:'Beide Pflicht-Schreibaufgaben geschrieben (Aufgabe 9 und 11).', test:() => !!S.unl.t12w && !!(S.unl.t9w || S.unl.t10w)},
+  {id:'writer', icon:'✍️', name:'Schreibprofi', desc:'Beide Pflicht-Schreibaufgaben mit Verbesserung fertig (Aufgabe 9 und 11).', test:() => writeState('t12w').revOk && (writeState('t9w').revOk || writeState('t10w').revOk)},
   {id:'both', icon:'🖼️', name:'Doppelt hält besser', desc:'Bei Aufgabe 9 beide Quellen bearbeitet – M3 und M4.', test:() => TASKS.find(t => t.variants).variants.every(variantDone)},
-  {id:'expert', icon:'⭐', name:'Expert/in', desc:'Drei freiwillige Expertenaufträge bearbeitet.', test:() => Object.values(PARTS).filter(({p, x}) => x && S.unl[p.id]).length >= 3},
+  {id:'expert', icon:'⭐', name:'Expert/in', desc:'Drei freiwillige Expertenaufträge mit Verbesserung fertig.', test:() => Object.values(PARTS).filter(({p, x}) => x && p.type === 'write' && writeState(p.id).revOk).length >= 3},
   {id:'self', icon:'🪞', name:'Ehrlicher Blick', desc:'Die Selbsteinschätzung vollständig ausgefüllt.', test:selfDone},
   {id:'all', icon:'🏆', name:'Demokratie verstanden', desc:'Alle Aufgaben erledigt.', test:() => TASKS.every(taskDone)}
 ];
+// Ältere Speicherstände: zu kurze, schon „abgegebene“ Entwürfe wieder zum Bearbeiten öffnen
+Object.keys(S.unl).forEach(pid => { if(PARTS[pid] && !writeState(pid).draftOk) delete S.unl[pid]; });
 // Ältere Speicherstände: erste Versuche aus den vorhandenen Antworten ableiten
 Object.keys(S.a).forEach(key => {
   if(key in S.first) return;
@@ -1003,11 +1063,28 @@ function evaluate(p, item, v){
   return null;
 }
 function itemOk(p, item){ const r = evaluate(p, item, S.a[k(p.id, item.id)]); return !!(r && r.ok); }
+/* Prüft Länge und Satzzahl eines Textes */
+function textStats(t){
+  const words = (String(t).match(/\p{L}[\p{L}\p{M}'’-]*/gu) || []).filter(w => w.length >= 2);
+  const sents = String(t).split(/[.!?…]+(?=\s|$)/).filter(x => (x.match(/\p{L}{2,}/gu) || []).length >= 3).length;
+  return {w:words.length, s:sents, d:new Set(words.map(w => w.toLowerCase())).size};
+}
+function textReq(pid, kind){
+  if(kind === 'rev') return {w:25, s:2};
+  const {p, x} = PARTS[pid];
+  return {w:p.minWords || (x ? 40 : 60), s:p.minSent || (x ? 3 : 4)};
+}
+function meets(t, r){ const st = textStats(t); return st.w >= r.w && st.s >= r.s && st.d >= Math.ceil(r.w * 0.45); }
+function writeState(pid){
+  const draftOk = meets(S.txt[pid] || '', textReq(pid, 'draft'));
+  const revOk = !!S.unl[pid] && draftOk && meets(S.rev[pid] || '', textReq(pid, 'rev'));
+  return {draftOk, revOk};
+}
 function partDone(p){
   switch(p.type){
     case 'choice': return p.questions.every(q => itemOk(p, q));
     case 'tf': case 'sort': case 'select': case 'cloze': return p.items.every(i => itemOk(p, i));
-    case 'write': return !!S.unl[p.id];
+    case 'write': return writeState(p.id).revOk;
     default: return true;
   }
 }
@@ -1029,7 +1106,7 @@ function renderChoice(p){
   </fieldset>`).join('');
 }
 function renderTF(p){
-  return p.items.map((it, n) => `
+  return (p.intro || '') + p.items.map((it, n) => `
   <fieldset class="q">
     <legend>${n + 1}. „${it.t}“</legend>
     <div class="tfbtns">
@@ -1088,14 +1165,23 @@ function renderWrite(p){
   return `<div class="write">
     ${p.prompt}
     ${p.scaffold ? `<details class="scaffold"><summary>Satzanfänge als Hilfe</summary><ul>${p.scaffold.map(s => `<li>${s}</li>`).join('')}</ul></details>` : ''}
-    <label for="ta-${p.id}"><strong>Deine Antwort</strong></label>
-    <textarea id="ta-${p.id}" data-write="${p.id}" rows="7" spellcheck="true" aria-describedby="cnt-${p.id}"></textarea>
-    <p class="counter" id="cnt-${p.id}" aria-live="polite"></p>
-    <button type="button" class="btn" data-unlock="${p.id}">Musterlösung anzeigen</button>
+    <p class="steps"><strong>So geht’s:</strong> ① Entwurf schreiben → ② Musterlösung vergleichen → ③ Verbesserung schreiben. Erst dann ist die Aufgabe erledigt.</p>
+    <label for="ta-${p.id}"><strong>① Dein Entwurf</strong></label>
+    <textarea id="ta-${p.id}" data-write="${p.id}" rows="8" spellcheck="true" autocomplete="off" aria-describedby="cnt-${p.id} np-ta-${p.id}"></textarea>
+    <p class="nopaste" id="np-ta-${p.id}" aria-live="assertive"></p>
+    <div class="counter" id="cnt-${p.id}" aria-live="polite"></div>
+    <button type="button" class="btn" data-unlock="${p.id}">Entwurf abgeben und Musterlösung ansehen</button>
     <div class="solution" id="sol-${p.id}" hidden tabindex="-1">
-      <h4>Musterlösung</h4>${p.solution}
-      <h4>Vergleiche mit deinem Text</h4><ul>${p.check.map(c => `<li>${c}</li>`).join('')}</ul>
-      <p>Du kannst deinen Text oben jetzt noch verbessern.</p>
+      <h4>② Musterlösung</h4>
+      <div class="nocopy">${p.solution}</div>
+      <h4>Vergleiche mit deinem Entwurf</h4><ul>${p.check.map(c => `<li>${c}</li>`).join('')}<li>Stimmen bei dir alle Namen, Daten und Zusammenhänge? Wer hat was getan?</li></ul>
+    </div>
+    <div class="revision" id="revbox-${p.id}" hidden>
+      <label for="rv-${p.id}"><strong>③ Deine Verbesserung</strong></label>
+      <p id="rvh-${p.id}">Was war in deinem Entwurf falsch, ungenau oder hat gefehlt? Schreib die Sätze auf, die du ändern oder ergänzen würdest – in deinen eigenen Worten (mindestens 2 Sätze, 25 Wörter).</p>
+      <textarea id="rv-${p.id}" data-rev="${p.id}" rows="5" spellcheck="true" autocomplete="off" aria-describedby="rvh-${p.id} rvc-${p.id} np-rv-${p.id}"></textarea>
+      <p class="nopaste" id="np-rv-${p.id}" aria-live="assertive"></p>
+      <div class="counter" id="rvc-${p.id}" aria-live="polite"></div>
     </div>
   </div>`;
 }
@@ -1200,8 +1286,8 @@ function renderStart(){
         <li>Die Aufgaben werden von Stufe zu Stufe schwieriger – fang am besten bei Stufe 1 an.</li>
         <li>Nach jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung. Falsch ist nicht schlimm: Du kannst neu wählen.</li>
         <li>Bei jeder Aufgabe gibt es Tipps. 💡</li>
-        <li>⭐ Für jede richtige Antwort gibt es Punkte: <strong>10</strong> beim ersten Versuch, <strong>4</strong>, wenn du dich verbessert hast. Für Schreibaufgaben gibt es 20, für Expertenaufträge 30 Punkte. Sammle Punkte, steig im Rang auf, halte deine 🔥 Serie und schalte 🏅 Abzeichen frei.</li>
-        <li>Bei Schreibaufgaben schreibst du zuerst selbst – danach kannst du die Musterlösung öffnen.</li>
+        ${SHOW_PTS ? `<li>⭐ Punkte gibt es vor allem für deine <strong>Texte</strong>: 60 für einen Entwurf, der lang genug ist, und 20 für deine Verbesserung (Expertenaufträge: 40 + 15). Bei den Klick-Aufgaben gibt es 4 Punkte beim ersten Versuch und 1 Punkt beim zweiten – Raten lohnt sich also nicht. Sammle Punkte, steig im Rang auf und schalte 🏅 Abzeichen frei.</li>` : `<li>🏅 Schalte Abzeichen frei, indem du die Aufgaben sorgfältig löst.</li>`}
+        <li>Bei Schreibaufgaben schreibst du zuerst einen Entwurf, der lang genug ist. Danach siehst du die Musterlösung und schreibst eine Verbesserung. Einfügen von Text ist ausgeschaltet.</li>
         <li>★ Expertenaufträge sind freiwillig – für alle, die mehr wissen wollen.</li>
         <li>Halte dein Geschichtsbuch bereit (S. 46–49).</li>
       </ul>
@@ -1278,7 +1364,7 @@ function renderEnd(){
     <div class="card"><strong>Merke:</strong> Das Scheitern der Weimarer Republik hatte viele Ursachen (multikausal). Zwangsläufig war es nicht – entscheidend war auch, dass zu wenige Menschen die Demokratie verteidigten.</div>
 
     <h3>Selbsteinschätzung: Was kann ich schon?</h3>
-    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben. Die 20 Punkte gibt es fürs vollständige Ausfüllen, nicht für eine hohe Einschätzung.</p>
+    <p>Sei ehrlich zu dir selbst – das sieht niemand außer dir. Unter jedem Punkt findest du die passenden Aufgaben zum Üben. ${SHOW_PTS ? 'Die 10 Punkte gibt es fürs vollständige Ausfüllen, nicht für eine hohe Einschätzung.' : ''}</p>
     ${SELF.map(s => `
       <fieldset class="self">
         <legend>${s.t}</legend>
@@ -1288,17 +1374,16 @@ function renderEnd(){
       </fieldset>`).join('')}
 
     <h3>Deine Ergebnisse sichern</h3>
-    <p>Dein Ergebnis – Name, Aufgabenübersicht, Punkte, deine Texte und deine Selbsteinschätzung – wird als PDF in einem neuen Tab geöffnet. Von dort kannst du es über das Teilen-Symbol versenden oder drucken.</p>
+    <p>Dein Ergebnis – Name, Aufgabenübersicht, deine Texte und deine Selbsteinschätzung – wird als PDF erstellt. ${canShareFiles() ? 'Mit „Teilen / senden“ schickst du es direkt weiter, zum Beispiel per AirDrop, Mail oder Teams.' : 'Wähle im Druckfenster „Als PDF speichern“ – die Datei bekommt automatisch deinen Namen.'}</p>
     <div class="btnrow">
-      <button class="btn" type="button" id="pdfBtn">📄 Ergebnis als PDF öffnen</button>
-      ${canShareFiles() ? '<button class="btn" type="button" id="shareBtn">📤 PDF teilen / senden</button>' : ''}
-      <button class="btn secondary" type="button" id="printBtn">🖨 Seite drucken</button>
+      ${canShareFiles() ? '<button class="btn" type="button" id="shareBtn">📤 Ergebnis teilen / senden</button>' : ''}
+      <button class="btn${canShareFiles() ? ' secondary' : ''}" type="button" id="printBtn">🖨 Drucken / als PDF speichern</button>
     </div>
     <div id="pdfbox" aria-live="polite"></div>
     <div class="btnrow">
       <button class="btn secondary" type="button" id="resetBtn">Alles löschen (auch deinen Namen)</button>
     </div>
-    <p>Arbeitest du an einem Gerät, das auch andere benutzen (z. B. im Computerraum)? Dann sende oder drucke zuerst dein Ergebnis und lösche danach alles.</p>`;
+    <p>Arbeitest du an einem Gerät, das auch andere benutzen (z. B. im Computerraum)? Dann sende zuerst dein Ergebnis und lösche danach alles.</p>`;
 }
 
 function renderNav(){
@@ -1325,7 +1410,7 @@ function showFb(pid, iid){
   if(!r){ el.className = 'fb'; el.innerHTML = ''; const tl0 = document.getElementById(`tl-${pid}-${iid}`); if(tl0) tl0.classList.remove('ok'); return; }
   el.className = 'fb ' + (r.ok ? 'ok' : 'bad');
   const tl = document.getElementById(`tl-${pid}-${iid}`); if(tl) tl.classList.toggle('ok', r.ok);
-  el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!<span class="pts">+${itemPts(pid, iid)} Punkte</span>` : '✗ Noch nicht richtig.'}</span> ${r.html}`;
+  el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!${SHOW_PTS ? `<span class="pts">+${itemPts(pid, iid)} ${itemPts(pid, iid) === 1 ? 'Punkt' : 'Punkte'}</span>` : ''}` : '✗ Noch nicht richtig.'}</span> ${r.html}`;
 }
 function restoreAll(){
   Object.entries(S.a).forEach(([key, v]) => {
@@ -1335,26 +1420,41 @@ function restoreAll(){
     else { const r = document.querySelector(`input[name="${pid}-${iid}"][value="${v}"]`); if(r) r.checked = true; }
     showFb(pid, iid);
   });
-  document.querySelectorAll('textarea[data-write]').forEach(ta => { ta.value = S.txt[ta.dataset.write] || ''; updWrite(ta.dataset.write); });
+  document.querySelectorAll('textarea[data-write]').forEach(ta => { const pid = ta.dataset.write; ta.value = S.txt[pid] || ''; const rv = document.getElementById('rv-' + pid); if(rv) rv.value = S.rev[pid] || ''; updWrite(pid); });
   Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
   TASKS.filter(t => t.variants).forEach(t => {
     const r = document.querySelector(`input[name="var-${t.id}"][value="${S.v[t.id]}"]`); if(r) r.checked = true;
     applyVariant(t.id);
   });
 }
+function counterHTML(t, r, signals){
+  const st = textStats(t);
+  const ok = (a, b) => a >= b ? '✓' : '○';
+  let h = `<span>${ok(st.w, r.w)} Wörter: <strong>${st.w}</strong> von ${r.w}</span> · <span>${ok(st.s, r.s)} Sätze: <strong>${st.s}</strong> von ${r.s}</span>`;
+  if(st.w >= 10 && st.d < Math.ceil(r.w * 0.45) && st.w >= r.w) h += `<br>○ Du wiederholst sehr viele Wörter. Schreib abwechslungsreicher.`;
+  if(signals){
+    const low = String(t).toLowerCase();
+    h += `<ul class="signals">${signals.map(g => { const hit = new RegExp(g.re, 'iu').test(low); return `<li>${hit ? '✓' : '○'} ${g.label}</li>`; }).join('')}</ul>`;
+  }
+  return h;
+}
 function updWrite(pid){
   const {p} = PARTS[pid];
-  const len = (S.txt[pid] || '').trim().length;
-  const btn = document.querySelector(`[data-unlock="${pid}"]`);
-  const cnt = document.getElementById('cnt-' + pid);
-  const sol = document.getElementById('sol-' + pid);
+  const txt = S.txt[pid] || '', st = writeState(pid);
+  const ta = document.getElementById('ta-' + pid), btn = document.querySelector(`[data-unlock="${pid}"]`);
+  const cnt = document.getElementById('cnt-' + pid), sol = document.getElementById('sol-' + pid);
+  const box = document.getElementById('revbox-' + pid), rv = document.getElementById('rv-' + pid), rvc = document.getElementById('rvc-' + pid);
+  cnt.innerHTML = counterHTML(txt, textReq(pid, 'draft'), p.signals);
   if(S.unl[pid]){
-    sol.hidden = false; btn.hidden = true;
-    cnt.textContent = `${len} Zeichen geschrieben.`;
+    ta.readOnly = true; ta.classList.add('locked');
+    btn.hidden = true; sol.hidden = false; box.hidden = false;
+    cnt.innerHTML += '<p class="lockinfo">🔒 Dein Entwurf ist abgegeben und bleibt so stehen. Verbessere ihn unten bei ③.</p>';
+    rvc.innerHTML = counterHTML(S.rev[pid] || '', textReq(pid, 'rev')) + (st.revOk ? '<p class="doneinfo">✓ Aufgabe erledigt – gut gemacht!</p>' : '');
   } else {
-    const rest = p.min - len;
-    btn.disabled = rest > 0;
-    cnt.textContent = rest > 0 ? `Schreib zuerst selbst: Noch ${rest} Zeichen, dann kannst du die Musterlösung öffnen.` : 'Gut! Du kannst jetzt die Musterlösung öffnen.';
+    ta.readOnly = false; ta.classList.remove('locked');
+    btn.hidden = false; sol.hidden = true; box.hidden = true;
+    btn.disabled = !st.draftOk;
+    cnt.innerHTML += st.draftOk ? '<p class="doneinfo">✓ Dein Entwurf ist lang genug. Lies ihn noch einmal durch, bevor du ihn abgibst.</p>' : '<p>Schreib zuerst selbst. Die Musterlösung gibt es, sobald beide Werte erreicht sind.</p>';
   }
 }
 let doneBefore = null, toastBusy = false, gameReady = false;
@@ -1399,20 +1499,21 @@ function updSticky(){
   const s = SECTIONS.find(x => x.id === current); if(!s || !$('#sb-sec')) return;
   const done = TASKS.filter(taskDone).length, pts = score(), R = RANKS[rankIndex(pts)];
   $('#sb-sec').innerHTML = (s.level ? shape(s.id) : '') + `<span>${s.nav}</span>`;
-  $('#sb-game').innerHTML = `<span>✓ ${done}/${TASKS.length}</span><span>⭐ ${pts}</span><span>${R.icon}</span><span>🔥 ${S.streak}</span>`;
+  $('#sb-game').innerHTML = `<span>✓ ${done}/${TASKS.length}</span>` + (SHOW_PTS ? `<span>⭐ ${pts}</span><span>${R.icon}</span><span>🔥 ${S.streak}</span>` : '');
   $('#sb-fill').style.width = (done / TASKS.length * 100) + '%';
 }
 function renderGameUI(){
   const pts = score(), ri = rankIndex(pts), R = RANKS[ri];
-  $('#gamebar').innerHTML = `<span class="pill" title="Punkte"><span aria-hidden="true">⭐</span> <strong>${pts}</strong><span class="lbl">&nbsp;Punkte</span></span><span class="pill" title="Rang: ${R.name}"><span aria-hidden="true">${R.icon}</span><span class="lbl">&nbsp;${R.name}</span></span><span class="pill" title="Serie"><span aria-hidden="true">🔥</span><span class="lbl">&nbsp;Serie:</span>&nbsp;${S.streak}</span>`;
-  const rc = $('#rankcard'); if(rc) rc.innerHTML = rankCardHTML(pts, ri);
+  if(SHOW_PTS) $('#gamebar').innerHTML = `<span class="pill" title="Punkte"><span aria-hidden="true">⭐</span> <strong>${pts}</strong><span class="lbl">&nbsp;Punkte</span></span><span class="pill" title="Rang: ${R.name}"><span aria-hidden="true">${R.icon}</span><span class="lbl">&nbsp;${R.name}</span></span><span class="pill" title="Serie"><span aria-hidden="true">🔥</span><span class="lbl">&nbsp;Serie:</span>&nbsp;${S.streak}</span>`;
+  else $('#gamebar').innerHTML = '';
+  const rc = $('#rankcard'); if(rc){ rc.hidden = !SHOW_PTS; if(SHOW_PTS) rc.innerHTML = rankCardHTML(pts, ri); }
   const bg = $('#badges'); if(bg) bg.innerHTML = badgesHTML();
   updSticky();
 }
 function updGame(){
   const pts = score(), ri = rankIndex(pts), msgs = [];
   BADGES.forEach(b => { if(!S.badges[b.id] && b.test()){ S.badges[b.id] = true; msgs.push(`🏅 Neues Abzeichen: ${b.name}`); } });
-  if(ri > (S.rank || 0)){ msgs.push(`${RANKS[ri].icon} Neuer Rang: ${RANKS[ri].name}!`); S.rank = ri; }
+  if(ri > (S.rank || 0)){ if(SHOW_PTS) msgs.push(`${RANKS[ri].icon} Neuer Rang: ${RANKS[ri].name}!`); S.rank = ri; }
   save();
   if(gameReady && msgs.length){ msgs.forEach(toast); confetti(); }
   renderGameUI();
@@ -1483,20 +1584,27 @@ function buildPrint(){
   const done = TASKS.filter(taskDone).length;
   let h = `<h1>Mein Ergebnis: Weimarer Republik – die erste deutsche Demokratie</h1>
     <p>Name: <strong>${esc(S.name || '–')}</strong> · Gedruckt am ${new Date().toLocaleDateString('de-DE')}</p>
-    <p>Erledigte Aufgaben: ${done} von ${TASKS.length} · Punkte: ${score()} · Rang: ${RANKS[rankIndex(score())].name}</p>
-    <p>Abzeichen: ${BADGES.filter(b => S.badges[b.id]).map(b => esc(b.name)).join(', ') || 'noch keine'}</p><h2>Meine Texte</h2>`;
+    <p>Erledigte Aufgaben: ${done} von ${TASKS.length}${SHOW_PTS ? ` · Punkte: ${score()} · Rang: ${RANKS[rankIndex(score())].name}` : ''}</p>
+    <p>Abzeichen: ${BADGES.filter(b => S.badges[b.id]).map(b => esc(b.name)).join(', ') || 'noch keine'}</p>
+    <h2>Aufgabenübersicht</h2><ul>${TASKS.map(t => { const why = taskWhyOpen(t), tr = taskTries(t); return `<li>${taskDone(t) ? '[x] erledigt' : '[ ] offen'}${why ? ' (' + why + ')' : ''} – Aufgabe ${taskNr(t)}: ${esc(t.title)}${tr ? ` · Fehlversuche: ${tr}` : ''}</li>`; }).join('')}</ul>
+    <h2>Meine Texte</h2>`;
   let any = false;
   Object.entries(PARTS).forEach(([pid, {p, t, x}]) => {
     if(p.type !== 'write') return;
     const txt = (S.txt[pid] || '').trim(); if(!txt) return;
     any = true;
-    const tmp = document.createElement('div'); tmp.innerHTML = p.prompt;
+    const tmp = document.createElement('div'); tmp.innerHTML = String(p.prompt).replace(/<\/(h\d|p|li|div|blockquote)>/gi, '$& ');
     h += `<h3>Aufgabe ${taskNr(t)}${x ? ' (Expertenauftrag)' : ''}: ${esc(t.title)}</h3>
-      <p><em>${esc(tmp.textContent.trim().slice(0, 300))}</em></p><div class="ptxt">${esc(txt)}</div>`;
+      <p class="meta">Auftrag: ${esc(tmp.textContent.replace(/\s+/g, ' ').trim().slice(0, 420))}</p>
+      ${(() => { const a = textStats(txt), rq = textReq(pid, 'draft'), ok = writeState(pid).draftOk;
+        return `<p class="meta"><strong>Entwurf (vor der Musterlösung) – ${a.w} Wörter, ${a.s} Sätze${ok ? '' : ` – zu kurz (verlangt: ${rq.w} Wörter, ${rq.s} Sätze)`}:</strong></p>`; })()}
+      <div class="ptxt">${esc(txt)}</div>
+      ${S.unl[pid] ? ((S.rev[pid] || '').trim() ? `<p class="meta"><strong>Verbesserung (nach der Musterlösung):</strong></p><div class="ptxt">${esc(S.rev[pid].trim())}</div>` : '<p class="meta"><strong>Verbesserung: noch nicht geschrieben.</strong></p>') : '<p class="meta">Musterlösung noch nicht angesehen.</p>'}`;
   });
   if(!any) h += '<p>Noch keine Texte geschrieben.</p>';
   h += '<h2>Meine Selbsteinschätzung</h2><ul>';
-  SELF.forEach(s => { const l = LEVELS.find(x => String(x.v) === String(S.self[s.id])); h += `<li>${esc(s.t)}<br><strong>${l ? l.t : '– nicht ausgefüllt –'}</strong></li>`; });
+  const LVP = {3:'Kann ich sicher (3 von 3)', 2:'Kann ich meistens (2 von 3)', 1:'Noch unsicher (1 von 3)', 0:'Kann ich noch nicht (0 von 3)'};
+  SELF.forEach(s => { const v = S.self[s.id]; h += `<li style="margin-bottom:5pt">${esc(s.t)}<br><strong>-> ${v !== undefined ? LVP[v] : 'nicht ausgefüllt'}</strong></li>`; });
   h += '</ul>';
   $('#printout').innerHTML = h;
 }
@@ -1504,136 +1612,159 @@ function buildPrint(){
 
 /* =====================================================================
    ERGEBNIS ALS PDF (wird komplett im Browser erzeugt, nichts wird verschickt)
-   Jede Seite wird auf ein Canvas gezeichnet und als JPEG in eine PDF gepackt.
-   So funktionieren alle Schriftzeichen (auch Namen mit ş, ł, ğ …) ohne eingebettete Schrift.
+   Echte Text-PDF mit den Standardschriften Helvetica – durchsuchbar und maschinenlesbar.
    ===================================================================== */
-function plain(html){ const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); }
-function resultPages(){
-  const W = 1240, H = 1754, M = 105, FOOT = 70;            // A4 bei 150 dpi
-  const FONT = '"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif';
-  const jpegs = []; let c = null, ctx = null, y = 0, pageNo = 0;
-  const fileName = `Weimar-Ergebnis-${(S.name || 'ohne-Namen').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.pdf`;
+function plain(html){ const d = document.createElement('div'); d.innerHTML = String(html).replace(/<\/(h\d|p|li|div|blockquote)>/gi, '$& '); return d.textContent.replace(/\s+/g, ' ').trim(); }
+/* Zeichenbreiten der PDF-Standardschriften Helvetica / Helvetica-Bold (WinAnsi, Zeichen 32–255, in 1/1000 em) */
+const HW = {r:[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 0, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 0, 611, 0, 0, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 0, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500], b:[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 0, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 0, 611, 0, 0, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 0, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556]};
+const W1252 = {0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F};
+const XLIT = {'ı':'i','ł':'l','Ł':'L','đ':'d','Đ':'D','ħ':'h','ẞ':'SS','→':'->','←':'<-','✓':'[x]','✔':'[x]','○':'[ ]','●':'*','★':'*','☆':'*','−':'-','‐':'-','‑':'-','\t':'    ',' ':' ',' ':' '};
+/* Wandelt Text in den PDF-Zeichensatz WinAnsi um. Was dort fehlt, wird angenähert (ş → s), Emojis entfallen. */
+function toWin(str){
+  let out = '';
+  for(const ch of String(str).replace(/\r\n?/g, '\n')){
+    const c = ch.codePointAt(0);
+    if(c === 10 || (c >= 32 && c <= 126) || (c >= 160 && c <= 255)){ out += ch; continue; }
+    if(W1252[c]){ out += String.fromCharCode(W1252[c]); continue; }
+    if(XLIT[ch] !== undefined){ out += XLIT[ch]; continue; }
+    const base = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    if(base !== ch && base.length === 1){ const bc = base.charCodeAt(0); if((bc >= 32 && bc <= 126) || (bc >= 160 && bc <= 255)){ out += base; continue; } }
+    if(/\p{Extended_Pictographic}|\p{M}|[︎️‍]/u.test(ch)) continue;
+    out += '?';
+  }
+  return out;
+}
+function pdfStr(win){ let o = '('; for(let i = 0; i < win.length; i++){ const c = win.charCodeAt(i); if(c === 40 || c === 41 || c === 92) o += '\\' + win[i]; else if(c > 126 || c < 32) o += '\\' + c.toString(8).padStart(3, '0'); else o += win[i]; } return o + ')'; }
+function pdfFileName(){ return `Weimar-Ergebnis-${(S.name || 'ohne-Namen').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.pdf`; }
+function buildResultPdf(){
+  const PW = 595.28, PH = 841.89, M = 50, FOOT = 42;
+  const pages = []; let ops = null, y = 0;
   const datum = new Date().toLocaleDateString('de-DE');
-  function finishPage(){
-    if(!c) return;
-    ctx.font = `400 20px ${FONT}`; ctx.fillStyle = '#555';
-    ctx.fillText(`${S.name || ''} · Weimarer Republik – Kapitelabschluss · ${datum}`, M, H - FOOT + 20);
-    const t = `Seite ${pageNo}`; ctx.fillText(t, W - M - ctx.measureText(t).width, H - FOOT + 20);
-    jpegs.push(c.toDataURL('image/jpeg', 0.85));
-    c.width = 1; c.height = 1; c = null;                     // Speicher freigeben (wichtig auf iPads)
-  }
+  const fileName = pdfFileName();
+  const widthOf = (win, bold, size) => { let w = 0; const t = bold ? HW.b : HW.r; for(let i = 0; i < win.length; i++){ const c = win.charCodeAt(i); w += (c >= 32 && c <= 255 ? t[c - 32] : 556) || 556; } return w * size / 1000; };
+  const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255].map(v => v.toFixed(3)).join(' '); };
+  const put = (win, x, top, size, bold, color) => ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb(color)} rg 1 0 0 1 ${x.toFixed(2)} ${(PH - top - size * 0.8).toFixed(2)} Tm ${pdfStr(win)} Tj ET`);
+  const rect = (x, top, w, h, color) => ops.push(`${rgb(color)} rg ${x.toFixed(2)} ${(PH - top - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
   function newPage(){
-    finishPage();
-    c = document.createElement('canvas'); c.width = W; c.height = H; ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'top';
-    ['#1f4fa0', '#f2c230', '#b3261e', '#1b1e23'].forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * W / 4, 0, W / 4 + 1, 14); });
-    pageNo++; y = M;
+    ops = []; pages.push(ops); y = M;
+    ['#1f4fa0', '#f2c230', '#b3261e', '#1b1e23'].forEach((col, i) => rect(i * PW / 4, 0, PW / 4 + 0.5, 6, col));
   }
-  function wrap(text, maxW){
+  function wrap(win, maxW, bold, size){
     const out = [];
-    String(text).split('\n').forEach(par => {
-      const words = par.split(/\s+/).filter(Boolean); let line = '';
+    win.split('\n').forEach(par => {
+      const words = par.split(/ +/).filter(Boolean); let line = '';
       if(!words.length){ out.push(''); return; }
       words.forEach(w => {
-        while(ctx.measureText(w).width > maxW){            // überlange Wörter umbrechen
-          let i = w.length; while(i > 1 && ctx.measureText(w.slice(0, i)).width > maxW) i--;
+        while(widthOf(w, bold, size) > maxW){
+          let i = w.length; while(i > 1 && widthOf(w.slice(0, i), bold, size) > maxW) i--;
           if(line){ out.push(line); line = ''; } out.push(w.slice(0, i)); w = w.slice(i);
         }
         const test = line ? line + ' ' + w : w;
-        if(ctx.measureText(test).width > maxW && line){ out.push(line); line = w; } else line = test;
+        if(widthOf(test, bold, size) > maxW && line){ out.push(line); line = w; } else line = test;
       });
       out.push(line);
     });
     return out;
   }
   function text(str, o = {}){
-    const size = o.size || 25, weight = o.weight || 400, lh = Math.round(size * (o.lh || 1.45)), ind = o.indent || 0;
-    ctx.font = `${weight} ${size}px ${FONT}`;
-    const lines = wrap(str, W - 2 * M - ind);
-    if(o.keep && y + lh * Math.min(lines.length, 3) > H - M - FOOT) newPage();
+    const size = o.size || 11, bold = !!o.bold, lh = size * (o.lh || 1.38), ind = o.indent || 0;
+    const lines = wrap(toWin(str), PW - 2 * M - ind, bold, size);
+    if(o.keep && y + lh * Math.min(lines.length, 3) > PH - M - FOOT) newPage();
     lines.forEach(line => {
-      if(y + lh > H - M - FOOT){ newPage(); ctx.font = `${weight} ${size}px ${FONT}`; }
-      if(o.bar){ ctx.fillStyle = '#9aa3ad'; ctx.fillRect(M, y - 2, 5, lh); }
-      ctx.fillStyle = o.color || '#111'; ctx.fillText(line, M + ind, y); y += lh;
+      if(y + lh > PH - M - FOOT) newPage();
+      if(o.bar) rect(M, y - 1, 2.5, lh, '#9aa3ad');
+      put(line, M + ind, y, size, bold, o.color || '#111111');
+      y += lh;
     });
-    y += (o.after ?? 8);
+    y += (o.after ?? 4);
   }
-  function heading(str, size){ if(y > M + 10) y += 18; text(str, {size, weight:700, keep:true, after:10}); }
+  function heading(str, size){ if(y > M + 5) y += 9; text(str, {size, bold:true, keep:true, after:5}); }
 
   newPage();
   const done = TASKS.filter(taskDone).length, pts = score(), R = RANKS[rankIndex(pts)];
-  text('Mein Ergebnis', {size:50, weight:800, after:2});
-  text('Weimarer Republik – die erste deutsche Demokratie (Geschichte 9, Kapitelabschluss)', {size:25, color:'#444', after:22});
-  text(`Name: ${S.name || '–'}`, {size:32, weight:700, after:2});
-  text(`Datum: ${datum}`, {size:25, after:16});
-  text(`Erledigte Aufgaben: ${done} von ${TASKS.length}  ·  Punkte: ${pts}  ·  Rang: ${R.name}`, {size:25, after:4});
-  const bad = BADGES.filter(b => S.badges[b.id]).map(b => b.name);
-  text(`Abzeichen (${bad.length} von ${BADGES.length}): ${bad.join(', ') || 'noch keine'}`, {size:25});
+  text('Mein Ergebnis', {size:24, bold:true, after:1});
+  text('Weimarer Republik – die erste deutsche Demokratie (Geschichte 9, Kapitelabschluss)', {size:11.5, color:'#444444', after:12});
+  text(`Name: ${S.name || '–'}`, {size:15, bold:true, after:1});
+  text(`Datum: ${datum}`, {size:11.5, after:8});
+  text(`Erledigte Aufgaben: ${done} von ${TASKS.length}` + (SHOW_PTS ? `  ·  Punkte: ${pts}  ·  Rang: ${R.name}` : ''), {size:11.5, after:2});
+  const bad = BADGES.filter(bx => S.badges[bx.id]).map(bx => bx.name);
+  text(`Abzeichen (${bad.length} von ${BADGES.length}): ${bad.join(', ') || 'noch keine'}`, {size:11.5});
 
-  heading('Aufgabenübersicht', 34);
+  heading('Aufgabenübersicht', 16);
   TASKS.forEach(t => {
-    const d = taskDone(t);
+    const d = taskDone(t), why = taskWhyOpen(t), tr = taskTries(t);
     const vd = d && t.variants ? ' (' + t.variants.filter(variantDone).map(v => v.id.toUpperCase()).join(' + ') + ')' : '';
-    text(`${d ? '✓ erledigt' : '○ offen'}${vd}  –  Aufgabe ${taskNr(t)}: ${t.title}`, {size:23, after:2});
+    text(`${d ? '[x] erledigt' : '[ ] offen'}${vd}${why ? ' (' + why + ')' : ''}  –  Aufgabe ${taskNr(t)}: ${t.title}${tr ? `  ·  Fehlversuche: ${tr}` : ''}`, {size:10.5, after:1});
   });
 
-  heading('Meine Texte', 34);
+  heading('Meine Texte', 16);
   let any = false;
   Object.entries(PARTS).forEach(([pid, {p, t, x}]) => {
     if(p.type !== 'write') return;
     const txt = (S.txt[pid] || '').trim(); if(!txt) return;
     any = true;
-    heading(`Aufgabe ${taskNr(t)}${x ? ' (Expertenauftrag)' : ''}: ${t.title}`, 27);
+    const st = writeState(pid), a = textStats(txt), rq = textReq(pid, 'draft');
+    heading(`Aufgabe ${taskNr(t)}${x ? ' (Expertenauftrag)' : ''}: ${t.title}`, 12.5);
     const pr = plain(p.prompt);
-    text(pr.length > 420 ? pr.slice(0, 417) + '…' : pr, {size:21, color:'#555', after:10});
-    text(txt, {size:24, indent:22, bar:true, after:6});
-    text(S.unl[pid] ? 'Musterlösung danach angesehen.' : 'Musterlösung noch nicht angesehen.', {size:19, color:'#666', indent:22, after:6});
+    text('Auftrag: ' + (pr.length > 420 ? pr.slice(0, 417) + '…' : pr), {size:9.5, color:'#555555', after:5});
+    text(`Entwurf (vor der Musterlösung) – ${a.w} Wörter, ${a.s} Sätze${st.draftOk ? '' : ` – zu kurz (verlangt: ${rq.w} Wörter, ${rq.s} Sätze)`}:`, {size:9.5, bold:true, after:2});
+    text(txt, {size:11, indent:10, bar:true, after:5});
+    const rv = (S.rev[pid] || '').trim();
+    if(S.unl[pid]){
+      text(rv ? 'Verbesserung (nach der Musterlösung):' : 'Verbesserung: noch nicht geschrieben.', {size:9.5, bold:true, after:2});
+      if(rv) text(rv, {size:11, indent:10, bar:true, after:4});
+    } else text('Musterlösung noch nicht angesehen.', {size:9.5, color:'#666666', after:4});
   });
-  if(!any) text('Noch keine Texte geschrieben.', {size:24, color:'#555'});
+  if(!any) text('Noch keine Texte geschrieben.', {size:11, color:'#555555'});
 
-  heading('Meine Selbsteinschätzung', 34);
+  heading('Meine Selbsteinschätzung', 16);
   const LV = {3:'Kann ich sicher (3 von 3)', 2:'Kann ich meistens (2 von 3)', 1:'Noch unsicher (1 von 3)', 0:'Kann ich noch nicht (0 von 3)'};
   SELF.forEach(sx => {
-    text(sx.t, {size:23, keep:true, after:0});
+    text(sx.t, {size:10.5, keep:true, after:0});
     const v = S.self[sx.id];
-    text('→ ' + (v !== undefined ? LV[v] : 'nicht ausgefüllt'), {size:23, weight:700, indent:22, after:10});
+    text('-> ' + (v !== undefined ? LV[v] : 'nicht ausgefüllt'), {size:10.5, bold:true, indent:10, after:5});
   });
-  finishPage();
-  return {jpegs, fileName};
-}
-function pdfBlob(jpegs){
-  const parts = [], offs = []; let len = 0;
-  const add = d => { const b = typeof d === 'string' ? Uint8Array.from(d, ch => ch.charCodeAt(0) & 255) : d; parts.push(b); len += b.length; };
-  const obj = (n, body) => { offs[n] = len; add(`${n} 0 obj\n${body}\nendobj\n`); };
-  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
-  const n = jpegs.length, PW = 595.28, PH = 841.89;
-  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
-  obj(2, `<< /Type /Pages /Count ${n} /Kids [${jpegs.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
-  jpegs.forEach((url, i) => {
-    const pg = 3 + i * 3, ct = pg + 1, im = pg + 2;
-    const bin = atob(url.split(',')[1]), img = new Uint8Array(bin.length);
-    for(let j = 0; j < bin.length; j++) img[j] = bin.charCodeAt(j);
-    obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
-    const cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im${i} Do Q`;
-    obj(ct, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
-    offs[im] = len;
-    add(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
-    add(img); add('\nendstream\nendobj\n');
+
+  // Fußzeile mit Seitenzahlen
+  pages.forEach((pg, i) => {
+    ops = pg;
+    put(toWin(`${S.name || ''} · Weimarer Republik – Kapitelabschluss · ${datum}`), M, PH - FOOT + 8, 8.5, false, '#555555');
+    const right = toWin(`Seite ${i + 1} von ${pages.length}`);
+    put(right, PW - M - widthOf(right, false, 8.5), PH - FOOT + 8, 8.5, false, '#555555');
   });
-  const total = 3 + n * 3, xref = len;
-  let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
-  for(let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
-  add(x + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
-  return new Blob(parts, {type:'application/pdf'});
+
+  // PDF zusammensetzen (nur ASCII, Sonderzeichen sind oktal kodiert)
+  const objs = [];
+  objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  objs[5] = `<< /Title ${pdfStr(toWin(fileName.replace(/\.pdf$/, '')))} /Subject ${pdfStr(toWin('Mein Ergebnis - Weimarer Republik - ' + (S.name || '')))} /Producer (Lernseite Weimarer Republik) >>`;
+  const kids = [];
+  pages.forEach((pg, i) => {
+    const po = 6 + i * 2, co = po + 1, stream = pg.join('\n');
+    kids.push(`${po} 0 R`);
+    objs[po] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${co} 0 R >>`;
+    objs[co] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+  });
+  objs[2] = `<< /Type /Pages /Count ${pages.length} /Kids [${kids.join(' ')}] >>`;
+  let pdf = '%PDF-1.4\n%âãÏÓ\n'; const offs = [];
+  for(let i = 1; i < objs.length; i++){ offs[i] = pdf.length; pdf += `${i} 0 obj\n${objs[i]}\nendobj\n`; }
+  const xref = pdf.length;
+  pdf += `xref\n0 ${objs.length}\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  pdf += `trailer\n<< /Size ${objs.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = Uint8Array.from(pdf, ch => ch.charCodeAt(0) & 255);
+  return {blob:new Blob([bytes], {type:'application/pdf'}), pages:pages.length, fileName};
 }
 let lastPdf = null;
-function makePdf(){
-  const {jpegs, fileName} = resultPages();
-  const blob = pdfBlob(jpegs);
+function makePdf(viaShare){
+  const {blob, pages, fileName} = buildResultPdf();
   if(lastPdf) URL.revokeObjectURL(lastPdf.url);
-  lastPdf = {blob, fileName, url:URL.createObjectURL(blob)};
+  // Als „File“ mit Namen erzeugen – manche Browser übernehmen diesen Namen beim Speichern
+  let src = blob; try{ src = new File([blob], fileName, {type:'application/pdf'}); }catch(e){}
+  lastPdf = {blob, fileName, url:URL.createObjectURL(src)};
   const box = $('#pdfbox');
-  if(box) box.innerHTML = `<p>✓ Dein Ergebnis ist fertig (${jpegs.length} ${jpegs.length === 1 ? 'Seite' : 'Seiten'}). Falls sich kein neuer Tab geöffnet hat: <a href="${lastPdf.url}" target="_blank" rel="noopener">PDF hier öffnen</a>.</p>`;
+  if(box) box.innerHTML = `<p>✓ Dein Ergebnis ist fertig (${pages} ${pages === 1 ? 'Seite' : 'Seiten'}): <strong>${esc(fileName)}</strong></p>
+    <p>Falls das Teilen nicht geklappt hat: <a href="${lastPdf.url}" target="_blank" rel="noopener">PDF hier öffnen</a> · <a href="${lastPdf.url}" download="${esc(fileName)}">PDF mit Namen herunterladen</a></p>`;
   return lastPdf;
 }
 function canShareFiles(){
@@ -1652,6 +1783,10 @@ document.addEventListener('change', e => {
       const {p} = PARTS[el.dataset.part], r = evaluate(p, itemOf(p, el.dataset.item), el.value);
       if(r){ S.first[key] = r.ok; if(r.ok){ S.streak++; S.best = Math.max(S.best, S.streak); } else S.streak = 0; }
     }
+    if(el.value !== ''){
+      const {p} = PARTS[el.dataset.part], r = evaluate(p, itemOf(p, el.dataset.item), el.value);
+      if(r && !r.ok) S.tries[key] = (S.tries[key] || 0) + 1;
+    }
     save();
     showFb(el.dataset.part, el.dataset.item); updProgress();
   } else if(el.dataset.variant){
@@ -1660,6 +1795,25 @@ document.addEventListener('change', e => {
     S.self[el.dataset.self] = el.value; save(); updProgress();
   }
 });
+/* Einfügen in Textfelder und Kopieren aus der Musterlösung sperren */
+const WRITE_TA = 'textarea[data-write], textarea[data-rev]';
+function noPaste(ta){
+  const m = document.getElementById('np-' + ta.id); if(!m) return;
+  m.textContent = '✗ Einfügen ist hier ausgeschaltet. Schreib bitte selbst – nur so lernst du etwas.';
+  clearTimeout(m._t); m._t = setTimeout(() => { m.textContent = ''; }, 5000);
+}
+['paste', 'drop'].forEach(ev => document.addEventListener(ev, e => {
+  const ta = e.target.closest && e.target.closest(WRITE_TA);
+  if(ta){ e.preventDefault(); noPaste(ta); }
+}, true));
+document.addEventListener('beforeinput', e => {
+  if(/^insertFrom(Paste|Drop|PasteAsQuotation|Yank)$/.test(e.inputType || '') && e.target.matches && e.target.matches(WRITE_TA)){ e.preventDefault(); noPaste(e.target); }
+}, true);
+['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => {
+  const sel = window.getSelection && window.getSelection();
+  const n = sel && sel.anchorNode; const el = n && (n.nodeType === 1 ? n : n.parentElement);
+  if(el && el.closest('.solution')) e.preventDefault();
+}, true));
 document.addEventListener('submit', e => {
   if(e.target.id !== 'nameForm') return;
   e.preventDefault();
@@ -1675,16 +1829,24 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   const el = e.target;
-  if(el.dataset.write){ S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); }
+  if(el.dataset.write){ if(S.unl[el.dataset.write]) return; S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); }
+  if(el.dataset.rev){
+    const pid = el.dataset.rev, before = writeState(pid).revOk;
+    S.rev[pid] = el.value; save(); updWrite(pid);
+    if(!before && writeState(pid).revOk && SHOW_PTS) toast(`✍️ +${PTS_TEXT[PARTS[pid].x ? 'expert' : 'core'].rev} Punkte für deine Verbesserung!`);
+    if(before !== writeState(pid).revOk) updProgress();
+  }
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.go){ go(b.dataset.go, b.dataset.focus ? document.getElementById(b.dataset.focus) : null); return; }
   if(b.dataset.unlock){
     const pid = b.dataset.unlock;
-    if((S.txt[pid] || '').trim().length < PARTS[pid].p.min) return;
+    if(!writeState(pid).draftOk) return;
+    if(!confirm('Entwurf abgeben? Danach kannst du ihn nicht mehr ändern – du verbesserst ihn dann im Feld darunter.')) return;
     S.unl[pid] = true; save(); updWrite(pid);
-    toast(`✍️ +${PARTS[pid].x ? PTS_EXPERT : PTS_WRITE} Punkte für deinen Text!`); updProgress();
+    if(SHOW_PTS) toast(`✍️ +${PTS_TEXT[PARTS[pid].x ? 'expert' : 'core'].draft} Punkte für deinen Entwurf!`);
+    updProgress();
     document.getElementById('sol-' + pid).focus();
     return;
   }
@@ -1697,13 +1859,8 @@ document.addEventListener('click', e => {
     S.theme = order[(order.indexOf(S.theme || 'auto') + 1) % 3]; save(); applyTheme(); return;
   }
   if(b.id === 'printBtn'){ buildPrint(); window.print(); return; }
-  if(b.id === 'pdfBtn'){
-    const pdf = makePdf();
-    try{ window.open(pdf.url, '_blank'); }catch(err){}
-    return;
-  }
   if(b.id === 'shareBtn'){
-    const pdf = makePdf();
+    const pdf = makePdf(true);
     const file = new File([pdf.blob], pdf.fileName, {type:'application/pdf'});
     navigator.share({files:[file], title:'Mein Ergebnis – Weimarer Republik'}).catch(() => {});
     return;
@@ -1714,7 +1871,13 @@ document.addEventListener('click', e => {
     }
   }
 });
-window.addEventListener('beforeprint', buildPrint);
+/* Beim Drucken heißt die Seite wie die Datei – so übernimmt „Als PDF speichern“ den Namen */
+let titleBeforePrint = null;
+window.addEventListener('beforeprint', () => {
+  buildPrint();
+  if(titleBeforePrint === null){ titleBeforePrint = document.title; document.title = pdfFileName().replace(/\.pdf$/, ''); }
+});
+window.addEventListener('afterprint', () => { if(titleBeforePrint !== null){ document.title = titleBeforePrint; titleBeforePrint = null; } });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if(h && h !== current) go(h); });
 
 /* =====================================================================
