@@ -274,7 +274,7 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
 
 /* Aufgabenkarten */
 .task{border-left:8px solid var(--stage);box-shadow:0 2px 0 var(--line)}
-.nr{display:inline-block;background:var(--stage);color:var(--on-stage);padding:.12rem .6rem;border-radius:6px;margin-bottom:.35rem;letter-spacing:.06em}
+.nr{display:inline-block;background:var(--stage);color:var(--on-stage);padding:.12rem .6rem;border-radius:6px;margin:0 .5rem .35rem 0;letter-spacing:.06em;vertical-align:.15em}
 .status.done{background:var(--ok);color:var(--surface);border-color:var(--ok)}
 
 /* Rückmeldung mit kleinem Schwung */
@@ -294,7 +294,20 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
 .celebrate{background:var(--hero);color:#fff;border:0;border-radius:14px;padding:1rem 1.1rem;display:flex;align-items:center;gap:.9rem;font-weight:700;font-size:1.1rem}
 .celebrate svg{width:3rem;height:3rem;flex:none}
 /* Spielelemente */
-.gamebar{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.prow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .8rem;margin-bottom:.4rem}
+.prow .ptext{margin:0}
+.gamebar{display:flex;flex-wrap:wrap;gap:.35rem}
+@media (max-width:40rem){
+  .pill{font-size:.85rem;padding:.1rem .55rem}
+  .pill .lbl,.ptext .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+}
+/* Zeitstrahl */
+.tl{list-style:none;margin:1rem 0;padding:0 0 0 2rem;position:relative}
+.tl::before{content:"";position:absolute;left:.62rem;top:.5rem;bottom:1.2rem;width:5px;border-radius:3px;background:linear-gradient(var(--blue),var(--yellow),var(--red),var(--ink))}
+.tlitem{position:relative;padding:0 0 1.1rem .4rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
+.tlitem::before{content:"";position:absolute;left:-1.85rem;top:.25rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--surface);border:3px solid var(--text)}
+.tlitem.ok::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+.tdate{font-family:"Futura","Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.2}
 .pill{display:inline-flex;align-items:center;gap:.35rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:.2rem .75rem;font-size:.95rem;color:#fff}
 .pts{display:inline-block;background:var(--ok);color:var(--surface);border-radius:999px;padding:0 .5rem;font-size:.85rem;margin-left:.3rem;font-weight:700}
 .rankcard{display:flex;gap:1rem;align-items:flex-start;border-top:8px solid var(--stage)}
@@ -337,9 +350,11 @@ section[data-sec="s1"] .btnrow .btn:not(.secondary),section[data-sec="s2"] .btnr
       <ul id="nav"></ul>
     </nav>
     <div class="progress">
-      <p class="ptext" id="ptext">Fortschritt wird geladen …</p>
+      <div class="prow">
+        <p class="ptext" id="ptext">Fortschritt wird geladen …</p>
+        <div class="gamebar" id="gamebar"></div>
+      </div>
       <div class="pbar" id="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" aria-labelledby="ptext"><span></span></div>
-      <div class="gamebar" id="gamebar"></div>
     </div>
   </div>
 </header>
@@ -386,13 +401,13 @@ const TASKS = [
 /* ---------------- STUFE 1 ---------------- */
 {
   id:'t1', sec:'s1', title:'Der Zeitstrahl der Weimarer Republik',
-  intro:`<p>Wie M1 im Buch (S. 48): Wähle zu jedem Datum das passende Ereignis.</p>`,
+  intro:`<p>Der Zeitstrahl der Weimarer Republik ist noch leer (wie M1 im Buch, S. 48). Wähle bei jedem Datum das passende Ereignis. Achtung: Die Ereignisse in der Liste sind bunt gemischt.</p>`,
   tips:[
     `Fang mit dem an, was du sicher weißt: Wann wurde Hitler Reichskanzler? Wann begann die Revolution?`,
     `Die „guten Jahre“ der Republik lagen in der Mitte der 1920er-Jahre. Dazu gehören zwei außenpolitische Erfolge von Stresemann.`
   ],
   parts:[{
-    type:'select', id:'t1a',
+    type:'select', id:'t1a', timeline:true,
     options:[
       {v:'rev', t:'Revolution in Deutschland', info:'Die Revolution begann Anfang November 1918 mit dem Matrosenaufstand in Kiel.'},
       {v:'wrv', t:'Inkrafttreten der Weimarer Reichsverfassung', info:'Die Verfassung wurde im Juli 1919 beschlossen und trat im August 1919 in Kraft.'},
@@ -1008,14 +1023,31 @@ function renderSort(p){
     </div>${fbBox(p.id, it.id)}
   </fieldset>`).join('');
 }
+// Mischt die Auswahlmöglichkeiten – und mischt neu, falls zufällig die Ausgangsreihenfolge herauskommt
+function shuffled(a){
+  if(a.length < 2) return a.slice();
+  let b;
+  do{
+    b = a.slice();
+    for(let i = b.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  } while(b.every((x, i) => x === a[i]));
+  return b;
+}
 function renderSelect(p){
+  const opts = shuffled(p.options);
+  const sel = it => `<select id="sel-${p.id}-${it.id}" data-part="${p.id}" data-item="${it.id}">
+      <option value="">– Ereignis wählen –</option>
+      ${opts.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+    </select>`;
+  if(p.timeline) return `<ol class="tl" aria-label="Zeitstrahl 1918 bis 1933">${p.items.map(it => `
+    <li class="tlitem" id="tl-${p.id}-${it.id}">
+      <label class="tdate" for="sel-${p.id}-${it.id}">${it.label}</label>
+      ${sel(it)}${fbBox(p.id, it.id)}
+    </li>`).join('')}</ol>`;
   return p.items.map(it => `
   <div class="selrow">
     <label for="sel-${p.id}-${it.id}">${it.label}</label>
-    <select id="sel-${p.id}-${it.id}" data-part="${p.id}" data-item="${it.id}">
-      <option value="">– Ereignis wählen –</option>
-      ${p.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
-    </select>${fbBox(p.id, it.id)}
+    ${sel(it)}${fbBox(p.id, it.id)}
   </div>`).join('');
 }
 function renderCloze(p){
@@ -1024,7 +1056,7 @@ function renderCloze(p){
     <p class="cloze" id="cz-${p.id}-${it.id}"><span class="sr-only">Satz ${n + 1}: </span>${it.before}
       <select id="sel-${p.id}-${it.id}" data-part="${p.id}" data-item="${it.id}" aria-label="Lücke ${n + 1}" aria-describedby="cz-${p.id}-${it.id}">
         <option value="">– wählen –</option>
-        ${it.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+        ${shuffled(it.options).map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
       </select> ${it.after}</p>${fbBox(p.id, it.id)}
   </div>`).join('');
 }
@@ -1241,8 +1273,9 @@ function showFb(pid, iid){
   const {p} = PARTS[pid]; const item = itemOf(p, iid);
   const el = document.getElementById(`fb-${pid}-${iid}`); if(!el) return;
   const r = evaluate(p, item, S.a[k(pid, iid)]);
-  if(!r){ el.className = 'fb'; el.innerHTML = ''; return; }
+  if(!r){ el.className = 'fb'; el.innerHTML = ''; const tl0 = document.getElementById(`tl-${pid}-${iid}`); if(tl0) tl0.classList.remove('ok'); return; }
   el.className = 'fb ' + (r.ok ? 'ok' : 'bad');
+  const tl = document.getElementById(`tl-${pid}-${iid}`); if(tl) tl.classList.toggle('ok', r.ok);
   el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!<span class="pts">+${itemPts(pid, iid)} Punkte</span>` : '✗ Noch nicht richtig.'}</span> ${r.html}`;
 }
 function restoreAll(){
@@ -1315,7 +1348,7 @@ function badgesHTML(){
 }
 function renderGameUI(){
   const pts = score(), ri = rankIndex(pts), R = RANKS[ri];
-  $('#gamebar').innerHTML = `<span class="pill">⭐ <strong>${pts}</strong>&nbsp;Punkte</span><span class="pill"><span aria-hidden="true">${R.icon}</span> ${R.name}</span><span class="pill">🔥 Serie: ${S.streak}</span>`;
+  $('#gamebar').innerHTML = `<span class="pill" title="Punkte"><span aria-hidden="true">⭐</span> <strong>${pts}</strong><span class="lbl">&nbsp;Punkte</span></span><span class="pill" title="Rang: ${R.name}"><span aria-hidden="true">${R.icon}</span><span class="lbl">&nbsp;${R.name}</span></span><span class="pill" title="Serie"><span aria-hidden="true">🔥</span><span class="lbl">&nbsp;Serie:</span>&nbsp;${S.streak}</span>`;
   const rc = $('#rankcard'); if(rc) rc.innerHTML = rankCardHTML(pts, ri);
   const bg = $('#badges'); if(bg) bg.innerHTML = badgesHTML();
 }
@@ -1334,7 +1367,7 @@ function updProgress(){
     if(fresh.length) toast(done === n ? '🎉 Geschafft – alle Aufgaben erledigt!' : `✓ Aufgabe ${taskNr(fresh[0])} erledigt – noch ${n - done} offen.`);
   }
   doneBefore = doneList.map(t => t.id);
-  $('#ptext').textContent = `Fortschritt: ${done} von ${n} Aufgaben erledigt`;
+  $('#ptext').innerHTML = `<span class="lbl">Fortschritt: </span>${done} von ${n}<span class="lbl"> Aufgaben</span> erledigt`;
   const pb = $('#pbar'); pb.setAttribute('aria-valuemax', n); pb.setAttribute('aria-valuenow', done); pb.setAttribute('aria-valuetext', `${done} von ${n}`);
   pb.firstElementChild.style.width = (done / n * 100) + '%';
   TASKS.forEach(t => {
