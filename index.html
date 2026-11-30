@@ -1405,6 +1405,7 @@ function restoreAll(){
     else { const r = document.querySelector(`input[name="${pid}-${iid}"][value="${v}"]`); if(r) r.checked = true; }
     showFb(pid, iid);
   });
+  document.querySelectorAll(WRITE_TA).forEach(ta => ['paste', 'drop'].forEach(ev => ta.addEventListener(ev, e => { e.preventDefault(); noPaste(ta); })));
   document.querySelectorAll('textarea[data-write]').forEach(ta => { const pid = ta.dataset.write; ta.value = S.txt[pid] || ''; const rv = document.getElementById('rv-' + pid); if(rv) rv.value = S.rev[pid] || ''; updWrite(pid); });
   Object.entries(S.self).forEach(([id, v]) => { const r = document.querySelector(`input[name="self-${id}"][value="${v}"]`); if(r) r.checked = true; });
   document.querySelectorAll('details.expert').forEach(d => { if(d.dataset.expert.split(' ').some(pid => (S.txt[pid] || '').trim() || Object.keys(S.a).some(key => key.startsWith(pid + ':')))) d.open = true; });
@@ -1815,6 +1816,25 @@ document.addEventListener('submit', e => {
   S.name = val; save();
   go(first ? pendingSec : 'start');
 });
+/* Zweite Sicherung: Falls ein Browser (z. B. Safari auf dem iPad) das Einfügen nicht vorab verhindern lässt,
+   wird eingefügter Text direkt nach dem Einfügen wieder entfernt. */
+const lastVal = new WeakMap();
+document.addEventListener('focusin', e => { if(e.target.matches && e.target.matches(WRITE_TA)) lastVal.set(e.target, e.target.value); }, true);
+function pastedIn(e, ta){
+  const t = e.inputType || '';
+  if(/^insertFrom(Paste|Drop|PasteAsQuotation|Yank)/.test(t)) return true;
+  // Browser ohne inputType: ein Sprung um viele Zeichen auf einmal gilt als Einfügen
+  if(!t){ const before = lastVal.has(ta) ? lastVal.get(ta) : ''; return ta.value.length - before.length > 40; }
+  return false;
+}
+document.addEventListener('input', e => {
+  const ta = e.target;
+  if(ta.matches && ta.matches(WRITE_TA) && pastedIn(e, ta)){
+    ta.value = lastVal.has(ta) ? lastVal.get(ta) : (ta.dataset.write ? (S.txt[ta.dataset.write] || '') : (S.rev[ta.dataset.rev] || ''));
+    noPaste(ta); e.stopImmediatePropagation(); return;
+  }
+  if(ta.matches && ta.matches(WRITE_TA)) lastVal.set(ta, ta.value);
+}, true);
 document.addEventListener('input', e => {
   const el = e.target;
   if(el.dataset.write){ if(S.unl[el.dataset.write]) return; S.txt[el.dataset.write] = el.value; save(); updWrite(el.dataset.write); clearTimeout(window._stT); window._stT = setTimeout(updProgress, 400); }
