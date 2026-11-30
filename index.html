@@ -1288,12 +1288,17 @@ function renderEnd(){
       </fieldset>`).join('')}
 
     <h3>Deine Ergebnisse sichern</h3>
-    <p>Drucke deine Texte und deine Selbsteinschätzung aus oder speichere sie als PDF (im Druckfenster „Als PDF speichern“ wählen).</p>
+    <p>Dein Ergebnis – Name, Aufgabenübersicht, Punkte, deine Texte und deine Selbsteinschätzung – wird als PDF in einem neuen Tab geöffnet. Von dort kannst du es über das Teilen-Symbol versenden oder drucken.</p>
     <div class="btnrow">
-      <button class="btn" type="button" id="printBtn">🖨 Drucken / als PDF speichern</button>
+      <button class="btn" type="button" id="pdfBtn">📄 Ergebnis als PDF öffnen</button>
+      ${canShareFiles() ? '<button class="btn" type="button" id="shareBtn">📤 PDF teilen / senden</button>' : ''}
+      <button class="btn secondary" type="button" id="printBtn">🖨 Seite drucken</button>
+    </div>
+    <div id="pdfbox" aria-live="polite"></div>
+    <div class="btnrow">
       <button class="btn secondary" type="button" id="resetBtn">Alles löschen (auch deinen Namen)</button>
     </div>
-    <p>Arbeitest du an einem Gerät, das auch andere benutzen (z. B. im Computerraum)? Dann drucke zuerst und lösche danach alles.</p>`;
+    <p>Arbeitest du an einem Gerät, das auch andere benutzen (z. B. im Computerraum)? Dann sende oder drucke zuerst dein Ergebnis und lösche danach alles.</p>`;
 }
 
 function renderNav(){
@@ -1496,6 +1501,145 @@ function buildPrint(){
   $('#printout').innerHTML = h;
 }
 
+
+/* =====================================================================
+   ERGEBNIS ALS PDF (wird komplett im Browser erzeugt, nichts wird verschickt)
+   Jede Seite wird auf ein Canvas gezeichnet und als JPEG in eine PDF gepackt.
+   So funktionieren alle Schriftzeichen (auch Namen mit ş, ł, ğ …) ohne eingebettete Schrift.
+   ===================================================================== */
+function plain(html){ const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); }
+function resultPages(){
+  const W = 1240, H = 1754, M = 105, FOOT = 70;            // A4 bei 150 dpi
+  const FONT = '"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif';
+  const jpegs = []; let c = null, ctx = null, y = 0, pageNo = 0;
+  const fileName = `Weimar-Ergebnis-${(S.name || 'ohne-Namen').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}.pdf`;
+  const datum = new Date().toLocaleDateString('de-DE');
+  function finishPage(){
+    if(!c) return;
+    ctx.font = `400 20px ${FONT}`; ctx.fillStyle = '#555';
+    ctx.fillText(`${S.name || ''} · Weimarer Republik – Kapitelabschluss · ${datum}`, M, H - FOOT + 20);
+    const t = `Seite ${pageNo}`; ctx.fillText(t, W - M - ctx.measureText(t).width, H - FOOT + 20);
+    jpegs.push(c.toDataURL('image/jpeg', 0.85));
+    c.width = 1; c.height = 1; c = null;                     // Speicher freigeben (wichtig auf iPads)
+  }
+  function newPage(){
+    finishPage();
+    c = document.createElement('canvas'); c.width = W; c.height = H; ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.textBaseline = 'top';
+    ['#1f4fa0', '#f2c230', '#b3261e', '#1b1e23'].forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(i * W / 4, 0, W / 4 + 1, 14); });
+    pageNo++; y = M;
+  }
+  function wrap(text, maxW){
+    const out = [];
+    String(text).split('\n').forEach(par => {
+      const words = par.split(/\s+/).filter(Boolean); let line = '';
+      if(!words.length){ out.push(''); return; }
+      words.forEach(w => {
+        while(ctx.measureText(w).width > maxW){            // überlange Wörter umbrechen
+          let i = w.length; while(i > 1 && ctx.measureText(w.slice(0, i)).width > maxW) i--;
+          if(line){ out.push(line); line = ''; } out.push(w.slice(0, i)); w = w.slice(i);
+        }
+        const test = line ? line + ' ' + w : w;
+        if(ctx.measureText(test).width > maxW && line){ out.push(line); line = w; } else line = test;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  function text(str, o = {}){
+    const size = o.size || 25, weight = o.weight || 400, lh = Math.round(size * (o.lh || 1.45)), ind = o.indent || 0;
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    const lines = wrap(str, W - 2 * M - ind);
+    if(o.keep && y + lh * Math.min(lines.length, 3) > H - M - FOOT) newPage();
+    lines.forEach(line => {
+      if(y + lh > H - M - FOOT){ newPage(); ctx.font = `${weight} ${size}px ${FONT}`; }
+      if(o.bar){ ctx.fillStyle = '#9aa3ad'; ctx.fillRect(M, y - 2, 5, lh); }
+      ctx.fillStyle = o.color || '#111'; ctx.fillText(line, M + ind, y); y += lh;
+    });
+    y += (o.after ?? 8);
+  }
+  function heading(str, size){ if(y > M + 10) y += 18; text(str, {size, weight:700, keep:true, after:10}); }
+
+  newPage();
+  const done = TASKS.filter(taskDone).length, pts = score(), R = RANKS[rankIndex(pts)];
+  text('Mein Ergebnis', {size:50, weight:800, after:2});
+  text('Weimarer Republik – die erste deutsche Demokratie (Geschichte 9, Kapitelabschluss)', {size:25, color:'#444', after:22});
+  text(`Name: ${S.name || '–'}`, {size:32, weight:700, after:2});
+  text(`Datum: ${datum}`, {size:25, after:16});
+  text(`Erledigte Aufgaben: ${done} von ${TASKS.length}  ·  Punkte: ${pts}  ·  Rang: ${R.name}`, {size:25, after:4});
+  const bad = BADGES.filter(b => S.badges[b.id]).map(b => b.name);
+  text(`Abzeichen (${bad.length} von ${BADGES.length}): ${bad.join(', ') || 'noch keine'}`, {size:25});
+
+  heading('Aufgabenübersicht', 34);
+  TASKS.forEach(t => {
+    const d = taskDone(t);
+    const vd = d && t.variants ? ' (' + t.variants.filter(variantDone).map(v => v.id.toUpperCase()).join(' + ') + ')' : '';
+    text(`${d ? '✓ erledigt' : '○ offen'}${vd}  –  Aufgabe ${taskNr(t)}: ${t.title}`, {size:23, after:2});
+  });
+
+  heading('Meine Texte', 34);
+  let any = false;
+  Object.entries(PARTS).forEach(([pid, {p, t, x}]) => {
+    if(p.type !== 'write') return;
+    const txt = (S.txt[pid] || '').trim(); if(!txt) return;
+    any = true;
+    heading(`Aufgabe ${taskNr(t)}${x ? ' (Expertenauftrag)' : ''}: ${t.title}`, 27);
+    const pr = plain(p.prompt);
+    text(pr.length > 420 ? pr.slice(0, 417) + '…' : pr, {size:21, color:'#555', after:10});
+    text(txt, {size:24, indent:22, bar:true, after:6});
+    text(S.unl[pid] ? 'Musterlösung danach angesehen.' : 'Musterlösung noch nicht angesehen.', {size:19, color:'#666', indent:22, after:6});
+  });
+  if(!any) text('Noch keine Texte geschrieben.', {size:24, color:'#555'});
+
+  heading('Meine Selbsteinschätzung', 34);
+  const LV = {3:'Kann ich sicher (3 von 3)', 2:'Kann ich meistens (2 von 3)', 1:'Noch unsicher (1 von 3)', 0:'Kann ich noch nicht (0 von 3)'};
+  SELF.forEach(sx => {
+    text(sx.t, {size:23, keep:true, after:0});
+    const v = S.self[sx.id];
+    text('→ ' + (v !== undefined ? LV[v] : 'nicht ausgefüllt'), {size:23, weight:700, indent:22, after:10});
+  });
+  finishPage();
+  return {jpegs, fileName};
+}
+function pdfBlob(jpegs){
+  const parts = [], offs = []; let len = 0;
+  const add = d => { const b = typeof d === 'string' ? Uint8Array.from(d, ch => ch.charCodeAt(0) & 255) : d; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; add(`${n} 0 obj\n${body}\nendobj\n`); };
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const n = jpegs.length, PW = 595.28, PH = 841.89;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, `<< /Type /Pages /Count ${n} /Kids [${jpegs.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] >>`);
+  jpegs.forEach((url, i) => {
+    const pg = 3 + i * 3, ct = pg + 1, im = pg + 2;
+    const bin = atob(url.split(',')[1]), img = new Uint8Array(bin.length);
+    for(let j = 0; j < bin.length; j++) img[j] = bin.charCodeAt(j);
+    obj(pg, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${i} ${im} 0 R >> >> /Contents ${ct} 0 R >>`);
+    const cs = `q ${PW} 0 0 ${PH} 0 0 cm /Im${i} Do Q`;
+    obj(ct, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    offs[im] = len;
+    add(`${im} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n`);
+    add(img); add('\nendstream\nendobj\n');
+  });
+  const total = 3 + n * 3, xref = len;
+  let x = `xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let i = 1; i < total; i++) x += String(offs[i]).padStart(10, '0') + ' 00000 n \n';
+  add(x + `trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+let lastPdf = null;
+function makePdf(){
+  const {jpegs, fileName} = resultPages();
+  const blob = pdfBlob(jpegs);
+  if(lastPdf) URL.revokeObjectURL(lastPdf.url);
+  lastPdf = {blob, fileName, url:URL.createObjectURL(blob)};
+  const box = $('#pdfbox');
+  if(box) box.innerHTML = `<p>✓ Dein Ergebnis ist fertig (${jpegs.length} ${jpegs.length === 1 ? 'Seite' : 'Seiten'}). Falls sich kein neuer Tab geöffnet hat: <a href="${lastPdf.url}" target="_blank" rel="noopener">PDF hier öffnen</a>.</p>`;
+  return lastPdf;
+}
+function canShareFiles(){
+  try{ return !!(navigator.canShare && navigator.canShare({files:[new File(['x'], 'test.pdf', {type:'application/pdf'})]})); }catch(e){ return false; }
+}
+
 /* =====================================================================
    EREIGNISSE
    ===================================================================== */
@@ -1553,6 +1697,17 @@ document.addEventListener('click', e => {
     S.theme = order[(order.indexOf(S.theme || 'auto') + 1) % 3]; save(); applyTheme(); return;
   }
   if(b.id === 'printBtn'){ buildPrint(); window.print(); return; }
+  if(b.id === 'pdfBtn'){
+    const pdf = makePdf();
+    try{ window.open(pdf.url, '_blank'); }catch(err){}
+    return;
+  }
+  if(b.id === 'shareBtn'){
+    const pdf = makePdf();
+    const file = new File([pdf.blob], pdf.fileName, {type:'application/pdf'});
+    navigator.share({files:[file], title:'Mein Ergebnis – Weimarer Republik'}).catch(() => {});
+    return;
+  }
   if(b.id === 'resetBtn'){
     if(confirm('Wirklich alles löschen – deinen Namen, alle Antworten, Texte, Punkte und die Selbsteinschätzung?')){
       const th = S.theme; S = blank(); S.theme = th; save(); location.hash = '#start'; location.reload();
