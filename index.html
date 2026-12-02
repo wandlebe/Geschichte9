@@ -85,7 +85,7 @@ section > h2:first-child{margin-top:1.4rem}
 /* Aufgaben */
 .task{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:1rem 1.1rem 1.2rem;margin:1.4rem 0;scroll-margin-top:1rem}
 .task-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.4rem .8rem;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:.6rem}
-.task-head h3:focus,section > h2:focus,main:focus{outline:none}
+.task-head h3:focus,section > h2:focus,.sechead h2:focus,main:focus{outline:none}
 .nr{display:block;font-size:.85rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .status{font-size:.9rem;font-weight:600;padding:.2rem .6rem;border-radius:999px;border:2px solid var(--line);}
 .status.done{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
@@ -160,6 +160,7 @@ select:focus-visible,textarea:focus-visible{border-color:var(--accent)}
 .expert[open] .exhint{display:none}
 .exnote{font-size:.95rem;margin-top:0}
 .leitfrage{font-size:1.1rem;border-left:6px solid var(--stage,var(--accent));background:var(--surface2);padding:.6rem .9rem;border-radius:0 10px 10px 0}
+.warnbox{background:var(--hint-bg);border:2px solid var(--hint);border-radius:10px;padding:.55rem .85rem}
 .mustbadge{border:2px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:.5rem .8rem}
 .mustlabel{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:700;border-radius:999px;padding:.05rem .6rem;margin-right:.3rem}
 .status.todo{border-color:var(--bad);color:var(--bad);border-style:dashed}
@@ -444,7 +445,7 @@ textarea.locked{background:var(--surface2);border-style:dashed}
 const SECTIONS = [
   {id:'start', nav:'Start'},
   {id:'s1', nav:'Stufe 1: Grundwissen', title:'Stufe 1: Grundwissen', level:'leicht',
-   intro:'Hier sicherst du die wichtigsten Daten und Ereignisse. Bei jeder Antwort bekommst du sofort eine Rückmeldung – du kannst so oft neu wählen, wie du willst.'},
+   intro:'Hier sicherst du die wichtigsten Daten und Ereignisse. Bei jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung.'},
   {id:'s2', nav:'Stufe 2: Zusammenhänge', title:'Stufe 2: Zusammenhänge', level:'mittel',
    intro:'Jetzt geht es um das Warum: Welche Stärken und Schwächen hatte die Verfassung? Wie hingen die Krisen zusammen? Was half der Republik?'},
   {id:'s3', nav:'Stufe 3: Quellen', title:'Stufe 3: Quellen auswerten', level:'schwer',
@@ -1269,7 +1270,7 @@ function renderStart(){
       <h3>So funktioniert’s</h3>
       <ul>
         <li>Die Aufgaben werden von Stufe zu Stufe schwieriger – fang am besten bei Stufe 1 an.</li>
-        <li>Nach jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung. Falsch ist nicht schlimm: Du kannst neu wählen.</li>
+        <li>Nach jeder Antwort bekommst du sofort eine Rückmeldung mit Begründung. Ist sie falsch, kannst du noch einmal wählen – aber <strong>überlege vorher gut</strong>: Jeder Fehlversuch wird gezählt und steht in deinem Ergebnis. Auf gut Glück durchklicken lohnt sich nicht.</li>
         <li>Bei jeder Aufgabe gibt es Tipps. 💡</li>
         ${SHOW_PTS ? `<li>⭐ Punkte gibt es vor allem für deine <strong>Texte</strong>: 60 für einen Entwurf, der lang genug ist, und 20 für deine Verbesserung (Expertenaufträge: 40 + 15). Bei den Klick-Aufgaben gibt es 4 Punkte beim ersten Versuch und 1 Punkt beim zweiten – Raten lohnt sich also nicht. Sammle Punkte, steig im Rang auf und schalte 🏅 Abzeichen frei.</li>` : `<li>🏅 Schalte Abzeichen frei, indem du die Aufgaben sorgfältig löst.</li>`}
         <li>Bei Schreibaufgaben schreibst du zuerst einen Entwurf, der lang genug ist. Danach siehst du die Musterlösung und schreibst eine Verbesserung. Einfügen von Text ist ausgeschaltet.</li>
@@ -1324,6 +1325,7 @@ function renderStage(sec){
     <div class="sechead">${shape(sec, 'lg')}<h2 id="h-${sec}" tabindex="-1">${s.title}</h2></div>
     <p class="level">Schwierigkeit: ${s.level}</p>
     <p>${s.intro}</p>
+    <p class="warnbox">⚠️ <strong>Erst überlegen, dann klicken!</strong> Jeder Fehlversuch wird gezählt und steht in deinem Ergebnis, das deine Lehrkraft bekommt.${SHOW_PTS ? ' Volle Punkte gibt es nur, wenn du beim <strong>ersten Versuch</strong> richtig liegst. Beim zweiten Versuch gibt es noch 1 Punkt, danach keinen mehr.' : ''}</p>
     ${TASKS.filter(t => t.sec === sec).map(renderTask).join('')}
     <div class="btnrow">
       <button class="btn secondary" type="button" data-go="${prev.id}">← ${prev.nav}</button>
@@ -1395,7 +1397,7 @@ function showFb(pid, iid){
   if(!r){ el.className = 'fb'; el.innerHTML = ''; const tl0 = document.getElementById(`tl-${pid}-${iid}`); if(tl0) tl0.classList.remove('ok'); return; }
   el.className = 'fb ' + (r.ok ? 'ok' : 'bad');
   const tl = document.getElementById(`tl-${pid}-${iid}`); if(tl) tl.classList.toggle('ok', r.ok);
-  el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!${SHOW_PTS ? `<span class="pts">+${itemPts(pid, iid)} ${itemPts(pid, iid) === 1 ? 'Punkt' : 'Punkte'}</span>` : ''}` : '✗ Noch nicht richtig.'}</span> ${r.html}`;
+  el.innerHTML = `<span class="fb-tag">${r.ok ? `✓ Richtig!${SHOW_PTS ? `<span class="pts">+${itemPts(pid, iid)} ${itemPts(pid, iid) === 1 ? 'Punkt' : 'Punkte'}</span>` : ''}` : '✗ Noch nicht richtig – Fehlversuch gezählt.'}</span> ${r.html}`;
 }
 function restoreAll(){
   Object.entries(S.a).forEach(([key, v]) => {
